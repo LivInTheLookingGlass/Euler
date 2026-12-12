@@ -1,6 +1,7 @@
 name: Lua
 
 on:
+  workflow_dispatch:
   push:
     paths:
     - 'lua/**'
