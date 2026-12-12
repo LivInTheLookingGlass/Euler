@@ -10,6 +10,7 @@
 name: Rust-Clippy
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'rust/**'
