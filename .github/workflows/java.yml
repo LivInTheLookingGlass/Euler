@@ -83,9 +83,6 @@ jobs:
           distribution: dragonwell
         - version: 18
           distribution: dragonwell
-        - version: 17
-          distribution: liberica
-          os: ubuntu-latest
         - version: 18
           distribution: semeru
         - version: 19
