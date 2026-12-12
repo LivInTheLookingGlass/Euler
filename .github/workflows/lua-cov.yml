@@ -1,6 +1,7 @@
 name: Lua Coverage
 
 on:
+  workflow_dispatch:
   push:
     paths:
     - 'lua/**'
