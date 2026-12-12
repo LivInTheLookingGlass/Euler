@@ -1,6 +1,7 @@
 name: C Lint
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'c/**'
