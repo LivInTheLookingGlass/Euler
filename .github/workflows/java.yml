@@ -72,6 +72,8 @@ jobs:
         - version: 15
           distribution: semeru
         - version: 16
+          distribution: semeru
+        - version: 16
           distribution: temurin
           os: macos-latest
         - version: 16
@@ -81,10 +83,19 @@ jobs:
           distribution: dragonwell
         - version: 18
           distribution: dragonwell
+        - version: 17
+          distribution: liberica
+          os: ubuntu-latest
+        - version: 18
+          distribution: semeru
         - version: 19
           distribution: dragonwell
+        - version: 19
+          distribution: semeru
         - version: 20
           distribution: dragonwell
+        - version: 20
+          distribution: semeru
         include:
         - version: 9
           distribution: zulu
@@ -122,6 +133,9 @@ jobs:
         - version: 17
           distribution: oracle
           os: ubuntu-latest
+        - version: 17
+          distribution: liberica
+          os: ubuntu-2022
 
     runs-on: ${{ matrix.os }}
 
