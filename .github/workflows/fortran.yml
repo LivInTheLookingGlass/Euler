@@ -1,6 +1,7 @@
 name: Fortran
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'fortran/**'
