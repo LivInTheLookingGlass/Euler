@@ -21,7 +21,7 @@ jobs:
       matrix:
 #         compiler: ["llvm", "gcc"]
 #         # compiler targets (ideally): clang, gcc, MSVCC, icc, 
-         os: [windows-latest, macos-latest, macos-13]
+         os: [windows-2022, macos-latest, macos-13]
          compiler: ['all']
          include:
            - os: ubuntu-latest
