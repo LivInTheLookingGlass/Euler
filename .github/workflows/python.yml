@@ -26,6 +26,10 @@ jobs:
           version: 3.6
         - os: ubuntu-latest
           version: 3.7
+        - os: ubuntu-latest
+          version: 3.8
+        - os: ubuntu-latest
+          version: 3.9
         include:
         - os: macos-latest
           version: 3.11
@@ -47,8 +51,10 @@ jobs:
           version: pypy3.8
         - os: ubuntu-latest
           version: pypy3.9
+        # - os: ubuntu-latest
+        #   version: pypy3.10
         - os: ubuntu-latest
-          version: pypy3.10
+          version: pypy3.11
     runs-on: ${{ matrix.os }}
 
     steps:
