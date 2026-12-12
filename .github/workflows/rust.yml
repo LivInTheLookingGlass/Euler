@@ -1,6 +1,7 @@
 name: Rs
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'rust/**'
