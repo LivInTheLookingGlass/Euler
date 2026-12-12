@@ -7,8 +7,8 @@ if len(sys.argv) != 2 or not sys.argv[1].isdigit():
     raise IndexError(f"Usage: {sys.argv[0]} MAJOR_VERSION")
 
 major = int(sys.argv[1])
-if major not in range(2, 10):
-    raise ValueError("Supported versions: 2 through 9")
+if major not in range(2, 12):
+    raise ValueError("Supported versions: 2 through 11")
 
 tfm = f"netcoreapp{major}.0" if major in (2, 3) else f"net{major}.0"
 files = [
