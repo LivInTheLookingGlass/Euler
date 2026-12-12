@@ -1,6 +1,7 @@
 name: Java Lint
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'java/**'
