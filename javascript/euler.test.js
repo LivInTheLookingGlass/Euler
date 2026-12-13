@@ -66,16 +66,13 @@ for (question in answers) {
         const answer = Utilities.get_answer(question);
         const problem = module[`p${formattedQuestion}`];
         describe(`Problem ${formattedQuestion}`, ()=>{
+            const timeExpected = (isSlow || oldNodeJs) ? Infinity : (60 * 1000);
             it(`Should equal ${answer}`, function() {
                 if (typeof this.timeout !== 'undefined') {
-                    if (isSlow || oldNodeJs) {
-                        this.timeout(Infinity);
-                    } else {
-                        this.timeout(60 * 1000);
-                    }
+                    this.timeout(timeExpected);
                 }
                 expect(answer).to.equal(problem());
-            });
+            }, timeExpected);  // pass additional arg for bun test timeout
         });
     }
 }
