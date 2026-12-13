@@ -25,7 +25,7 @@ jobs:
         - net_version: 6
           os: macos-latest
         - net_version: 6
-          os: macos-13
+          os: macos-15-intel
         - net_version: 6
           os: windows-latest
     runs-on: ${{ matrix.os }}
