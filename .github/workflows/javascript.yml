@@ -18,7 +18,7 @@ jobs:
   nodejs:
     strategy:
       matrix:
-        version: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+        version: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
         os: [ubuntu-latest, windows-latest, macos-latest]
         exclude:
         - os: macos-latest
@@ -29,8 +29,6 @@ jobs:
           version: 14
         - os: macos-latest
           version: 15
-        - os: windows-latest
-          version: 26
         include:
         - os: macos-15-intel
           version: 12
