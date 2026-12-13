@@ -68,7 +68,7 @@ jobs:
           - toolchain: nightly
             os: windows-latest
           - toolchain: stable
-            os: macos-13
+            os: macos-15-intel
           - toolchain: stable
             os: macos-latest
 
