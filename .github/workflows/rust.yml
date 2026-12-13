@@ -24,42 +24,53 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         toolchain:
-          - nightly  # currently = 1.83
-          - beta     # currently = 1.82
-          - stable   # currently = 1.81
-        os:
-          - ubuntu-latest
-          - windows-latest
+          - nightly  # currently = 1.102
+          - beta     # currently = 1.101
+          - stable   # currently = 1.100
+          - "1.99"
+          - "1.98"
+          - "1.97"
+          - "1.96"
+          - "1.95"
+          - "1.94"
+          - "1.93"
+          - "1.92"
+          - "1.91"
+          - "1.90"
+          - "1.89"
+          - "1.88"
+          - "1.87"
+          - "1.86"
+          - "1.85"
+          - "1.84"
+          - "1.83"
+          - "1.82"
+          - "1.81"
+          - "1.80"
+          - "1.79"
+          - "1.78"
+          - "1.77"
+          - "1.76"
+          - "1.75"
+          - "1.74"
+          - "1.73"
+          - "1.72"
+          - "1.71"
+          - "1.70"
+          - "1.69"
         include:
+          - toolchain: stable
+            os: windows-latest
+          - toolchain: beta
+            os: windows-latest
+          - toolchain: nightly
+            os: windows-latest
           - toolchain: stable
             os: macos-13
           - toolchain: stable
             os: macos-latest
-          - toolchain: "1.80"
-            os: ubuntu-latest
-          - toolchain: "1.79"
-            os: ubuntu-latest
-          - toolchain: "1.78"
-            os: ubuntu-latest
-          - toolchain: "1.77"
-            os: ubuntu-latest
-          - toolchain: "1.76"
-            os: ubuntu-latest
-          - toolchain: "1.75"
-            os: ubuntu-latest
-          - toolchain: "1.74"
-            os: ubuntu-latest
-          - toolchain: "1.73"
-            os: ubuntu-latest
-          - toolchain: "1.72"
-            os: ubuntu-latest
-          - toolchain: "1.71"
-            os: ubuntu-latest
-          - toolchain: "1.70"
-            os: ubuntu-latest
-          - toolchain: "1.69"
-            os: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
