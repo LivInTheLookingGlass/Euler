@@ -5,7 +5,8 @@ namespace Euler
 {
     public static class Prime
     {
-        private static readonly Dictionary<Type, (dynamic LastCached, List<dynamic> Cache)> Caches = new();
+        private static readonly Dictionary<Type, (dynamic LastCached, List<dynamic> Cache)> Caches =
+            new Dictionary<Type, (dynamic LastCached, List<dynamic> Cache)>();
 
         public static IEnumerable<T> Primes<T>(T? stop = null) where T : struct
         {
