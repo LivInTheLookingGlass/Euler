@@ -132,7 +132,7 @@ jobs:
           os: ubuntu-latest
         - version: 17
           distribution: liberica
-          os: ubuntu-2022
+          os: ubuntu-22.04
 
     runs-on: ${{ matrix.os }}
 
