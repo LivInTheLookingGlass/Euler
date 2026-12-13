@@ -47,26 +47,26 @@ help:
 	@echo "  $(BLUE)clean$(NC)  	Clean up any stray files."
 
 $(BUILD_DIR)/include/constants.o: $(INCLUDE_DIR)/constants.f90
-	@mkdir -p $(BUILD_DIR)/include
-	@$(FC) $(opt_args) $(cov_args) -c $(INCLUDE_DIR)/constants.f90 -o $@
+	mkdir -p $(BUILD_DIR)/include
+	$(FC) $(opt_args) $(cov_args) -c $(INCLUDE_DIR)/constants.f90 -o $@
 
 $(BUILD_DIR)/include/%.o: $(INCLUDE_DIR)/%.f90 $(BUILD_DIR)/include/constants.o
-	@$(FC) $(opt_args) $(cov_args) -c $< -o $@
+	$(FC) $(opt_args) $(cov_args) -c $< -o $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.f90 $(INCLUDE_OBJS)
-	@$(FC) $(opt_args) $(cov_args) -c $< -o $@
+	$(FC) $(opt_args) $(cov_args) -c $< -o $@
 
 problems.f90:
-	@bash ./problem_linker.sh
+	bash ./problem_linker.sh
 
 test_runner: ../LICENSE problems.f90
-	@$(MAKE) $(OBJ_FILES) $(INCLUDE_OBJS) $(MFLAGS) -j --no-print-directory
-	@$(FC) $(opt_args) $(cov_args) -c problems.f90 -o $(BUILD_DIR)/problems.o
-	@$(FC) $(opt_args) $(cov_args) $(BUILD_DIR)/*.o $(BUILD_DIR)/include/*.o test.f90 -o test_runner
+	$(MAKE) $(OBJ_FILES) $(INCLUDE_OBJS) $(MFLAGS) -j --no-print-directory
+	$(FC) $(opt_args) $(cov_args) -c problems.f90 -o $(BUILD_DIR)/problems.o
+	$(FC) $(opt_args) $(cov_args) $(BUILD_DIR)/*.o $(BUILD_DIR)/include/*.o test.f90 -o test_runner
 
 .PHONY: test
 test: test_runner
-	@./test_runner
+	./test_runner
 
 test_%:
 	@$(MAKE) test $(MFLAGS)
