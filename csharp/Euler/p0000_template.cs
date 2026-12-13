@@ -13,7 +13,7 @@ namespace Euler
 {
     public interface IEuler
     {
-        public object Answer();
+        object Answer();
     }
     public class p0000 : IEuler
     {
