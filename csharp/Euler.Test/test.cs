@@ -44,7 +44,7 @@ namespace Tests
         [MemberData(nameof(Data))]
         public async Task EulerTest_Problem(Type problem, bool isSlow, object expected)
         {
-            IEuler? prob = (IEuler?)Activator.CreateInstance(problem);
+            IEuler prob = (IEuler)Activator.CreateInstance(problem);
             if (prob is null)
                 throw new Exception("Unable to construct test object");
             Stopwatch sw = Stopwatch.StartNew();
