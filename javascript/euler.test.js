@@ -72,7 +72,7 @@ for (question in answers) {
                     this.timeout(timeExpected);
                 }
                 expect(answer).to.equal(problem());
-            }, timeExpected);  // pass additional arg for bun test timeout
+            }, timeExpected); // pass additional arg for bun test timeout
         });
     }
 }
