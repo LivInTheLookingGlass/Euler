@@ -42,7 +42,7 @@ help:
 
 .PHONY: test
 test: ../LICENSE dependencies
-	@$(PY) -m pytest $(pytest_args) $(benchmark_flags)
+	@$(PY) -m pytest $(benchmark_flags) $(pytest_args)
 
 .PHONY: test_%
 test_%: ../LICENSE dependencies
