@@ -31,7 +31,7 @@ namespace Euler
         {
             int biggestSeen = 0;
             ulong biggestIdx = 0;
-            Dictionary<ulong, int> cache = new();
+            Dictionary<ulong, int> cache = new Dictionary<ulong, int>();
             for (ulong x = 1; x < 1000000; x += 1)
             {
                 int result = CollatzLen(x, cache);
