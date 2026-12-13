@@ -38,9 +38,9 @@ jobs:
           toolchain: {compiler: intel, version: '2024.1'}
         - os: ubuntu-latest
           toolchain: {compiler: intel, version: '2021.1'}
-        - os: ubuntu-latest
+        - os: ubuntu-22.04
           toolchain: {compiler: gcc, version: 10}
-        - os: ubuntu-latest
+        - os: ubuntu-22.04
           toolchain: {compiler: gcc, version: 9}
         exclude:
         - os: ubuntu-latest
