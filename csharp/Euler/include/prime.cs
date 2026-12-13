@@ -14,7 +14,7 @@ namespace Euler
                 yield return (T)p;
         }
 
-        private static IEnumerable<dynamic> _Primes(dynamic? stop = null)
+        private static IEnumerable<dynamic> _Primes(dynamic stop = null)
         {
             Type type = stop != null ? stop.GetType() : typeof(long);
             if (!Caches.TryGetValue(type, out var cacheData))
