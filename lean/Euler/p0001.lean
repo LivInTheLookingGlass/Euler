@@ -10,6 +10,8 @@ module
 
 import Mathlib.Tactic
 
+import Euler.Lib.Answers
+
 /-!
 Project Euler Problem 1
 
@@ -113,7 +115,7 @@ private lemma fast_recurrence (x : Nat) :
         · simp_all
 
 
-#guard fast 999 = 233168
+#eval check 1 (fast 999)
 
 
 theorem agrees_for_all : ∀ x, problem_def x = fast x := by
