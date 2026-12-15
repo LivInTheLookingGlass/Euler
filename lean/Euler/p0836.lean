@@ -36,7 +36,7 @@ public def problem_def : String :=
     "affine", "plane", "radically", "integral", "local", "field", "open", "oriented", "line",
     "section", "jacobian", "orthagonal", "kernel", "embedding"
   ]
-  String.ofList (bolded.map fun x => String.Pos.Raw.get! x 0)
+  String.ofList (bolded.map fun x => x.toSlice.front)
 
 
 public def fast : String :=
