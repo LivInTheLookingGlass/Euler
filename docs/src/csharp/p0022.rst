@@ -14,13 +14,13 @@ Includes
 Problem Solution
 ----------------
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: p0022
+.. cs:class:: p0022
 
-   .. csharp:inherits:: Euler.IEuler
+   .. cs:inherits:: Euler.IEuler
 
-   .. csharp:method:: object Answer()
+   .. cs:method:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0022.cs
    :language: csharp

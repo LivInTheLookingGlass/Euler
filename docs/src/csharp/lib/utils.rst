@@ -10,15 +10,15 @@ Includes
 - :csref:`System.IO`
 - :csref:`System.Runtime.InteropServices`
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: Utilities
+.. cs:class:: Utilities
 
-    .. csharp:method:: static string GetDataFileText(string name)
+    .. cs:method:: static string GetDataFileText(string name)
 
-    .. csharp:method:: static byte[] GetDataFileBytes(string name)
+    .. cs:method:: static byte[] GetDataFileBytes(string name)
 
-    .. csharp:method:: static object GetAnswer(ulong n)
+    .. cs:method:: static object GetAnswer(ulong n)
 
 .. literalinclude:: ../../../../csharp/Euler/include/utils.cs
    :language: csharp

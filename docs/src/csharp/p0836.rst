@@ -3,13 +3,13 @@ C# Implementation of Problem 836
 
 View source code :source:`csharp/Euler/p0836.cs`
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: p0836
+.. cs:class:: p0836
 
-   .. csharp:inherits:: Euler.IEuler
+   .. cs:inherits:: Euler.IEuler
 
-   .. csharp:method:: object Answer()
+   .. cs:method:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0836.cs
    :language: csharp

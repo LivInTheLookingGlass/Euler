@@ -49,17 +49,17 @@ build or test processes.
 Test Infrastructure
 -------------------
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: Euler.IEuler
+.. cs:class:: Euler.IEuler
 
-   .. csharp:method:: object Answer()
+   .. cs:method:: object Answer()
 
-.. csharp:namespace:: EulerTest
+.. cs:namespace:: EulerTest
 
-.. csharp:class:: EulerTest
+.. cs:class:: EulerTest
 
-   .. csharp:method:: Task EulerTest_Problem()
+   .. cs:method:: Task EulerTest_Problem()
 
       An Xunit theory that, for each registered solution, will test against the known answer and a one minute time limit.
 

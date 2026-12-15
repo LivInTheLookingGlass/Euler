@@ -1,3 +1,4 @@
+from datetime import date
 from fnmatch import fnmatch
 from os import environ, path, sep, walk
 from pathlib import Path
@@ -25,7 +26,7 @@ sys_path.insert(0, basedir + sep + 'python')
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 project = 'Euler'
-copyright = '2025, Olivia Appleton-Crocker'
+copyright = f'2018-{date.today().year}, Olivia Appleton-Crocker'
 author = 'Olivia Appleton-Crocker'
 rst_prolog = """
 .. meta::
@@ -68,7 +69,7 @@ extensions = [
     'notfound.extension',
     # 'breathe',
     'javasphinx',
-    'sphinx_csharp.csharp',
+    'sphinx_csharp',
     'sphinxcontrib.makedomain',
     'sphinx_tags',
     # 'sphinx-disqus',

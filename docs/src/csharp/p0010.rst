@@ -3,13 +3,13 @@ C# Implementation of Problem 10
 
 View source code :source:`csharp/Euler/p0010.cs`
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: p0010
+.. cs:class:: p0010
 
-   .. csharp:inherits:: Euler.IEuler
+   .. cs:inherits:: Euler.IEuler
 
-   .. csharp:method:: object Answer()
+   .. cs:method:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0010.cs
    :language: csharp
