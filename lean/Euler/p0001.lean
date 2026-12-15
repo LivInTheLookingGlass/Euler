@@ -6,9 +6,9 @@ Authors: Olivia Appleton
 
 module
 
-import Init.Prelude
+-- import Lean.Meta.Tactic.LibrarySearch
+
 import Mathlib.Tactic
-import Lean.Meta.Tactic.LibrarySearch
 
 /-!
 Project Euler Problem 1
@@ -36,9 +36,14 @@ public def problem_def (x : Nat) : Int :=
 private lemma problem_def_recurrence (x : Nat) :
   problem_def (x + 1) = problem_def x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
   by
-    conv_lhs =>
-      rw [problem_def]
-    grind only [#ff50]
+    rw [problem_def]
+    -- grind only [#ff50]
+    -- replaced with explicit proof via aesop? + apply?
+    simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.cast_add, Nat.cast_one,
+      add_tsub_cancel_right, Nat.cast_ite, CharP.cast_eq_zero]
+    split
+    · exact Eq.symm (Int.add_comm (problem_def x) (↑x + 1))
+    · simp_all only [not_or, add_zero]
 
 
 private def summation (up_to : Nat) (factor : Nat) : Nat :=
@@ -50,9 +55,8 @@ public def fast (x : Nat) : Int :=
   summation x 3 + summation x 5 - summation x 15
 
 
-private lemma add_div_two {A B : Nat} (hA : 2 ∣ A) :
-    A / 2 + B / 2 = (A + B) / 2 := by
-  omega
+private lemma add_div_two {A B : Nat} (hA : 2 ∣ A) : A / 2 + B / 2 = (A + B) / 2 :=
+  by omega
 
 
 private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
@@ -69,24 +73,18 @@ private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
       -- make it slightly easier to read
       generalize hq : x / f = q
       have h2 : (q + 1) * 2 * f / 2 = (q + 1) * f :=
-        by
-          rw [Nat.mul_comm, ← Nat.mul_assoc, Nat.mul_div_assoc, Nat.div_self]
-          · rw [Nat.mul_one, Nat.mul_comm]
-          · decide
-          · rfl
+        by simp [Nat.mul_comm, ←Nat.mul_assoc]
       have hA : 2 ∣ (q + 1) * 2 * f := by refine ⟨(q + 1) * f, by ring⟩
       -- combine terms and simplify
-      conv =>
-        rhs
+      conv_rhs =>
         rw [
           ←h2, add_div_two hA, Nat.mul_comm, Nat.add_comm, Nat.mul_comm, ←Nat.mul_add, Nat.mul_comm
         ]
       -- remove the denominator
       congr
-      rw [← Nat.mul_add, Nat.mul_comm]
+      rw [←Nat.mul_add, Nat.mul_comm]
     -- reminder, this is the case where (x + 1) % f ≠ 0
-    · simp_all
-      have ha : (x + 1) / f = x / f := by
+    · have ha : (x + 1) / f = x / f := by
         exact Nat.succ_div_of_mod_ne_zero h1_f
       simp_all
 
@@ -95,20 +93,22 @@ private lemma fast_recurrence (x : Nat) :
   fast (x + 1) = fast x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
     by
       unfold fast
-      rw [summation_recurrence x 3 (by decide)]
-      rw [summation_recurrence x 5 (by decide)]
-      rw [summation_recurrence x 15 (by decide)]
+      rw [
+        summation_recurrence x  3 (by decide),
+        summation_recurrence x  5 (by decide),
+        summation_recurrence x 15 (by decide)
+      ]
       by_cases h_mod_3 : (x + 1) % 3 = 0
       · by_cases h_mod_5 : (x + 1) % 5 = 0
         · have h_mod_15 : (x + 1) % 15 = 0 := by omega
-          simp_all
+          simp
           omega
         · have h_mod_15 : (x + 1) % 15 ≠ 0 := by omega
-          simp_all
+          simp
           omega
       · have h_mod_15 : (x + 1) % 15 ≠ 0 := by omega
         by_cases h_mod_5 : (x + 1) % 5 = 0
-        · simp_all
+        · simp
           omega
         · simp_all
 
@@ -116,15 +116,14 @@ private lemma fast_recurrence (x : Nat) :
 #guard fast 999 = 233168
 
 
-theorem agrees_up_to_999 : ∀ x, x ≤ 999 → problem_def x = fast x := by
+theorem agrees_for_all : ∀ x, problem_def x = fast x := by
   intro x
   induction x with
   | zero =>
-      rw [problem_def, fast]
-      unfold summation
-      simp_all
+      simp [problem_def, fast, summation]
   | succ x ih =>
-      intro hbound
-      have hx : x ≤ 999 := by omega
-      rw [problem_def_recurrence, fast_recurrence]
-      rw [ih hx]
+      simp [problem_def_recurrence, fast_recurrence, ih]
+
+
+theorem agrees_for_input : problem_def 999 = fast 999 := by
+  apply agrees_for_all
