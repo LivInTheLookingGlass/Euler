@@ -126,7 +126,7 @@ private lemma fast_recurrence (x : Nat) :
 #eval check 1 (fast 999)
 
 
-public theorem agrees_for_all : ∀ x, problemDef x = fast x := by
+private theorem agrees_for_all : ∀ x, problemDef x = fast x := by
   intro x
   induction x with
   | zero =>

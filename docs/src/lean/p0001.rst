@@ -7,9 +7,58 @@ Solution
 --------
 
 .. lean:fun:: public def problemDef (x : Nat) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:lemma:: private lemma problemDef_recurrence (x : Nat) : ...
+
+   This lemma proves the recurrence relation of the naive solution is
+
+   .. math::
+
+      p(x+1) = \begin{cases}
+         p(x) + x+1 & \text{if } x + 1 \!\!\mod 3 = 0 \lor x + 1 \!\!\mod 5 = 0\\
+         p(x)       & \text{otherwise}
+      \end{cases}
+
+.. lean:fun:: private def summation (up_to : Nat) (factor : Nat) : Nat
+
+   Helper function for the fast solution
+
 .. lean:fun:: public def fast (x : Nat) : Nat
-.. lean:theorem:: public theorem agrees_for_all : ∀ x, problemDef x = fast x
+
+   As in all of these files, this is the faster implementation. In this case, it is a closed form version of the promp.
+
+.. lean:lemma:: private lemma summation_recurrence (x : Nat) : ...
+
+   This lemma proves the recurrence relation of the helper function is
+
+   .. math::
+
+      p(x+1) = \begin{cases}
+         p(x) + x+1 & \text{if } x + 1 \!\!\mod p = 0\\
+         p(x)       & \text{otherwise}
+      \end{cases}
+
+.. lean:lemma:: private lemma fast_recurrence (x : Nat) : ...
+
+   This lemma proves the recurrence relation of the fast solution is
+
+   .. math::
+
+      p(x+1) = \begin{cases}
+         p(x) + x+1 & \text{if } x + 1 \!\!\mod 3 = 0 \lor x + 1 \!\!\mod 5 = 0\\
+         p(x)       & \text{otherwise}
+      \end{cases}
+
+.. lean:theorem:: private theorem agrees_for_all : ∀ x, problemDef x = fast x
+
+   Proves that for all inputs, the two solutions are equivalent. Utilizes :lean:lemma:`problemDef_recurrence` and
+   :lean:lemma::`fast_recurrence`.
+
 .. lean:theorem:: public theorem agrees_for_input : problemDef 999 = fast 999
+
+   Relies on :lean:theorem:`agrees_for_all` to prove equality.
 
 .. literalinclude:: ../../../lean/Euler/p0001.lean
    :language: Lean
