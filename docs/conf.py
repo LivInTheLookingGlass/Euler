@@ -247,6 +247,7 @@ def countfiles(lang):
         'Fortran': lambda _, filename: fnmatch(filename, '*.f90'),
         'Java': lambda _, filename: fnmatch(filename, '*.java'),
         'JavaScript': lambda _, filename: fnmatch(filename, '*.js'),
+        'Lean': lambda _, filename: fnmatch(filename, '*.lean'),
         'Lua': lambda _, filename: fnmatch(filename, '*.lua'),
         'Makefile': lambda _, filename: filename == 'Makefile',
         'Python': lambda root, filename: fnmatch(filename, '*.py'),
