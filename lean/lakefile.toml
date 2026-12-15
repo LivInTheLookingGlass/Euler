@@ -1,0 +1,23 @@
+name = "euler"
+version = "0.1.0"
+license = "GLPv3"
+keywords = ["math"]
+defaultTargets = ["Euler"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+weak.linter.hashCommand = false
+weak.linter.privateModule = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Euler"
+globs = ['Euler.+']
