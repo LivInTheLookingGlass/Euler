@@ -59,7 +59,7 @@ Dependencies
 ------------
 
 I try to keep the dependencies of this project as small as possible.
-At the moment there are no dependencies for this section.
+At the moment the only dependency is Mathlib.
 
 Problems Solved
 ---------------
