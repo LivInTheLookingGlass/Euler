@@ -69,7 +69,6 @@ public def problemDef : Nat :=
       obtain ⟨left, right⟩ := h
       obtain ⟨left, right_1⟩ := left
       rfl
-    -- ^ I probably need to rewrite rev_string to make this work
     have hpp_in_pal : pp ∈ palindromes := by
       refine List.mem_filter.mpr ?_
       constructor
