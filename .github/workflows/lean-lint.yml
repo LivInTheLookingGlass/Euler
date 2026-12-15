@@ -2,6 +2,10 @@ name: Lean Lint
 
 on:
   push:
+    paths:
+      - 'lean/**'
+      - '!lean/README.rst'
+      - '.github/workflows/lean-lint.yml'
   workflow_dispatch:
   schedule:
   - cron: "0 0 1 * *"
@@ -9,9 +13,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
+
       - name: "run `lean-action` with only `lint: true`"
         id: lean-action
         uses: leanprover/lean-action@v1

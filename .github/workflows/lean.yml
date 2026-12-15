@@ -2,6 +2,10 @@ name: Lean
 
 on:
   push:
+    paths:
+      - 'lean/**'
+      - '!lean/README.rst'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
   schedule:
   - cron: "0 0 1 * *"
@@ -9,13 +13,34 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-      - name: "run `lean-action` with only `build: true`"
+
+      - name: "run `lean-action` with to fetch Mathlib"
         id: lean-action
         uses: leanprover/lean-action@v1
         with:
-          build: true
           auto-config: false
           lake-package-directory: "lean"
+
+      - name: "Build library files"
+        run: |
+          cd lean
+          for f in Euler/Lib/*.lean; do
+            module=${f%.lean}
+            module=${module//\//.}
+            echo
+            echo "Building $module"
+            lake build "$module"
+          done
+
+      - name: "Building questions with individual timeouts"
+        run: |
+          cd lean
+          for f in Euler/*.lean; do
+            module=${f%.lean}
+            module=${module//\//.}
+            echo
+            echo "Testing $module"
+            timeout 60s lake build "$module"
+          done
