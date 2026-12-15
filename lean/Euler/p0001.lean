@@ -108,49 +108,19 @@ private lemma fast_recurrence (x : Nat) :
       rw [summation_recurrence x 3 (by decide)]
       rw [summation_recurrence x 5 (by decide)]
       rw [summation_recurrence x 15 (by decide)]
-      induction x with
-      | zero => simp_all
-      | succ x ih =>
-        by_cases h1_3 : (x + 1) % 3 = 0
-        · by_cases h1_5 : (x + 1) % 5 = 0
-          · have h1_15 : (x + 1) % 15 = 0 := by omega
-            by_cases h2_3 : (x + 2) % 3 = 0
-            · by_cases h2_5 : (x + 2) % 5 = 0
-              · omega
-              · omega
-            · by_cases h2_5 : (x + 2) % 5 = 0
-              · omega
-              · have h2_15 : (x + 2) % 15 ≠ 0 := by omega
-                simp_all
-          · have h1_15 : (x + 1) % 15 ≠ 0 := by omega
-            by_cases h2_3 : (x + 2) % 3 = 0
-            · by_cases h2_5 : (x + 2) % 5 = 0
-              · omega
-              · have h2_15 : (x + 2) % 15 ≠ 0 := by omega
-                omega
-            · have h2_15 : (x + 2) % 15 ≠ 0 := by omega
-              by_cases h2_5 : (x + 2) % 5 = 0
-              · simp_all
-                omega
-              · simp_all
-        · have h1_15 : (x + 1) % 15 ≠ 0 := by omega
-          by_cases h1_5 : (x + 1) % 5 = 0
-          · by_cases h2_3 : (x + 2) % 3 = 0
-            · by_cases h2_5 : (x + 2) % 5 = 0
-              · have h1_15 : (x + 2) % 15 = 0 := by omega
-                omega
-              · simp_all
-                omega
-            · have h1_15 : (x + 2) % 15 ≠ 0 := by omega
-              by_cases h2_5 : (x + 2) % 5 = 0
-              · omega
-              · simp_all
-          · by_cases h2_5 : (x + 2) % 5 = 0
-            · simp_all
-              omega
-            · have h2_15 : (x + 2) % 15 ≠ 0 := by omega
-              simp_all
-              omega
+      by_cases h_mod_3 : (x + 1) % 3 = 0
+      · by_cases h_mod_5 : (x + 1) % 5 = 0
+        · have h_mod_15 : (x + 1) % 15 = 0 := by omega
+          simp_all
+          omega
+        · have h_mod_15 : (x + 1) % 15 ≠ 0 := by omega
+          simp_all
+          omega
+      · have h_mod_15 : (x + 1) % 15 ≠ 0 := by omega
+        by_cases h_mod_5 : (x + 1) % 5 = 0
+        · simp_all
+          omega
+        · simp_all
 
 
 #guard fast 999 = 233168
