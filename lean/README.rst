@@ -59,4 +59,6 @@ At the moment there are no dependencies for this section.
 Problems Solved
 ---------------
 
--  ☒ `1 <./src/p0001.lean>`__
+-  ☒ `1 <./Euler/p0001.lean>`__
+-  ☒ `4 <./Euler/p0004.lean>`__
+-  ☒ `836 <./Euler/p0836.lean>`__
