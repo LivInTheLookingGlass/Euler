@@ -6,7 +6,7 @@ View source code :source:`lean/Euler/p0001.lean`
 Solution
 --------
 
-.. lean:fun:: public def problemDef (x : Nat) : Nat
+.. lean:fun:: public def problemDef (x : Nat) : Int
 
    As in all of these files, this is the naive implementation of the problem, using the literal language involved.
 
@@ -17,7 +17,10 @@ Solution
    .. math::
 
       p(x+1) = \begin{cases}
-         p(x) + x+1 & \text{if } x + 1 \!\!\mod 3 = 0 \lor x + 1 \!\!\mod 5 = 0\\
+         p(x) + x+1 & \text{if either } \begin{cases}
+            x + 1 \!\!\mod 3 = 0 & \\
+            x + 1 \!\!\mod 5 = 0 &
+         \end{cases}\\
          p(x)       & \text{otherwise}
       \end{cases}
 
@@ -25,7 +28,7 @@ Solution
 
    Helper function for the fast solution
 
-.. lean:fun:: public def fast (x : Nat) : Nat
+.. lean:fun:: public def fast (x : Nat) : Int
 
    As in all of these files, this is the faster implementation. In this case, it is a closed form version of the promp.
 
@@ -42,19 +45,22 @@ Solution
 
 .. lean:lemma:: private lemma fast_recurrence (x : Nat) : ...
 
-   This lemma proves the recurrence relation of the fast solution is
+   This lemma utilizes :lean:lemma:`summation_recurrence` to prove that the recurrence relation of the fast solution is
 
    .. math::
 
       p(x+1) = \begin{cases}
-         p(x) + x+1 & \text{if } x + 1 \!\!\mod 3 = 0 \lor x + 1 \!\!\mod 5 = 0\\
+         p(x) + x+1 & \text{if either } \begin{cases}
+            x + 1 \!\!\mod 3 = 0 & \\
+            x + 1 \!\!\mod 5 = 0 &
+         \end{cases}\\
          p(x)       & \text{otherwise}
       \end{cases}
 
 .. lean:theorem:: private theorem agrees_for_all : ∀ x, problemDef x = fast x
 
    Proves that for all inputs, the two solutions are equivalent. Utilizes :lean:lemma:`problemDef_recurrence` and
-   :lean:lemma::`fast_recurrence`.
+   :lean:lemma:`fast_recurrence`.
 
 .. lean:theorem:: public theorem agrees_for_input : problemDef 999 = fast 999
 
