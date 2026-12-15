@@ -4,13 +4,18 @@ COV?=false
 SRC_DIR=src
 
 
+.PHONY: lint
+lint:
+	lake lint
+
+
 .PHONY: test
 test:
-	./test_runner
+	lake build
 
 test_%:
 	@$(MAKE) test $(MFLAGS)
 
 .PHONY: clean
 clean:
-	@rm -rf $(BUILD_DIR) test_runner problems.f90
+	lake clean

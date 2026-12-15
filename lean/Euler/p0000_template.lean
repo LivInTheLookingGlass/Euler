@@ -10,6 +10,8 @@ module
 
 import Mathlib.Tactic
 
+meta import Euler.Lib.Answers
+
 import Euler.Lib.Answers
 
 /-!
@@ -22,20 +24,24 @@ Problem:
 <Problem Description>
 -/
 
-public def problem_def : Int :=
-  -- The simplest framing of the problem definition
+/--
+The simplest framing of the problem definition
+-/
+public def problemDef : Int :=
   -- Add whatever args are needed
   0
 
 
+/--
+The faster solution to the problem
+-/
 public def fast : Int :=
-  -- The faster solution to the problem
-  -- Match args to problem_def
+  -- Match args to problemDef
   0
 
 
 -- #eval check <id> (fast <args>)
 
 
-theorem agrees_for_input : problem_def = fast := by
+theorem agrees_for_input : problemDef = fast := by
   rfl

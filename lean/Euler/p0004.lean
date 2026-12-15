@@ -6,15 +6,19 @@ Authors: Olivia Appleton
 
 module
 
+meta import Mathlib.Data.Nat.Digits.Defs
+
 import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Tactic
+
+meta import Euler.Lib.Answers
 
 import Euler.Lib.Answers
 
 /-!
 Project Euler Problem Template
 
-Part of the challenge for me was to do the problem_def in pure functional code. I didn't want to
+Part of the challenge for me was to do the problemDef in pure functional code. I didn't want to
 "pollute" this with a `do` block. Of course, I still don't know of a more optimal way to solve
 this. Some day I'll revisit this when I do.
 
@@ -32,17 +36,19 @@ the product of two 2-digit numbers is 9009 = 91 × 99.
 Find the largest palindrome made from the product of two 3-digit numbers.
 -/
 
-private def is_palindrome (x : Nat) : Bool :=
+private def isPalindrome (x : Nat) : Bool :=
   let digits := Nat.digits 10 x
   digits = digits.reverse
 
 
-public def problem_def : Nat :=
-  -- The simplest framing of the problem definition
+/--
+The simplest framing of the problem definition
+-/
+public def problemDef : Nat :=
   let three_digits := (100...1000).toList
   let combos := three_digits.product three_digits
   let products := combos.map (fun x => x.1 * x.2)
-  let palindromes := products.filter is_palindrome
+  let palindromes := products.filter isPalindrome
   palindromes.max (by
     -- This is going to be a proof by example
     let p := 111
@@ -56,7 +62,7 @@ public def problem_def : Nat :=
         let a := (p, p)
         refine ⟨a, hpp_c, (by dsimp [a])⟩
     )
-    have hpp_pal : is_palindrome pp := by
+    have hpp_pal : isPalindrome pp := by
       simp_all only [List.pair_mem_product, List.mem_map, Prod.exists, p, combos, products, pp]
       obtain ⟨w, h⟩ := hpp
       obtain ⟨w_1, h⟩ := h
@@ -73,14 +79,16 @@ public def problem_def : Nat :=
   )
 
 
+/--
+The faster solution to the problem
+Other than using a `do` block, I don't think I can evaluate this much faster
+-/
 public def fast : Int :=
-  -- The faster solution to the problem
-  -- Other than using a `do` block, I don't think I can evaluate this much faster
-  problem_def
+  problemDef
 
 
 #eval! check 4 fast
 
 
-theorem agrees_for_input : problem_def = fast := by
+theorem agrees_for_input : problemDef = fast := by
   rfl

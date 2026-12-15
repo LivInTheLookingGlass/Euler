@@ -10,6 +10,8 @@ module
 
 import Mathlib.Tactic
 
+meta import Euler.Lib.Answers
+
 import Euler.Lib.Answers
 
 /-!
@@ -30,8 +32,10 @@ Define f(m,p) as the maximal possible discriminant of the **jacobian** associate
 Find f(20230401, 57). Give as your answer the concatenation of the first letters of each bolded word
 -/
 
-public def problem_def : String :=
-  -- The simplest framing of the problem definition
+/--
+The simplest framing of the problem definition
+-/
+public def problemDef : String :=
   let bolded := [
     "affine", "plane", "radically", "integral", "local", "field", "open", "oriented", "line",
     "section", "jacobian", "orthagonal", "kernel", "embedding"
@@ -39,6 +43,9 @@ public def problem_def : String :=
   String.ofList (bolded.map fun x => x.toSlice.front)
 
 
+/--
+The faster solution to the problem
+-/
 public def fast : String :=
   -- The faster solution to the problem
   "aprilfoolsjoke"
@@ -47,5 +54,5 @@ public def fast : String :=
 #eval check 836 fast
 
 
-theorem agrees_for_input : problem_def = fast := by
+theorem agrees_for_input : problemDef = fast := by
   rfl

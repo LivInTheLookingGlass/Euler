@@ -10,6 +10,8 @@ module
 
 import Mathlib.Tactic
 
+meta import Euler.Lib.Answers
+
 import Euler.Lib.Answers
 
 /-!
@@ -26,26 +28,28 @@ get 3, 5, 6 and 9. The sum of these multiples is 23.
 Find the sum of all the multiples of 3 or 5 below 1000.
 -/
 
-public def problem_def (x : Nat) : Int :=
-  -- The simplest framing of the problem definition
+/--
+The simplest framing of the problem definition
+-/
+public def problemDef (x : Nat) : Int :=
   if x = 0 then
     0
   else if x % 3 = 0 ∨ x % 5 = 0 then
-    x + problem_def (x - 1)
+    x + problemDef (x - 1)
   else
-    problem_def (x - 1)
+    problemDef (x - 1)
 
 
-private lemma problem_def_recurrence (x : Nat) :
-  problem_def (x + 1) = problem_def x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
+private lemma problemDef_recurrence (x : Nat) :
+  problemDef (x + 1) = problemDef x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
   by
-    rw [problem_def]
+    rw [problemDef]
     -- grind only [#ff50]
     -- replaced with explicit proof via aesop? + apply?
     simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.cast_add, Nat.cast_one,
       add_tsub_cancel_right, Nat.cast_ite, CharP.cast_eq_zero]
     split
-    · exact Eq.symm (Int.add_comm (problem_def x) (↑x + 1))
+    · exact Eq.symm (Int.add_comm (problemDef x) (↑x + 1))
     · simp_all only [not_or, add_zero]
 
 
@@ -54,8 +58,10 @@ private def summation (up_to : Nat) (factor : Nat) : Nat :=
   (n + 1) * n * factor / 2
 
 
+/--
+The faster solution to the problem
+-/
 public def fast (x : Nat) : Int :=
-  -- The faster solution to the problem
   summation x 3 + summation x 5 - summation x 15
 
 
@@ -120,14 +126,14 @@ private lemma fast_recurrence (x : Nat) :
 #eval check 1 (fast 999)
 
 
-theorem agrees_for_all : ∀ x, problem_def x = fast x := by
+theorem agrees_for_all : ∀ x, problemDef x = fast x := by
   intro x
   induction x with
   | zero =>
-      simp [problem_def, fast, summation]
+      simp [problemDef, fast, summation]
   | succ x ih =>
-      simp [problem_def_recurrence, fast_recurrence, ih]
+      simp [problemDef_recurrence, fast_recurrence, ih]
 
 
-theorem agrees_for_input : problem_def 999 = fast 999 := by
+theorem agrees_for_input : problemDef 999 = fast 999 := by
   apply agrees_for_all

@@ -34,7 +34,12 @@ the number of CPUs on the system.
 clean
 ~~~~~
 
-This removes any build files, as well as the test runner executable
+This removes any build files.
+
+lint
+~~~~
+
+This recipe indicates any stylistic errors that have crept in.
 
 Tests
 -----

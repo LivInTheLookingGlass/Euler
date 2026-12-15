@@ -15,6 +15,10 @@ There are lots of place that might generate a `panic!` or error. That's kinda on
 file I value minimalism over error-handling, since I control the inputs.
 -/
 
+
+/--
+A small wrapper around the two types of answers found in Project Euler
+-/
 public inductive Answer where
   | text   : String → Answer
   | number : Int    → Answer
@@ -25,8 +29,13 @@ private def Answer.repr : Answer → String
   | .text s   => s
   | .number n => toString n
 
-
+/--
+Boilerplate that indicates something can be converted to Answer
+-/
 public class ToAnswer (α : Type) where
+  /--
+  Boilerplate that does the conversion
+  -/
   toAnswer : α → Answer
 
 
@@ -52,7 +61,9 @@ private def lookup (wanted_id : Nat) : IO Answer := do
     | _ => pure ()  -- no-op
   throw <| IO.userError s!"Answer not found for id {wanted_id}"
 
-
+/--
+This function, when run in #eval, will verify your output against the canonical answer
+-/
 public def check {α : Type} [ToAnswer α] [ToString α] (id : Nat) (actual : α) : IO Unit := do
   let expected ← lookup id
   if expected != ToAnswer.toAnswer actual then
