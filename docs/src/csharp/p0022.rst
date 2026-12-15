@@ -16,11 +16,9 @@ Problem Solution
 
 .. cs:namespace:: Euler
 
-.. cs:class:: p0022
+.. cs:class:: p0022 : Euler.IEuler
 
-   .. cs:inherits:: Euler.IEuler
-
-   .. cs:method:: object Answer()
+   .. cs:function:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0022.cs
    :language: csharp

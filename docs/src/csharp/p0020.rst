@@ -8,11 +8,9 @@ Problem Solution
 
 .. cs:namespace:: Euler
 
-.. cs:class:: p0020
+.. cs:class:: p0020 : Euler.IEuler
 
-   .. cs:inherits:: Euler.IEuler
-
-   .. cs:method:: object Answer()
+   .. cs:function:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0020.cs
    :language: csharp

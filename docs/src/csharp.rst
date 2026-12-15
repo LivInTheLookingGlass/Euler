@@ -53,13 +53,13 @@ Test Infrastructure
 
 .. cs:class:: Euler.IEuler
 
-   .. cs:method:: object Answer()
+   .. cs:function:: object Answer()
 
 .. cs:namespace:: EulerTest
 
 .. cs:class:: EulerTest
 
-   .. cs:method:: Task EulerTest_Problem()
+   .. cs:function:: Task EulerTest_Problem()
 
       An Xunit theory that, for each registered solution, will test against the known answer and a one minute time limit.
 

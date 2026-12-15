@@ -5,11 +5,9 @@ View source code :source:`csharp/Euler/p0001.cs`
 
 .. cs:namespace:: Euler
 
-.. cs:class:: p0001
+.. cs:class:: p0001 : Euler.IEuler
 
-   .. cs:inherits:: Euler.IEuler
-
-   .. cs:method:: object Answer()
+   .. cs:function:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0001.cs
    :language: csharp

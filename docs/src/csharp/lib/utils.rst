@@ -14,11 +14,11 @@ Includes
 
 .. cs:class:: Utilities
 
-    .. cs:method:: static string GetDataFileText(string name)
+    .. cs:function:: static string GetDataFileText(string name)
 
-    .. cs:method:: static byte[] GetDataFileBytes(string name)
+    .. cs:function:: static byte[] GetDataFileBytes(string name)
 
-    .. cs:method:: static object GetAnswer(ulong n)
+    .. cs:function:: static object GetAnswer(ulong n)
 
 .. literalinclude:: ../../../../csharp/Euler/include/utils.cs
    :language: csharp
