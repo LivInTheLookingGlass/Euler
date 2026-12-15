@@ -56,49 +56,39 @@ private lemma add_div_two {A B : Nat} (hA : 2 ∣ A) :
 
 
 private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
-  summation (x + 1) f = (if (x + 1) % f = 0 then x + 1 else 0) + summation x f :=
-    by
-      unfold summation
-      by_cases h1_f : (x + 1) % f = 0
-      · have ha : (x + 1) / f = x / f + 1 := by exact Nat.succ_div_of_mod_eq_zero h1_f
-        simp_all only [gt_iff_lt, ↓reduceIte]
-        rw [Nat.mul_succ]
-        have h1 : x + 1 = (x / f + 1) * f := by
-          refine (Nat.eq_div_iff_mul_eq_left ?_ ?_).mp (id (Eq.symm ha))
-          · omega
-          · omega
-        conv =>
-          rhs
-          rw [h1]
-        generalize hq : x / f = q
-        rw [← Nat.mul_add_one]
-        have h2 : (q + 1) * 2 * f / 2 = (q + 1) * f :=
-          by
-            rw [Nat.mul_comm, ← Nat.mul_assoc, Nat.mul_div_assoc, Nat.div_self]
-            · rw [Nat.mul_one, Nat.mul_comm]
-            · decide
-            · rfl
-        rw [← h2]
-        have hA : 2 ∣ (q + 1) * 2 * f := by
-          refine ⟨(q + 1) * f, ?_⟩
-          ring
-        rw [add_div_two hA]
-        congr
-        conv =>
-          rhs
-          rw [Nat.mul_comm, Nat.add_comm, Nat.mul_comm, ← Nat.mul_add, Nat.mul_comm]
-        congr
-        conv =>
-          rhs
-          rw [← Nat.mul_add, Nat.mul_comm]
-      · simp_all
-        congr 2
-        have ha : (x + 1) / f = x / f := by
-          have hf0 : 0 < f := by omega
-          have hf_0 : x % f < f := Nat.mod_lt x hf0
-          have hf_1 : (x + 1) % f < f := Nat.mod_lt (x + 1) hf0
-          exact Nat.succ_div_of_mod_ne_zero h1_f
-        simp_all
+    summation (x + 1) f = (if (x + 1) % f = 0 then x + 1 else 0) + summation x f :=
+  by
+    unfold summation
+    by_cases h1_f : (x + 1) % f = 0
+    · have ha : (x + 1) / f = x / f + 1 := by exact Nat.succ_div_of_mod_eq_zero h1_f
+      simp_all only [gt_iff_lt, ↓reduceIte]
+      -- to start with, get the rhs onto the same denominator
+      have h1 : x + 1 = (x / f + 1) * f := by
+        refine (Nat.eq_div_iff_mul_eq_left (by omega) (by omega)).mp (id (Eq.symm ha))
+      rw [h1]
+      -- make it slightly easier to read
+      generalize hq : x / f = q
+      have h2 : (q + 1) * 2 * f / 2 = (q + 1) * f :=
+        by
+          rw [Nat.mul_comm, ← Nat.mul_assoc, Nat.mul_div_assoc, Nat.div_self]
+          · rw [Nat.mul_one, Nat.mul_comm]
+          · decide
+          · rfl
+      have hA : 2 ∣ (q + 1) * 2 * f := by refine ⟨(q + 1) * f, by ring⟩
+      -- combine terms and simplify
+      conv =>
+        rhs
+        rw [
+          ←h2, add_div_two hA, Nat.mul_comm, Nat.add_comm, Nat.mul_comm, ←Nat.mul_add, Nat.mul_comm
+        ]
+      -- remove the denominator
+      congr
+      rw [← Nat.mul_add, Nat.mul_comm]
+    -- reminder, this is the case where (x + 1) % f ≠ 0
+    · simp_all
+      have ha : (x + 1) / f = x / f := by
+        exact Nat.succ_div_of_mod_ne_zero h1_f
+      simp_all
 
 
 private lemma fast_recurrence (x : Nat) :
