@@ -27,6 +27,7 @@ Find the sum of all the multiples of 3 or 5 below 1000.
 -/
 
 public def problem_def (x : Nat) : Int :=
+  -- The simplest framing of the problem definition
   if x = 0 then
     0
   else if x % 3 = 0 ∨ x % 5 = 0 then
@@ -54,6 +55,7 @@ private def summation (up_to : Nat) (factor : Nat) : Nat :=
 
 
 public def fast (x : Nat) : Int :=
+  -- The faster solution to the problem
   summation x 3 + summation x 5 - summation x 15
 
 
