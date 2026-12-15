@@ -25,6 +25,8 @@ Olivia's Project Euler Solutions
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/eslint.yml
 .. |Leani| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lean.yml?logo=github&label=Lean%20Tests
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lean.yml
+.. |LeanLint| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lean-lint.yml?logo=github&label=Lean%20Lint
+   :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lean-lint.yml
 .. |Luai| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lua.yml?logo=github&label=Lua%20Tests
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lua.yml
 .. |LuaCheck| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lua-lint.yml?logo=github&label=LuaCheck
@@ -105,7 +107,8 @@ Olivia's Project Euler Solutions
    |            | Browser [#]_               |        | |CodeQL| |br|     |
    |            |                            |        | |ESLint|          |
    +------------+----------------------------+--------+-------------------+
-   | Lean       | Lean 4                     | 3      | |Leani|           |        |
+   | Lean       | Lean 4                     | 3      | |Leani| |br|      |
+   |            |                            |        | |LeanLint|        |        |
    +------------+----------------------------+--------+-------------------+
    | Lua        | PUC-Rio Lua 5+ [#]_        | 23     | |Luai| |br|       |
    |            |                            |        | |Lu-Cov| |br|     |

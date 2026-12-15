@@ -1,0 +1,21 @@
+name: Lean Lint
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+  - cron: "0 0 1 * *"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: "run `lean-action` with only `lint: true`"
+        id: lean-action
+        uses: leanprover/lean-action@v1
+        with:
+          lint: false
+          auto-config: false
+          lake-package-directory: "lean"
