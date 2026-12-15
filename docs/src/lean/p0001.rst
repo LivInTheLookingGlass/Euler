@@ -6,8 +6,10 @@ View source code :source:`lean/Euler/p0001.lean`
 Solution
 --------
 
-.. lean:function:: public def problemDef (x : Nat) : Nat
-.. lean:function:: public def fast (x : Nat) : Nat
+.. lean:fun:: public def problemDef (x : Nat) : Nat
+.. lean:fun:: public def fast (x : Nat) : Nat
+.. lean:theorem:: public theorem agrees_for_all : ∀ x, problemDef x = fast x
+.. lean:theorem:: public theorem agrees_for_input : problemDef 999 = fast 999
 
 .. literalinclude:: ../../../lean/Euler/p0001.lean
    :language: Lean

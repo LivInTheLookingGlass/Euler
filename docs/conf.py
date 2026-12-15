@@ -148,7 +148,7 @@ langcodes = [
     ('js', 'javascript'),       # sphinx_js
     # ('ju', 'julia'),
     # ('kt', 'kotlin'),
-    ('ln', 'lean'),
+    ('ln', 'lean'),             # hacked together with sphinxcontrib-domaintools, but sphinxcontrib-lean might work
     # ('ls', 'lisp'),           # sphinxcontrib-cldomain
     ('lu', 'lua'),              # sphinx-lua or sphinxcontrib-luadomain
     # ('ma', 'matlab'),         # sphinxcontrib-matlabdomain
@@ -338,7 +338,7 @@ def setup(app):
         'lean',
         'Lean',
         {
-            'def': {},
+            'fun': {},
             'theorem': {},
             'lemma': {},
             'inductive': {},
