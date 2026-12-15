@@ -23,6 +23,8 @@ Olivia's Project Euler Solutions
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/javascript.yml
 .. |ESLint| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/eslint.yml?logo=github&label=ESLint
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/eslint.yml
+.. |Leani| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lean.yml?logo=github&label=Lean%20Tests
+   :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lean.yml
 .. |Luai| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lua.yml?logo=github&label=Lua%20Tests
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lua.yml
 .. |LuaCheck| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lua-lint.yml?logo=github&label=LuaCheck
@@ -102,6 +104,8 @@ Olivia's Project Euler Solutions
    |            | Bun 1.0+ |br|              |        | |Js-Cov| |br|     |
    |            | Browser [#]_               |        | |CodeQL| |br|     |
    |            |                            |        | |ESLint|          |
+   +------------+----------------------------+--------+-------------------+
+   | Lean       | Lean 4                     | 3      | |Leani|           |        |
    +------------+----------------------------+--------+-------------------+
    | Lua        | PUC-Rio Lua 5+ [#]_        | 23     | |Luai| |br|       |
    |            |                            |        | |Lu-Cov| |br|     |
@@ -201,6 +205,7 @@ Makefile will direct recipes using prefixes
 -  ``make fr_*`` will go to the fortran Makefile
 -  ``make ja_*`` will go to the java Makefile
 -  ``make js_*`` will go to the javascript Makefile
+-  ``make ln_*`` will go to the lua Makefile
 -  ``make lu_*`` will go to the lua Makefile
 -  ``make py_*`` will go to the python Makefile
 -  ``make rs_*`` will go to the rust Makefile

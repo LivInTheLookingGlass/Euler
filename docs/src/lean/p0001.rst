@@ -1,0 +1,16 @@
+Lean Implementation of Problem 1
+================================
+
+View source code :source:`lean/Euler/p0001.lean`
+
+Solution
+--------
+
+.. lean:function:: public def problemDef (x : Nat) : Nat
+.. lean:function:: public def fast (x : Nat) : Nat
+
+.. literalinclude:: ../../../lean/Euler/p0001.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: divisibility

@@ -148,6 +148,7 @@ langcodes = [
     ('js', 'javascript'),       # sphinx_js
     # ('ju', 'julia'),
     # ('kt', 'kotlin'),
+    ('ln', 'lean'),
     # ('ls', 'lisp'),           # sphinxcontrib-cldomain
     ('lu', 'lua'),              # sphinx-lua or sphinxcontrib-luadomain
     # ('ma', 'matlab'),         # sphinxcontrib-matlabdomain
@@ -180,6 +181,8 @@ extlinks = {
     f'{code}-s': (f'./src/{lang}/p%s.html', '⏱%.0s') for (code, lang) in langcodes
 } | {
     f'{code}-i': (f'./src/{lang}/p%s.html', '🛠%.0s') for (code, lang) in langcodes
+} | {
+    f'{code}-np': (f'./src/{lang}/p%s.html', '※%.0s') for (code, lang) in langcodes
 }
 extlinks_detect_hardcoded_links = True
 
@@ -326,5 +329,18 @@ def setup(app):
             'struct': {},
             'trait': {},
             'macro': {},
+        }
+    ))
+
+    app.add_domain(custom_domain(
+        'LeanDomain',
+        'lean',
+        'Lean',
+        {
+            'def': {},
+            'theorem': {},
+            'lemma': {},
+            'inductive': {},
+            'class': {},
         }
     ))

@@ -1,0 +1,18 @@
+Lean Implementation of Problem 836
+==================================
+
+View source code :source:`lean/Euler/p0836.lean`
+
+Solution
+--------
+
+.. .. lua:function:: solution()
+
+..     :return: The solution to problem 836
+..     :rtype: number
+
+.. literalinclude:: ../../../lean/Euler/p0836.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: word-problem
