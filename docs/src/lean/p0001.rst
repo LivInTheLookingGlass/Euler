@@ -30,7 +30,7 @@ Solution
 
 .. lean:fun:: public def fast (x : Nat) : Int
 
-   As in all of these files, this is the faster implementation. In this case, it is a closed form version of the promp.
+   As in all of these files, this is the faster implementation. In this case, it is a closed form version of the prompt.
 
 .. lean:lemma:: private lemma summation_recurrence (x : Nat) : ...
 

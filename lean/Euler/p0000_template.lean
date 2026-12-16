@@ -43,5 +43,5 @@ public def fast : Int :=
 -- #eval check <id> (fast <args>)
 
 
-theorem agrees_for_input : problemDef = fast := by
+public theorem agrees_for_input : problemDef = fast := by
   rfl

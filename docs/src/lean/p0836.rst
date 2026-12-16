@@ -6,10 +6,15 @@ View source code :source:`lean/Euler/p0836.lean`
 Solution
 --------
 
-.. .. lua:function:: solution()
+.. lean:fun:: public def problemDef (x : Nat) : String
 
-..     :return: The solution to problem 836
-..     :rtype: number
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:fun:: public def fast (x : Nat) : String
+
+   As in all of these files, this is the faster implementation. In this case, it is a closed form version of the prompt.
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef = fast
 
 .. literalinclude:: ../../../lean/Euler/p0836.lean
    :language: Lean

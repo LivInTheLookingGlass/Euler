@@ -6,10 +6,22 @@ View source code :source:`lean/Euler/p0004.lean`
 Solution
 --------
 
-.. .. lua:function:: solution()
+.. lean:fun:: private def isPalindrome (x : Nat) : Bool
 
-..     :return: The solution to problem 4
-..     :rtype: number
+.. lean:fun:: public def problemDef (x : Nat) : Int
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+   This case in particular includes a *very* involved proof that the set of palindromes generated is not empty. That
+   proof is the vast majority of this function's definition, and is the primary reason it was not expanded from
+   "three digit factors" to "n digit factors".
+
+.. lean:fun:: public def fast (x : Nat) : Int
+
+   As in all of these files, this is the faster implementation. In this case it is the same as :lean:fun:`problemDef`
+   because the possible optimizations are not worth the additional burden of proving correctness.
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef = fast
 
 .. literalinclude:: ../../../lean/Euler/p0004.lean
    :language: Lean

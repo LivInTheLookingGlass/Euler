@@ -343,5 +343,6 @@ def setup(app):
             'lemma': {},
             'inductive': {},
             'class': {},
+            'instance': {},
         }
     ))

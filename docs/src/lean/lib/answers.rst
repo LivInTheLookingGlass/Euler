@@ -3,15 +3,26 @@ Answers.lean
 
 View source code :source:`lean/Euler/Lib/Answers.lua`
 
-.. .. lua:function:: factorial(n)
+.. lean:inductive:: Answer
 
-..     :return: The factorial of n
-..     :rtype: number
+   This type holds a ``String`` or ``Int``, the two types that comprise Project Euler answers
 
-.. .. lua:function:: n_choose_r(n, r)
+.. lean:fun:: private def Answer.repr : Answer → String
 
-..     :return: The number of ways to choose r elements from a sample of size n
-..     :rtype: number
+.. lean:class:: ToAnswer (α : Type) where toAnswer : α → Answer
+
+   .. lean:instance:: public instance : ToAnswer Int where ...
+   .. lean:instance:: public instance : ToAnswer String where ...
+
+.. lean:fun:: private def lookup (wanted_id : Nat) : IO Answer
+
+   Looks up the answer to a given problem in the TSV file of canonical answers. May generate an error if the answer is
+   not found, or a ``panic!`` if the found answer is malformed.
+
+.. lean:fun:: public def check {α : Type} [ToAnswer α] [ToString α] (id : Nat) (actual : α) : IO Unit
+
+   This function, when run in ``#eval``, will verify your output against the canonical answer. May generate an error or
+   ``panic!`` via :lean:fun:`lookup`, or an error if the provided answer is incorrect.
 
 .. literalinclude:: ../../../../lean/Euler/Lib/Answers.lean
    :language: Lean

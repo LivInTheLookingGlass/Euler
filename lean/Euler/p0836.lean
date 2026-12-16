@@ -54,5 +54,5 @@ public def fast : String :=
 #eval check 836 fast
 
 
-theorem agrees_for_input : problemDef = fast := by
+public theorem agrees_for_input : problemDef = fast := by
   rfl

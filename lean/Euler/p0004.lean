@@ -89,5 +89,5 @@ public def fast : Int :=
 #eval! check 4 fast
 
 
-theorem agrees_for_input : problemDef = fast := by
+public theorem agrees_for_input : problemDef = fast := by
   rfl
