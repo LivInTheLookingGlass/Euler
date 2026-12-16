@@ -43,6 +43,10 @@ public instance : ToAnswer Int where
   toAnswer := Answer.number
 
 
+public instance : ToAnswer Nat where
+  toAnswer := fun x => Answer.number ↑x
+
+
 public instance : ToAnswer String where
   toAnswer := Answer.text
 
