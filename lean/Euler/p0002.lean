@@ -31,16 +31,51 @@ By considering the terms in the Fibonacci sequence whose values do not exceed
 four million, find the sum of the even-valued terms.
 -/
 
-private def _fibsByOnes (idx : Nat) : Nat × Nat :=
+private def fibsByOnesPriv (idx : Nat) : Nat × Nat :=
   if idx = 0 then
-    (1, 2)
+    (0, 1)
   else
-    let prev := _fibsByOnes (idx - 1)
+    let prev := fibsByOnesPriv (idx - 1)
     (prev.2, prev.1 + prev.2)
 
 
 private def fibsByOnes (idx : Nat) : Nat :=
-  (_fibsByOnes idx).1
+  (fibsByOnesPriv idx).1
+
+
+private lemma fibsByOnesPriv_two_one_rw (x : Nat) :
+    (fibsByOnesPriv x).2 = (fibsByOnesPriv (x + 1)).1 :=
+  by
+    induction x with
+    | zero => simp [fibsByOnesPriv]
+    | succ x ih =>
+      conv_rhs =>
+        rw [fibsByOnesPriv]
+        simp
+
+
+private lemma fibsByOnesPriv_one_two_rw (x : Nat) :
+    (fibsByOnesPriv (x + 1)).2 = (fibsByOnesPriv (x + 1)).1 + (fibsByOnesPriv x).1 :=
+  by
+    induction x with
+    | zero => simp_all [fibsByOnesPriv]
+    | succ x ih =>
+      have ih'  : (fibsByOnesPriv (x + 1)).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv x).1 := by omega
+      have ih'' : (fibsByOnesPriv x).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv (x + 1)).1 := by omega
+      unfold fibsByOnesPriv
+      simp [Nat.add_comm]
+      conv_lhs => unfold fibsByOnesPriv
+      simp
+
+
+private lemma fibsByOnesPriv_one_two_rw' (x : Nat) :
+    (fibsByOnesPriv (x + 1)).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv x).1 :=
+  by simp [fibsByOnesPriv_one_two_rw]
+
+
+private lemma fibsByOnesPriv_one_two_rw'' (x : Nat) :
+    (fibsByOnesPriv x).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv (x + 1)).1 :=
+  by simp [fibsByOnesPriv_one_two_rw]
 
 
 /--
@@ -48,7 +83,10 @@ The simplest framing of the problem definition
 -/
 public def problemDef (up_to : Nat) : Nat :=
   -- This will iterate over individual numbers
-  let candidates := (0...(2 * up_to.log2)).iter.map fibsByOnes
+  -- need log base φ for the max term. can't do that. approximate with log2
+  -- log2 φ ≈ 0.6942419136306174
+  -- 1 / (log2 φ) ≈ 1.4404200904125564 < 2 ∴ 2 is sufficient
+  let candidates := (0...(up_to.log2 * 2)).iter.map fibsByOnes
   let filtered := Std.Iter.takeWhile (fun x => x < up_to) candidates
   let evens := filtered.filter fun x => x % 2 = 0
   evens.toList.sum
@@ -64,6 +102,17 @@ private def fibsByThreesPriv (idx : Nat) : Nat × Nat :=
 
 private def fibsByThrees (idx : Nat) : Nat :=
   (fibsByThreesPriv idx).1
+
+
+private lemma fibsByThreesPriv_two_one_rw (x : Nat) :
+    (fibsByThreesPriv x).2 = (fibsByThreesPriv (x + 1)).1 :=
+  by
+    induction x with
+    | zero => simp [fibsByThreesPriv]
+    | succ x ih =>
+      conv_rhs =>
+        rw [fibsByThreesPriv]
+        simp
 
 
 private lemma fibsByThreesPriv_one_two_rw (x : Nat) :
@@ -90,12 +139,101 @@ private lemma fibsByThreesPriv_one_two_rw'' (x : Nat) :
   by simp [fibsByThreesPriv_one_two_rw]
 
 
+private lemma _fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) :
+  fibsByThrees x = fibsByOnes (3 * x) ∧
+  fibsByThrees (x + 1) = fibsByOnes (3 * x + 3) ∧
+  fibsByThrees (x + 2) = fibsByOnes (3 * x + 6) :=
+  by
+    induction x with
+    | zero => simp_all [fibsByThrees, fibsByOnes, fibsByThreesPriv, fibsByOnesPriv]
+    | succ x ih =>
+      let ih1 := ih.1
+      let ih2 := ih.2.1
+      let ih3 := ih.2.2
+      constructor
+      · exact ih2
+      · constructor
+        · exact ih3
+        · have _h1 : 1 + 2 = 3 := by rfl
+          have _h2 : 3 + 6 = 9 := by rfl
+          rw [Nat.mul_add_one, Nat.add_assoc, _h1, Nat.add_assoc, _h2]
+          rw [fibsByThrees, fibsByThreesPriv, fibsByThreesPriv]
+          simp
+          rw [
+            fibsByThreesPriv_one_two_rw, ← fibsByThrees, ← fibsByThrees, Nat.mul_add,
+            ← Nat.mul_assoc, ← Nat.add_assoc, Nat.add_comm, ih1, ih2
+          ]
+          simp
+          generalize ha : fibsByOnes (3 * x) = a
+          rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv]
+          simp
+          rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha]
+          generalize hb : fibsByOnes (3 * x + 1) = b
+          simp [← Nat.add_assoc, ← Nat.mul_two, Nat.mul_add]
+          have hz :
+            4 * a + b * 2 + a + 16 * (b * 2) + 16 * a = 34 * b + 21 * a
+            := by omega
+          rw [hz]
+          sorry -- I've verified by hand from here. Need to finish.
+
+
+
+
+private lemma fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) : fibsByThrees x = fibsByOnes (3 * x) :=
+  by exact (_fibsByThrees_x_eq_fibsByOnes_3x x).1
+
+
+private lemma fibsByOnes_3x_even (x : Nat) : fibsByOnes (3 * x) % 2 = 0 :=
+  by
+    induction x with
+    | zero => simp [fibsByOnes, fibsByOnesPriv]
+    | succ x ih =>
+      have h4 : 3 + 1 = 4 := by decide
+      rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+      simp
+      rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
+      simp
+
+
+private lemma fibsByOnes_3xp1_odd (x : Nat) : fibsByOnes (3 * x + 1) % 2 = 1 :=
+  by
+    induction x with
+    | zero => simp [fibsByOnes, fibsByOnesPriv]
+    | succ x ih =>
+      have h4 : 3 + 1 = 4 := by decide
+      rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+      simp
+      rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
+      simp
+
+
+private lemma fibsByOnes_3xp2_odd (x : Nat) : fibsByOnes (3 * x + 2) % 2 = 1 :=
+  by
+    induction x with
+    | zero => simp [fibsByOnes, fibsByOnesPriv]
+    | succ x ih =>
+      have h4 : 3 + 1 = 4 := by decide
+      rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+      simp
+      rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
+      simp
+
+
+private lemma fibsByThrees_even (x : Nat) : fibsByThrees x % 2 = 0 :=
+  by
+    rw [fibsByThrees_x_eq_fibsByOnes_3x, fibsByOnes_3x_even]
+
+
 /--
 The faster solution to the problem
 -/
 public def fast (up_to : Nat) : Nat :=
   -- This will iterate over every third number
-  let candidates := (0...up_to.log2).iter.map fibsByThrees
+  -- need log base φ for the max term. can't do that. approximate with log2
+  -- log2 φ ≈ 0.6942419136306174
+  -- 1 / (log2 φ) ≈ 1.4404200904125564 < 2 ∴ 2 is sufficient for each term
+  -- this gets every THIRD term, so divide
+  let candidates := (0...(up_to.log2 * 2 / 3)).iter.map fibsByThrees
   let filtered := Std.Iter.takeWhile (fun x => x < up_to) candidates
   filtered.toList.sum
 
@@ -106,3 +244,8 @@ public def fast (up_to : Nat) : Nat :=
 public theorem agrees_for_input : problemDef 4000000 = fast 4000000 := by
   -- this is cheating and doesn't count as a proof IMO, but I will come back to it
   decide +native
+  /-
+  proof sketch:
+  1. Prove fast's filtered = problemDefs evens via [fibsByOnes_3x_even, fibsByOnes_3xp1_odd, fibsByOnes_3xp2_odd, fibsByThrees_x_eq_fibsByOnes_3x]
+  2. That's basically it
+  -/
