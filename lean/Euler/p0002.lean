@@ -154,10 +154,7 @@ private lemma _fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) :
       · exact ih2
       · constructor
         · exact ih3
-        · have _h1 : 1 + 2 = 3 := by rfl
-          have _h2 : 3 + 6 = 9 := by rfl
-          rw [Nat.mul_add_one, Nat.add_assoc, _h1, Nat.add_assoc, _h2]
-          rw [fibsByThrees, fibsByThreesPriv, fibsByThreesPriv]
+        · rw [Nat.mul_add_one, Nat.add_assoc, Nat.add_assoc, fibsByThrees, fibsByThreesPriv, fibsByThreesPriv]
           simp
           rw [
             fibsByThreesPriv_one_two_rw, ← fibsByThrees, ← fibsByThrees, Nat.mul_add,
@@ -169,14 +166,10 @@ private lemma _fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) :
           simp
           rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha]
           generalize hb : fibsByOnes (3 * x + 1) = b
-          simp [← Nat.add_assoc, ← Nat.mul_two, Nat.mul_add]
-          have hz :
-            4 * a + b * 2 + a + 16 * (b * 2) + 16 * a = 34 * b + 21 * a
-            := by omega
-          rw [hz]
-          sorry -- I've verified by hand from here. Need to finish.
-
-
+          rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+          simp
+          rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha, hb]
+          omega
 
 
 private lemma fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) : fibsByThrees x = fibsByOnes (3 * x) :=
