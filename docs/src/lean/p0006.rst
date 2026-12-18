@@ -1,0 +1,32 @@
+Lean Implementation of Problem 6
+================================
+
+View source code :source:`lean/Euler/p0006.lean`
+
+Solution
+--------
+
+.. lean:fun:: private def problemDefPriv1 (x : Nat) : Nat
+.. lean:lemma:: private lemma problemDefPriv1_recurr (x : Nat) : problemDefPriv1 (x + 1) = problemDefPriv1 x + x + 1
+.. lean:fun:: private def problemDefPriv2 (x : Nat) : Nat
+.. lean:lemma:: private lemma problemDefPriv2_recurr (x : Nat) : problemDefPriv2 (x + 1) = problemDefPriv2 x + (x + 1)^2
+
+.. lean:fun:: public def problemDef (x : Nat) : Int
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:fun:: private def fastPriv (x : Nat) : Nat × Nat
+.. lean:lemma:: private lemma fastPriv_recurr (x : Nat) : fastPriv (x + 1) = fastPriv x + (x + 1, (x + 1)^2)
+.. lean:fun:: public def fast (x : Nat) : Int
+
+   As in all of these files, this is the faster implementation. In this case it is the same as :lean:fun:`problemDef`
+   because the possible optimizations are not worth the additional burden of proving correctness.
+
+.. lean:theorem:: public theorem agrees_for_all (x : Nat) : problemDef x = fast x
+.. lean:theorem:: public theorem agrees_for_input : problemDef 100 = fast 100
+
+.. literalinclude:: ../../../lean/Euler/p0006.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: arithmetic-progression sequence-summation
