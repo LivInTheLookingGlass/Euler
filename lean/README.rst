@@ -66,6 +66,7 @@ Problems Solved
 
 -  ☒ `1 <./Euler/p0001.lean>`__
 -  ☒ `2 <./Euler/p0002.lean>`__
+-  ☒ `2 <./Euler/p0003.lean>`__
 -  ☒ `4 <./Euler/p0004.lean>`__
 -  ☒ `6 <./Euler/p0006.lean>`__
 -  ☒ `836 <./Euler/p0836.lean>`__
