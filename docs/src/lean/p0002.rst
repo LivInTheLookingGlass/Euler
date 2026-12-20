@@ -1,0 +1,45 @@
+Lean Implementation of Problem 4
+================================
+
+View source code :source:`lean/Euler/p0004.lean`
+
+Solution
+--------
+
+.. lean:fun:: private def fibsByOnesPriv (idx : Nat) : Nat × Nat
+.. lean:fun:: private def fibsByOnes (idx : Nat) : Nat
+.. lean:lemma:: private lemma fibsByOnesPriv_two_one_rw (x : Nat) : (fibsByOnesPriv x).2 = (fibsByOnesPriv (x + 1)).1
+.. lean:lemma:: private lemma fibsByOnesPriv_one_two_rw (x : Nat) : (fibsByOnesPriv (x + 1)).2 = (fibsByOnesPriv (x + 1)).1 + (fibsByOnesPriv x).1
+.. lean:lemma:: private lemma fibsByOnesPriv_one_two_rw' (x : Nat) : (fibsByOnesPriv (x + 1)).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv x).1
+.. lean:lemma:: private lemma fibsByOnesPriv_one_two_rw'' (x : Nat) : (fibsByOnesPriv x).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv (x + 1)).1
+
+.. lean:fun:: public def problemDef (x : Nat) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:fun:: private def fibsByThreesPriv (idx : Nat) : Nat × Nat
+.. lean:fun:: private def fibsByThrees (idx : Nat) : Nat
+.. lean:lemma:: private lemma fibsByThreesPriv_two_one_rw (x : Nat) : (fibsByThreesPriv x).2 = (fibsByThreesPriv (x + 1)).1
+.. lean:lemma:: private lemma fibsByThreesPriv_one_two_rw (x : Nat) : (fibsByThreesPriv (x + 1)).2 = 4 * (fibsByThreesPriv (x + 1)).1 + (fibsByThreesPriv x).1
+.. lean:lemma:: private lemma fibsByThreesPriv_one_two_rw' (x : Nat) : 4 * (fibsByThreesPriv (x + 1)).1 = (fibsByThreesPriv (x + 1)).2 - (fibsByThreesPriv x).1
+.. lean:lemma:: private lemma fibsByThreesPriv_one_two_rw'' (x : Nat) : (fibsByThreesPriv x).1 = (fibsByThreesPriv (x + 1)).2 - 4 * (fibsByThreesPriv (x + 1)).1
+
+.. lean:fun:: public def fast (x : Nat) : Int
+
+   As in all of these files, this is the faster implementation.
+
+.. lean:lemma:: private lemma _fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) : fibsByThrees x = fibsByOnes (3 * x) ∧ fibsByThrees (x + 1) = fibsByOnes (3 * x + 3) ∧ fibsByThrees (x + 2) = fibsByOnes (3 * x + 6)
+.. lean:lemma:: private lemma fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) : fibsByThrees x = fibsByOnes (3 * x)
+.. lean:lemma:: private lemma fibsByOnes_3x_even (x : Nat) : fibsByOnes (3 * x) % 2 = 0
+.. lean:lemma:: private lemma fibsByOnes_3xp1_odd (x : Nat) : fibsByOnes (3 * x + 1) % 2 = 1
+.. lean:lemma:: private lemma fibsByOnes_3xp2_odd (x : Nat) : fibsByOnes (3 * x + 2) % 2 = 1
+.. lean:lemma:: private lemma fibsByOnes_even_iff_3x (x : Nat) : fibsByOnes x % 2 = 0 ↔ x % 3 = 0
+.. lean:lemma:: private lemma fibsByThrees_even (x : Nat) : fibsByThrees x % 2 = 0
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef 4000000 = fast 4000000
+
+.. literalinclude:: ../../../lean/Euler/p0004.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: divisibility, fibonacci-number

@@ -18,7 +18,8 @@ import Euler.Lib.Answers
 /-!
 Project Euler Problem 2
 
-I modeled this after the C++ solution, because it was by far the simplest
+I modeled this after the C++ solution, because it was by far the simplest. Heavy
+adaptations had to be made due to how strongly Lean favors recursion in proofs.
 
 Problem:
 
@@ -86,10 +87,10 @@ public def problemDef (up_to : Nat) : Nat :=
   -- need log base φ for the max term. can't do that. approximate with log2
   -- log2 φ ≈ 0.6942419136306174
   -- 1 / (log2 φ) ≈ 1.4404200904125564 < 2 ∴ 2 is sufficient
-  let candidates := (0...(up_to.log2 * 2)).iter.map fibsByOnes
-  let filtered := Std.Iter.takeWhile (fun x => x < up_to) candidates
-  let evens := filtered.filter fun x => x % 2 = 0
-  evens.toList.sum
+  let candidates := (0...(up_to.log2 * 2)).toArray.map fibsByOnes
+  let evens := candidates.filter fun x => x % 2 = 0
+  let filtered := evens.filter (fun x => x < up_to)
+  filtered.toList.sum
 
 
 private def fibsByThreesPriv (idx : Nat) : Nat × Nat :=
@@ -212,6 +213,17 @@ private lemma fibsByOnes_3xp2_odd (x : Nat) : fibsByOnes (3 * x + 2) % 2 = 1 :=
       simp
 
 
+private lemma fibsByOnes_even_iff_3x (x : Nat) : fibsByOnes x % 2 = 0 ↔ x % 3 = 0 :=
+  by
+    have h_rem : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
+    have h_div : x = 3 * (x / 3) + x % 3 := by omega
+    rw [h_div]
+    rcases h_rem with h0 | h1 | h2
+    · simp [h0, fibsByOnes_3x_even]
+    · simp [h1, fibsByOnes_3xp1_odd]
+    · simp [h2, fibsByOnes_3xp2_odd]
+
+
 private lemma fibsByThrees_even (x : Nat) : fibsByThrees x % 2 = 0 :=
   by
     rw [fibsByThrees_x_eq_fibsByOnes_3x, fibsByOnes_3x_even]
@@ -226,8 +238,8 @@ public def fast (up_to : Nat) : Nat :=
   -- log2 φ ≈ 0.6942419136306174
   -- 1 / (log2 φ) ≈ 1.4404200904125564 < 2 ∴ 2 is sufficient for each term
   -- this gets every THIRD term, so divide
-  let candidates := (0...(up_to.log2 * 2 / 3)).iter.map fibsByThrees
-  let filtered := Std.Iter.takeWhile (fun x => x < up_to) candidates
+  let candidates := (0...(up_to.log2 * 2 / 3)).toArray.map fibsByThrees
+  let filtered := candidates.filter (fun x => x < up_to)
   filtered.toList.sum
 
 
@@ -235,10 +247,37 @@ public def fast (up_to : Nat) : Nat :=
 
 
 public theorem agrees_for_input : problemDef 4000000 = fast 4000000 := by
-  -- this is cheating and doesn't count as a proof IMO, but I will come back to it
-  decide +native
-  /-
-  proof sketch:
-  1. Prove fast's filtered = problemDefs evens via [fibsByOnes_3x_even, fibsByOnes_3xp1_odd, fibsByOnes_3xp2_odd, fibsByThrees_x_eq_fibsByOnes_3x]
-  2. That's basically it
-  -/
+  have h0 : ((0...42).toList.map fibsByOnes).filter fun x => x % 2 = 0 = ((0...42).toList.filter fun x => x % 3 = 0).map fibsByOnes :=
+    by
+      rw [List.filter_map]
+      congr 1
+      apply List.filter_congr
+      intro x _hx
+      change decide (fibsByOnes x % 2 = 0) = decide (x % 3 = 0)
+      by_cases h_bool : fibsByOnes x % 2 = 0
+      · simp [fibsByOnes_even_iff_3x]
+      · simp [fibsByOnes_even_iff_3x]
+
+  have h1 (n : Nat) : ((0...(3 * n)).toList.filter fun x => x % 3 = 0) = ((0...n).toList.map fun x => 3 * x) :=
+    by
+      induction n with
+      | zero => simp_all
+      | succ n ih =>
+        have h_dots_eq_range (x : Nat): (0...x).toList = List.range x := by exact Eq.symm List.range_eq_toList_rco
+        have h_left : List.range (3 * (n + 1)) = List.range (3 * n) ++ [3 * n, 3 * n + 1, 3 * n + 2] :=
+          by
+            rw [Nat.mul_add]
+            rw [show 3 * n + 3 = (3 * n + 2) + 1 by omega, List.range_succ]
+            rw [show 3 * n + 2 = (3 * n + 1) + 1 by omega, List.range_succ]
+            rw [show 3 * n + 1 = (3 * n) + 1 by omega, List.range_succ]
+            simp [List.append_assoc]
+        have h_right : List.range (n + 1) = List.range n ++ [n] := by exact List.range_succ
+        rw [h_dots_eq_range, h_dots_eq_range, h_left, h_right, List.map_append, List.filter_append]
+        congr 1 <;> simp_all
+
+
+  simp [problemDef, fast, h0, h1 14]
+  congr 2
+  apply List.map_congr_left
+  intro a ah
+  simp [fibsByThrees_x_eq_fibsByOnes_3x]
