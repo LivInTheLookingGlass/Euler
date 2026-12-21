@@ -46,27 +46,26 @@ private def fibsByOnes (idx : Nat) : Nat :=
 
 private lemma fibsByOnesPriv_two_one_rw (x : Nat) :
     (fibsByOnesPriv x).2 = (fibsByOnesPriv (x + 1)).1 :=
-  by
-    induction x with
-    | zero => simp [fibsByOnesPriv]
-    | succ x ih =>
-      conv_rhs =>
-        rw [fibsByOnesPriv]
-        simp
+  by induction x with
+  | zero => simp [fibsByOnesPriv]
+  | succ x ih =>
+    conv_rhs =>
+      rw [fibsByOnesPriv]
+      simp
 
 
 private lemma fibsByOnesPriv_one_two_rw (x : Nat) :
     (fibsByOnesPriv (x + 1)).2 = (fibsByOnesPriv (x + 1)).1 + (fibsByOnesPriv x).1 :=
-  by
-    induction x with
-    | zero => simp_all [fibsByOnesPriv]
-    | succ x ih =>
-      have ih'  : (fibsByOnesPriv (x + 1)).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv x).1 := by omega
-      have ih'' : (fibsByOnesPriv x).1 = (fibsByOnesPriv (x + 1)).2 - (fibsByOnesPriv (x + 1)).1 := by omega
-      unfold fibsByOnesPriv
-      simp [Nat.add_comm]
-      conv_lhs => unfold fibsByOnesPriv
-      simp
+  by induction x with
+  | zero => simp_all [fibsByOnesPriv]
+  | succ x ih =>
+    unfold fibsByOnesPriv
+    simp only [
+      Nat.add_comm, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte,
+      Nat.add_right_cancel_iff
+    ]
+    conv_lhs => unfold fibsByOnesPriv
+    simp
 
 
 private lemma fibsByOnesPriv_one_two_rw' (x : Nat) :
@@ -85,8 +84,8 @@ The simplest framing of the problem definition
 public def problemDef (up_to : Nat) : Nat :=
   -- This will iterate over individual numbers
   -- need log base φ for the max term. can't do that. approximate with log2
-  -- log2 φ ≈ 0.6942419136306174
-  -- 1 / (log2 φ) ≈ 1.4404200904125564 < 2 ∴ 2 is sufficient
+  -- log2 φ ≈ 0.6942
+  -- 1 / (log2 φ) ≈ 1.1215 < 2 ∴ 2 is sufficient
   let candidates := (0...(up_to.log2 * 2)).toArray.map fibsByOnes
   let evens := candidates.filter fun x => x % 2 = 0
   let filtered := evens.filter (fun x => x < up_to)
@@ -107,27 +106,23 @@ private def fibsByThrees (idx : Nat) : Nat :=
 
 private lemma fibsByThreesPriv_two_one_rw (x : Nat) :
     (fibsByThreesPriv x).2 = (fibsByThreesPriv (x + 1)).1 :=
-  by
-    induction x with
-    | zero => simp [fibsByThreesPriv]
-    | succ x ih =>
-      conv_rhs =>
-        rw [fibsByThreesPriv]
-        simp
+  by induction x with
+  | zero => simp [fibsByThreesPriv]
+  | succ x ih =>
+    conv_rhs =>
+      rw [fibsByThreesPriv]
+      simp
 
 
 private lemma fibsByThreesPriv_one_two_rw (x : Nat) :
     (fibsByThreesPriv (x + 1)).2 = 4 * (fibsByThreesPriv (x + 1)).1 + (fibsByThreesPriv x).1 :=
-  by
-    induction x with
-    | zero => simp_all [fibsByThreesPriv]
-    | succ x ih =>
-      have ih'  : 4 * (fibsByThreesPriv (x + 1)).1 = (fibsByThreesPriv (x + 1)).2 - (fibsByThreesPriv x).1 := by omega
-      have ih'' : (fibsByThreesPriv x).1 = (fibsByThreesPriv (x + 1)).2 - 4 * (fibsByThreesPriv (x + 1)).1 := by omega
-      unfold fibsByThreesPriv
-      simp [Nat.add_comm]
-      conv_lhs => unfold fibsByThreesPriv
-      simp
+  by induction x with
+  | zero => simp_all [fibsByThreesPriv]
+  | succ x ih =>
+    unfold fibsByThreesPriv
+    simp [Nat.add_comm]
+    conv_lhs => unfold fibsByThreesPriv
+    simp
 
 
 private lemma fibsByThreesPriv_one_two_rw' (x : Nat) :
@@ -144,33 +139,25 @@ private lemma _fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) :
   fibsByThrees x = fibsByOnes (3 * x) ∧
   fibsByThrees (x + 1) = fibsByOnes (3 * x + 3) ∧
   fibsByThrees (x + 2) = fibsByOnes (3 * x + 6) :=
-  by
-    induction x with
-    | zero => simp_all [fibsByThrees, fibsByOnes, fibsByThreesPriv, fibsByOnesPriv]
-    | succ x ih =>
-      let ih1 := ih.1
-      let ih2 := ih.2.1
-      let ih3 := ih.2.2
-      constructor
-      · exact ih2
-      · constructor
-        · exact ih3
-        · rw [Nat.mul_add_one, Nat.add_assoc, Nat.add_assoc, fibsByThrees, fibsByThreesPriv, fibsByThreesPriv]
-          simp
-          rw [
-            fibsByThreesPriv_one_two_rw, ← fibsByThrees, ← fibsByThrees, Nat.mul_add,
-            ← Nat.mul_assoc, ← Nat.add_assoc, Nat.add_comm, ih1, ih2
-          ]
-          simp
-          generalize ha : fibsByOnes (3 * x) = a
-          rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv]
-          simp
-          rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha]
-          generalize hb : fibsByOnes (3 * x + 1) = b
-          rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-          simp
-          rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha, hb]
-          omega
+  by induction x with
+  | zero => simp_all [fibsByThrees, fibsByOnes, fibsByThreesPriv, fibsByOnesPriv]
+  | succ x ih =>
+    refine ⟨ih.2.1, ih.2.2, ?_⟩
+    rw [Nat.mul_add_one, Nat.add_assoc, Nat.add_assoc, fibsByThrees, fibsByThreesPriv, fibsByThreesPriv]
+    simp
+    rw [
+      fibsByThreesPriv_one_two_rw, ← fibsByThrees, ← fibsByThrees, Nat.mul_add,
+      ← Nat.mul_assoc, ← Nat.add_assoc, Nat.add_comm, ih.1, ih.2.1
+    ]
+    generalize ha : fibsByOnes (3 * x) = a
+    rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv]
+    simp
+    rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha]
+    generalize hb : fibsByOnes (3 * x + 1) = b
+    rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+    simp
+    rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha, hb]
+    omega
 
 
 private lemma fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) : fibsByThrees x = fibsByOnes (3 * x) :=
@@ -178,46 +165,39 @@ private lemma fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) : fibsByThrees x = fibsB
 
 
 private lemma fibsByOnes_3x_even (x : Nat) : fibsByOnes (3 * x) % 2 = 0 :=
-  by
-    induction x with
-    | zero => simp [fibsByOnes, fibsByOnesPriv]
-    | succ x ih =>
-      have h4 : 3 + 1 = 4 := by decide
-      rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-      simp
-      rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
-      simp
+  by induction x with
+  | zero => simp [fibsByOnes, fibsByOnesPriv]
+  | succ x ih =>
+    rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+    simp
+    rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
+    simp
 
 
 private lemma fibsByOnes_3xp1_odd (x : Nat) : fibsByOnes (3 * x + 1) % 2 = 1 :=
-  by
-    induction x with
-    | zero => simp [fibsByOnes, fibsByOnesPriv]
-    | succ x ih =>
-      have h4 : 3 + 1 = 4 := by decide
-      rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-      simp
-      rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
-      simp
+  by induction x with
+  | zero => simp [fibsByOnes, fibsByOnesPriv]
+  | succ x ih =>
+    rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+    simp
+    rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
+    simp
 
 
 private lemma fibsByOnes_3xp2_odd (x : Nat) : fibsByOnes (3 * x + 2) % 2 = 1 :=
-  by
-    induction x with
-    | zero => simp [fibsByOnes, fibsByOnesPriv]
-    | succ x ih =>
-      have h4 : 3 + 1 = 4 := by decide
-      rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-      simp
-      rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
-      simp
+  by induction x with
+  | zero => simp [fibsByOnes, fibsByOnesPriv]
+  | succ x ih =>
+    rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
+    simp
+    rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
+    simp
 
 
 private lemma fibsByOnes_even_iff_3x (x : Nat) : fibsByOnes x % 2 = 0 ↔ x % 3 = 0 :=
   by
+    rw [show x = 3 * (x / 3) + x % 3 by omega]
     have h_rem : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
-    have h_div : x = 3 * (x / 3) + x % 3 := by omega
-    rw [h_div]
     rcases h_rem with h0 | h1 | h2
     · simp [h0, fibsByOnes_3x_even]
     · simp [h1, fibsByOnes_3xp1_odd]
@@ -225,8 +205,7 @@ private lemma fibsByOnes_even_iff_3x (x : Nat) : fibsByOnes x % 2 = 0 ↔ x % 3 
 
 
 private lemma fibsByThrees_even (x : Nat) : fibsByThrees x % 2 = 0 :=
-  by
-    rw [fibsByThrees_x_eq_fibsByOnes_3x, fibsByOnes_3x_even]
+  by rw [fibsByThrees_x_eq_fibsByOnes_3x, fibsByOnes_3x_even]
 
 
 /--
@@ -235,8 +214,8 @@ The faster solution to the problem
 public def fast (up_to : Nat) : Nat :=
   -- This will iterate over every third number
   -- need log base φ for the max term. can't do that. approximate with log2
-  -- log2 φ ≈ 0.6942419136306174
-  -- 1 / (log2 φ) ≈ 1.4404200904125564 < 2 ∴ 2 is sufficient for each term
+  -- log2 φ ≈ 0.6942
+  -- 1 / (log2 φ) ≈ 1.1215 < 2 ∴ 2 is sufficient for each term
   -- this gets every THIRD term, so divide
   let candidates := (0...(up_to.log2 * 2 / 3)).toArray.map fibsByThrees
   let filtered := candidates.filter (fun x => x < up_to)
@@ -254,27 +233,23 @@ public theorem agrees_for_input : problemDef 4000000 = fast 4000000 := by
       apply List.filter_congr
       intro x _hx
       change decide (fibsByOnes x % 2 = 0) = decide (x % 3 = 0)
-      by_cases h_bool : fibsByOnes x % 2 = 0
-      · simp [fibsByOnes_even_iff_3x]
-      · simp [fibsByOnes_even_iff_3x]
+      by_cases fibsByOnes x % 2 = 0 <;> simp [fibsByOnes_even_iff_3x]
 
   have h1 (n : Nat) : ((0...(3 * n)).toList.filter fun x => x % 3 = 0) = ((0...n).toList.map fun x => 3 * x) :=
-    by
-      induction n with
-      | zero => simp_all
-      | succ n ih =>
-        have h_dots_eq_range (x : Nat): (0...x).toList = List.range x := by exact Eq.symm List.range_eq_toList_rco
-        have h_left : List.range (3 * (n + 1)) = List.range (3 * n) ++ [3 * n, 3 * n + 1, 3 * n + 2] :=
-          by
-            rw [Nat.mul_add]
-            rw [show 3 * n + 3 = (3 * n + 2) + 1 by omega, List.range_succ]
-            rw [show 3 * n + 2 = (3 * n + 1) + 1 by omega, List.range_succ]
-            rw [show 3 * n + 1 = (3 * n) + 1 by omega, List.range_succ]
-            simp [List.append_assoc]
-        have h_right : List.range (n + 1) = List.range n ++ [n] := by exact List.range_succ
-        rw [h_dots_eq_range, h_dots_eq_range, h_left, h_right, List.map_append, List.filter_append]
-        congr 1 <;> simp_all
-
+    by induction n with
+    | zero => simp_all
+    | succ n ih =>
+      have h_dots_eq_range (x : Nat): (0...x).toList = List.range x := by exact Eq.symm List.range_eq_toList_rco
+      have h_left : List.range (3 * (n + 1)) = List.range (3 * n) ++ [3 * n, 3 * n + 1, 3 * n + 2] :=
+        by
+          rw [Nat.mul_add]
+          rw [show 3 * n + 3 = (3 * n + 2) + 1 by omega, List.range_succ]
+          rw [show 3 * n + 2 = (3 * n + 1) + 1 by omega, List.range_succ]
+          rw [show 3 * n + 1 = (3 * n) + 1 by omega, List.range_succ]
+          simp [List.append_assoc]
+      have h_right : List.range (n + 1) = List.range n ++ [n] := by exact List.range_succ
+      rw [h_dots_eq_range, h_dots_eq_range, h_left, h_right, List.map_append, List.filter_append]
+      congr 1 <;> simp_all
 
   simp [problemDef, fast, h0, h1 14]
   congr 2

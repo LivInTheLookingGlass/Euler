@@ -52,9 +52,9 @@ public def fast (x : Nat) : Nat :=
 #eval! check 3 (fast 600851475143)
 
 
-private theorem agrees_for_all (x : Nat) : problemDef x = fast x := by
-  simp [fast]
+private theorem agrees_for_all (x : Nat) : problemDef x = fast x :=
+  by simp [fast]
 
 
-public theorem agrees_for_input : problemDef 600851475143 = fast 600851475143 := by
-  apply agrees_for_all
+public theorem agrees_for_input : problemDef 600851475143 = fast 600851475143 :=
+  by apply agrees_for_all

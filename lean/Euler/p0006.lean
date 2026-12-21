@@ -63,7 +63,6 @@ private lemma problemDefPriv2_recurr (x : Nat) :
     exact Eq.symm Nat.toArray_rcc_eq_toArray_rco
 
 
-
 /--
 The simplest framing of the problem definition
 -/
@@ -86,9 +85,7 @@ private lemma fastPriv_recurr (x : Nat) : fastPriv (x + 1) = fastPriv x + (x + 1
   | succ x ih =>
     unfold fastPriv
     simp
-    constructor
-    · conv_lhs => unfold fastPriv
-      simp
+    constructor <;>  -- apply to both branches
     · conv_lhs => unfold fastPriv
       simp [Nat.pow_two]
 
@@ -110,15 +107,15 @@ public theorem agrees_for_all (x : Nat) : problemDef x = fast x := by
   | succ x ih =>
     rw [problemDef, fast]
     simp
-    have h1 (a : Nat) : problemDefPriv1 a = (fastPriv a).1 := by
-      induction a with
+    have h1 (a : Nat) : problemDefPriv1 a = (fastPriv a).1 :=
+      by induction a with
       | zero => simp [problemDefPriv1, fastPriv]
       | succ a ih =>
         rw [problemDefPriv1_recurr, fastPriv_recurr]
         simp [← Nat.add_assoc]
         exact ih
-    have h2 (a : Nat) : problemDefPriv2 a = (fastPriv a).2 := by
-      induction a with
+    have h2 (a : Nat) : problemDefPriv2 a = (fastPriv a).2 :=
+      by induction a with
       | zero => simp [problemDefPriv2, fastPriv]
       | succ a ih =>
         rw [problemDefPriv2_recurr, fastPriv_recurr]

@@ -44,10 +44,10 @@ private lemma problemDef_recurrence (x : Nat) :
   problemDef (x + 1) = problemDef x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
   by
     rw [problemDef]
-    -- grind only [#ff50]
-    -- replaced with explicit proof via aesop? + apply?
-    simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.cast_add, Nat.cast_one,
-      add_tsub_cancel_right, Nat.cast_ite, CharP.cast_eq_zero]
+    simp only [
+      Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.cast_add, Nat.cast_one,
+      add_tsub_cancel_right, Nat.cast_ite, CharP.cast_eq_zero
+    ]
     split
     · exact Eq.symm (Int.add_comm (problemDef x) (↑x + 1))
     · simp_all only [not_or, add_zero]
@@ -82,8 +82,7 @@ private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
       rw [h1]
       -- make it slightly easier to read
       generalize hq : x / f = q
-      have h2 : (q + 1) * 2 * f / 2 = (q + 1) * f :=
-        by simp [Nat.mul_comm, ←Nat.mul_assoc]
+      have h2 : (q + 1) * 2 * f / 2 = (q + 1) * f := by simp [Nat.mul_comm, ←Nat.mul_assoc]
       have hA : 2 ∣ (q + 1) * 2 * f := by refine ⟨(q + 1) * f, by ring⟩
       -- combine terms and simplify
       conv_rhs =>
@@ -94,8 +93,7 @@ private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
       congr
       rw [←Nat.mul_add, Nat.mul_comm]
     -- reminder, this is the case where (x + 1) % f ≠ 0
-    · have ha : (x + 1) / f = x / f := by
-        exact Nat.succ_div_of_mod_ne_zero h1_f
+    · have ha : (x + 1) / f = x / f := by exact Nat.succ_div_of_mod_ne_zero h1_f
       simp_all
 
 
@@ -126,14 +124,11 @@ private lemma fast_recurrence (x : Nat) :
 #eval check 1 (fast 999)
 
 
-private theorem agrees_for_all : ∀ x, problemDef x = fast x := by
-  intro x
-  induction x with
-  | zero =>
-      simp [problemDef, fast, summation]
-  | succ x ih =>
-      simp [problemDef_recurrence, fast_recurrence, ih]
+private theorem agrees_for_all (x : Nat) : problemDef x = fast x :=
+  by induction x with
+  | zero => simp [problemDef, fast, summation]
+  | succ x ih => simp [problemDef_recurrence, fast_recurrence, ih]
 
 
-public theorem agrees_for_input : problemDef 999 = fast 999 := by
-  apply agrees_for_all
+public theorem agrees_for_input : problemDef 999 = fast 999 :=
+  by apply agrees_for_all

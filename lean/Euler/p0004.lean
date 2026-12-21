@@ -69,11 +69,7 @@ public def problemDef : Nat :=
       obtain ⟨left, right⟩ := h
       obtain ⟨left, right_1⟩ := left
       rfl
-    have hpp_in_pal : pp ∈ palindromes := by
-      refine List.mem_filter.mpr ?_
-      constructor
-      · exact hpp
-      · exact hpp_pal
+    have hpp_in_pal : pp ∈ palindromes := by refine List.mem_filter.mpr (by refine ⟨hpp, hpp_pal⟩)
     exact List.ne_nil_of_mem hpp_in_pal
   )
 
@@ -89,5 +85,5 @@ public def fast : Int :=
 #eval! check 4 fast
 
 
-public theorem agrees_for_input : problemDef = fast := by
-  rfl
+public theorem agrees_for_input : problemDef = fast :=
+  by rfl

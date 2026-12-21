@@ -6,8 +6,6 @@ Authors: Olivia Appleton
 
 module
 
--- import Lean.Meta.Tactic.LibrarySearch
-
 import Mathlib.Tactic
 
 meta import Euler.Lib.Answers
@@ -43,5 +41,5 @@ public def fast : Int :=
 -- #eval check <id> (fast <args>)
 
 
-public theorem agrees_for_input : problemDef = fast := by
-  rfl
+public theorem agrees_for_input : problemDef = fast :=
+  by rfl
