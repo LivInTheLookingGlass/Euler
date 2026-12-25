@@ -55,4 +55,4 @@ public def fast : String :=
 
 
 public theorem agrees_for_input : problemDef = fast :=
-  by rfl
+  by trivial

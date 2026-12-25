@@ -49,9 +49,8 @@ private lemma fibsByOnesPriv_two_one_rw (x : Nat) :
   by induction x with
   | zero => simp [fibsByOnesPriv]
   | succ x ih =>
-    conv_rhs =>
-      rw [fibsByOnesPriv]
-      simp
+    conv_rhs => unfold fibsByOnesPriv
+    simp
 
 
 private lemma fibsByOnesPriv_one_two_rw (x : Nat) :
@@ -109,9 +108,8 @@ private lemma fibsByThreesPriv_two_one_rw (x : Nat) :
   by induction x with
   | zero => simp [fibsByThreesPriv]
   | succ x ih =>
-    conv_rhs =>
-      rw [fibsByThreesPriv]
-      simp
+    conv_rhs => unfold fibsByThreesPriv
+    simp
 
 
 private lemma fibsByThreesPriv_one_two_rw (x : Nat) :
@@ -120,7 +118,10 @@ private lemma fibsByThreesPriv_one_two_rw (x : Nat) :
   | zero => simp_all [fibsByThreesPriv]
   | succ x ih =>
     unfold fibsByThreesPriv
-    simp [Nat.add_comm]
+    simp only [
+      Nat.add_comm, Nat.add_eq_zero_iff, one_ne_zero, and_false, and_self, ↓reduceIte,
+      add_tsub_cancel_left, add_tsub_cancel_right, Nat.add_right_cancel_iff
+    ]
     conv_lhs => unfold fibsByThreesPriv
     simp
 
@@ -198,10 +199,8 @@ private lemma fibsByOnes_even_iff_3x (x : Nat) : fibsByOnes x % 2 = 0 ↔ x % 3 
   by
     rw [show x = 3 * (x / 3) + x % 3 by omega]
     have h_rem : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
-    rcases h_rem with h0 | h1 | h2
-    · simp [h0, fibsByOnes_3x_even]
-    · simp [h1, fibsByOnes_3xp1_odd]
-    · simp [h2, fibsByOnes_3xp2_odd]
+    rcases h_rem with h0 | h1 | h2 <;>
+      simp_all [fibsByOnes_3x_even, fibsByOnes_3xp1_odd, fibsByOnes_3xp2_odd]
 
 
 private lemma fibsByThrees_even (x : Nat) : fibsByThrees x % 2 = 0 :=
@@ -231,7 +230,7 @@ public theorem agrees_for_input : problemDef 4000000 = fast 4000000 := by
       rw [List.filter_map]
       congr 1
       apply List.filter_congr
-      intro x _hx
+      intro x _
       change decide (fibsByOnes x % 2 = 0) = decide (x % 3 = 0)
       by_cases fibsByOnes x % 2 = 0 <;> simp [fibsByOnes_even_iff_3x]
 
@@ -249,10 +248,9 @@ public theorem agrees_for_input : problemDef 4000000 = fast 4000000 := by
           simp [List.append_assoc]
       have h_right : List.range (n + 1) = List.range n ++ [n] := by exact List.range_succ
       rw [h_dots_eq_range, h_dots_eq_range, h_left, h_right, List.map_append, List.filter_append]
-      congr 1 <;> simp_all
+      congr <;> simp_all
 
   simp [problemDef, fast, h0, h1 14]
   congr 2
   apply List.map_congr_left
-  intro a ah
   simp [fibsByThrees_x_eq_fibsByOnes_3x]

@@ -53,7 +53,7 @@ public def fast (x : Nat) : Nat :=
 
 
 private theorem agrees_for_all (x : Nat) : problemDef x = fast x :=
-  by simp [fast]
+  by trivial
 
 
 public theorem agrees_for_input : problemDef 600851475143 = fast 600851475143 :=

@@ -31,7 +31,7 @@ Find the sum of all the multiples of 3 or 5 below 1000.
 /--
 The simplest framing of the problem definition
 -/
-public def problemDef (x : Nat) : Int :=
+public def problemDef (x : Nat) : Nat :=
   if x = 0 then
     0
   else if x % 3 = 0 ∨ x % 5 = 0 then
@@ -45,12 +45,9 @@ private lemma problemDef_recurrence (x : Nat) :
   by
     rw [problemDef]
     simp only [
-      Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.cast_add, Nat.cast_one,
-      add_tsub_cancel_right, Nat.cast_ite, CharP.cast_eq_zero
+      Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, add_tsub_cancel_right
     ]
-    split
-    · exact Eq.symm (Int.add_comm (problemDef x) (↑x + 1))
-    · simp_all only [not_or, add_zero]
+    split <;> simp_all [Nat.add_comm]
 
 
 private def summation (up_to : Nat) (factor : Nat) : Nat :=
@@ -100,25 +97,10 @@ private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
 private lemma fast_recurrence (x : Nat) :
   fast (x + 1) = fast x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
     by
-      unfold fast
-      rw [
-        summation_recurrence x  3 (by decide),
-        summation_recurrence x  5 (by decide),
-        summation_recurrence x 15 (by decide)
-      ]
-      by_cases h_mod_3 : (x + 1) % 3 = 0
-      · by_cases h_mod_5 : (x + 1) % 5 = 0
-        · have h_mod_15 : (x + 1) % 15 = 0 := by omega
-          simp
+      simp [fast, summation_recurrence]
+      by_cases (x + 1) % 3 = 0 <;>
+        by_cases (x + 1) % 5 = 0 <;>
           omega
-        · have h_mod_15 : (x + 1) % 15 ≠ 0 := by omega
-          simp
-          omega
-      · have h_mod_15 : (x + 1) % 15 ≠ 0 := by omega
-        by_cases h_mod_5 : (x + 1) % 5 = 0
-        · simp
-          omega
-        · simp_all
 
 
 #eval check 1 (fast 999)

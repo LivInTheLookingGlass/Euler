@@ -42,8 +42,9 @@ private lemma problemDefPriv1_recurr (x : Nat) :
     problemDefPriv1 (x + 1) = problemDefPriv1 x + x + 1 :=
   by
     unfold problemDefPriv1
-    conv_lhs => simp only [le_add_iff_nonneg_left, zero_le, Nat.toArray_rcc_eq_push, Array.sum_push]
-    rw [← Nat.add_assoc]
+    conv_lhs => simp only [
+      le_add_iff_nonneg_left, zero_le, Nat.toArray_rcc_eq_push, Array.sum_push, ← Nat.add_assoc
+    ]
     congr
     exact Eq.symm Nat.toArray_rcc_eq_toArray_rco
 
@@ -84,7 +85,10 @@ private lemma fastPriv_recurr (x : Nat) : fastPriv (x + 1) = fastPriv x + (x + 1
   | zero => simp_all [fastPriv]
   | succ x ih =>
     unfold fastPriv
-    simp
+    simp only [
+      Nat.add_eq_zero_iff, one_ne_zero, and_false, and_self, ↓reduceIte,
+      add_tsub_cancel_right, Prod.mk_add_mk, Prod.mk.injEq, Nat.add_right_cancel_iff
+    ]
     constructor <;>  -- apply to both branches
     · conv_lhs => unfold fastPriv
       simp [Nat.pow_two]
@@ -105,23 +109,16 @@ public theorem agrees_for_all (x : Nat) : problemDef x = fast x := by
   induction x with
   | zero => simp_all [problemDef, problemDefPriv1, problemDefPriv2, fast, fastPriv]
   | succ x ih =>
-    rw [problemDef, fast]
-    simp
+    unfold problemDef fast
     have h1 (a : Nat) : problemDefPriv1 a = (fastPriv a).1 :=
       by induction a with
       | zero => simp [problemDefPriv1, fastPriv]
-      | succ a ih =>
-        rw [problemDefPriv1_recurr, fastPriv_recurr]
-        simp [← Nat.add_assoc]
-        exact ih
+      | succ a ih => simpa [problemDefPriv1_recurr, fastPriv_recurr, ← Nat.add_assoc]
     have h2 (a : Nat) : problemDefPriv2 a = (fastPriv a).2 :=
       by induction a with
       | zero => simp [problemDefPriv2, fastPriv]
-      | succ a ih =>
-        rw [problemDefPriv2_recurr, fastPriv_recurr]
-        simp
-        exact ih
-    rw [← h1, ← h2]
+      | succ a ih => simpa [problemDefPriv2_recurr, fastPriv_recurr]
+    simp_all
 
 
 public theorem agrees_for_input : problemDef 100 = fast 100 :=

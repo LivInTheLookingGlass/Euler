@@ -16,7 +16,7 @@ meta import Euler.Lib.Answers
 import Euler.Lib.Answers
 
 /-!
-Project Euler Problem Template
+Project Euler Problem 4
 
 Part of the challenge for me was to do the problemDef in pure functional code. I didn't want to
 "pollute" this with a `do` block. Of course, I still don't know of a more optimal way to solve
@@ -53,22 +53,15 @@ public def problemDef : Nat :=
     -- This is going to be a proof by example
     let p := 111
     let pp := p * p
-    have hp_bounds : p ≥ 100 ∧ p < 1000 := by omega
+    have hp_bounds : p ≥ 100 ∧ p < 1000 := by trivial
     have hp : p ∈ three_digits := by exact Std.Rco.mem_toList_iff_mem.mpr hp_bounds
-    have hpp_c : (p, p) ∈ combos := by
-      simp_all only [and_self, List.pair_mem_product, p, three_digits, combos]
+    have hpp_c : (p, p) ∈ combos := by simp_all [three_digits, combos]
     have hpp : pp ∈ products := by refine List.mem_map.mpr (
-      by
-        let a := (p, p)
-        refine ⟨a, hpp_c, (by dsimp [a])⟩
+      by refine ⟨(p, p), hpp_c, (by trivial)⟩
     )
     have hpp_pal : isPalindrome pp := by
       simp_all only [List.pair_mem_product, List.mem_map, Prod.exists, p, combos, products, pp]
-      obtain ⟨w, h⟩ := hpp
-      obtain ⟨w_1, h⟩ := h
-      obtain ⟨left, right⟩ := h
-      obtain ⟨left, right_1⟩ := left
-      rfl
+      trivial
     have hpp_in_pal : pp ∈ palindromes := by refine List.mem_filter.mpr (by refine ⟨hpp, hpp_pal⟩)
     exact List.ne_nil_of_mem hpp_in_pal
   )
@@ -82,8 +75,8 @@ public def fast : Int :=
   problemDef
 
 
-#eval! check 4 fast
+#eval check 4 fast
 
 
 public theorem agrees_for_input : problemDef = fast :=
-  by rfl
+  by trivial
