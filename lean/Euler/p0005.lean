@@ -122,8 +122,8 @@ public def problemDef (x : Nat) : Nat :=
 private lemma problemDef_dvd_prev (x : Nat) (h0 : x > 2) : x ∣ problemDef x :=
   by
     by_cases x < 2
-    · interval_cases x <;>
-      simp [problemDef, subLists]
+    · interval_cases x -- <;>
+      -- simp [problemDef, subLists]
     · induction x with
     | zero => simp_all
     | succ x ih =>
