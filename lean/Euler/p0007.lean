@@ -8,6 +8,8 @@ module
 
 meta import Mathlib.NumberTheory.PrimeCounting
 
+import Mathlib.NumberTheory.PrimeCounting
+
 meta import Euler.Lib.Answers
 
 import Euler.Lib.Answers
