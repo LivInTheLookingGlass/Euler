@@ -6,7 +6,7 @@ Authors: Olivia Appleton
 
 module
 
-import Mathlib.NumberTheory.PrimeCounting
+meta import Mathlib.NumberTheory.PrimeCounting
 
 meta import Euler.Lib.Answers
 
