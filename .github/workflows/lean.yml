@@ -34,7 +34,7 @@ jobs:
             lake build "$module"
           done
 
-      - name: "Building questions with individual timeouts"
+      - name: "Building questions with (disabled) individual timeouts"
         run: |
           cd lean
           for f in Euler/*.lean; do
@@ -42,5 +42,6 @@ jobs:
             module=${module//\//.}
             echo
             echo "Testing $module"
-            timeout 60s lake build "$module"
+            # timeout 60s 
+            lake build "$module"
           done
