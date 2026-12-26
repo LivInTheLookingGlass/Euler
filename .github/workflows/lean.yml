@@ -42,6 +42,5 @@ jobs:
             module=${module//\//.}
             echo
             echo "Testing $module"
-            # timeout 60s 
-            lake build "$module"
+            timeout 60s lake build "$module"
           done
