@@ -13,6 +13,7 @@ public import Mathlib.Data.Nat.Prime.Defs
 meta import Mathlib.Data.Nat.Prime.Defs
 
 import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Tactic
 
 /-!
 This module contains the functions that support my prime number toolset. Importantly, this module
@@ -35,3 +36,10 @@ public def nthPrime (x : Nat) : Nat.Primes := Id.run do
       if seen = x then
         return ⟨p?, by exact hp⟩
     p? := p? + 2
+
+
+/--
+A helper lemma that proves the obvious fact that `nthPrime` does in fact return a prime
+-/
+public lemma nthPrime_is_prime {n : Nat} : Nat.Prime (nthPrime n) :=
+  by exact (nthPrime n).property

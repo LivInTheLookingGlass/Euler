@@ -17,6 +17,13 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
    Specifically, this is the subtype of natural numbers which are prime.
 
 .. lean:fun:: public def nthPrime (x : Nat) : Nat.Primes
+   
+   The simplest reasonable function that returns the nth prime number.
+   TODO: Replace with Sieve of Eratosthenes, as in other implementations.
+
+.. lean:lemma:: public lemma nthPrime_is_prime {n : Nat} : Nat.Prime (nthPrime n)
+
+   A helper lemma that proves the value is prime, leveraging the return type
 
 
 .. literalinclude:: ../../../../lean/Euler/Lib/Primes.lean
