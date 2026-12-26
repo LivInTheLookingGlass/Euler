@@ -45,5 +45,5 @@ public def fast (x : Nat) : Nat := problemDef x
 #eval check 7 (fast 10001)
 
 
-public theorem agrees_for_input : problemDef 10001 = fast 10001 :=
+public theorem agrees_for_input : problemDef = fast :=
   by trivial

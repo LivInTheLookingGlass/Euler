@@ -1,0 +1,57 @@
+Lean Implementation of Problem 5
+================================
+
+View source code :source:`lean/Euler/p0005.lean`
+
+Solution
+--------
+
+.. lean:fun:: private def subLists {α : Type} : List α → List (List α)
+
+.. lean:fun:: public def problemDef (x : Nat) : Int
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+   This case in particular includes a *very* involved proof that the set of palindromes generated is not empty. That
+   proof is the vast majority of this function's definition, and is the primary reason it was not expanded from
+   "three digit factors" to "n digit factors".
+
+.. lean:fun:: public def fast (x : Nat) : Int
+
+   As in all of these files, this is the faster implementation. In this case it is the same as :lean:fun:`problemDef`
+   because the possible optimizations are not worth the additional burden of proving correctness.
+
+.. lean:theorem:: public theorem agrees_for_all (x : Nat) : (problemDef x = fast x)
+
+   This *partial* proof shows that for all inputs the functions will agree. Unfortunately, the heart of this proof is
+   structurally very difficult, and it is still in progress. I intend to revisit this problem as I learn more. The
+   unproven assumptions are:
+
+   .. code::
+      :language: Lean
+
+      variable k : Nat := _
+      variable possible_factors : List Nat := (2...k + 4).toList
+      variable combinations : List (List Nat) := subLists possible_factors
+      variable candidates : List Nat := List.map List.prod combinations
+      variable filtered : List Nat := candidates.filter (fun x => possible_factors.all (fun y => x % y = 0))
+
+      theorem assumption_1 : ∃ a ∈ combinations, a.prod = (k + 3).lcm (problemDef (k + 3)) := by sorry
+      -- this asks to prove that one set of factors is equal to the result of `fast`
+      -- this is true by construction, but not yet proven
+      
+      theorem assumption_2 : ∀ x ∈ (2...k + 4).toList, (k + 3).lcm (problemDef (k + 3)) % x = 0 := by sorry
+      -- this is true by the construction of problemDef, but is as of yet unproven
+
+      theorem assumption_3 : ∀ b ∈ filtered, (k + 3).lcm (problemDef (k + 3)) ≤ b := by sorry
+      -- this asks to prove that the answer returned by `fast` is the minimal answer in filtered
+
+   Lemmas this depends on are omitted for brevity, until the proof is complete
+
+.. lean:theorem:: public theorem agrees_for_input (x : Nat) : problemDef x = fast x
+
+.. literalinclude:: ../../../lean/Euler/p0005.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: factorization, prime-number

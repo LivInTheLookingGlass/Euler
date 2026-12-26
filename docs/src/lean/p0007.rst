@@ -1,0 +1,33 @@
+Lean Implementation of Problem 7
+================================
+
+View source code :source:`lean/Euler/p0007.lean`
+
+Solution
+--------
+
+.. lean:fun:: public def problemDef (x : Nat) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+   This case involves a restatement of the prime counting function,
+
+   .. math::
+
+      \pi (x) \approx \dfrac{x}{\log{x}}
+
+   Using 3 as a substitute for :math:`e` allows things to stay in terms of natural numbers at every step, while also
+   compensating for the above being an estimation.
+
+.. lean:fun:: public def fast (x : Nat) : Nat
+
+   As in all of these files, this is the faster implementation. In this case it is the same as :lean:fun:`problemDef`
+   because there are no reasonably-useful optimizations.
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef = fast
+
+.. literalinclude:: ../../../lean/Euler/p0007.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: factorization, prime-number
