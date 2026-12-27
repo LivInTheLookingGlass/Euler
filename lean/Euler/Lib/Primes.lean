@@ -8,6 +8,7 @@ module
 
 public meta import Mathlib.Data.Nat.Prime.Defs
 
+public import Mathlib.Data.Nat.Nth
 public import Mathlib.Data.Nat.Prime.Defs
 
 meta import Mathlib.Data.Nat.Prime.Defs
@@ -19,9 +20,19 @@ import Mathlib.Tactic
 /-!
 This module contains the functions that support my prime number toolset. Importantly, this module
 will begin operating somewhat inefficiently, then improve over time.
+
+Unlike in other implementations, efficiency comes at the burden of proving soundness. Inefficient
+implementations, like the one seen in `_nextPrime` are _significantly_ easier to prove the behavior
+of than something like the Sieve of Eratosthenes, which I have implemented in every other version
+in this showcase. Minor optimizations can be made without requiring a full rewrite of the involved
+proofs, but for the time being this is likely to be the steady state.
 -/
 
-
+/--
+The simplest reasonable function that returns the next prime number, given some seed.
+It uses the concept of fuel to prove that the recursion will eventually terminate. Proof
+that this fuel is never exhausted is in the following lemmas.
+-/
 private def _nextPrime (fuel x : Nat) (_h_gt_2 : x > 2) (_h_odd : x % 2 = 1) : Option Nat.Primes :=
   match fuel with
   | 0 => none
@@ -32,6 +43,9 @@ private def _nextPrime (fuel x : Nat) (_h_gt_2 : x > 2) (_h_odd : x % 2 = 1) : O
       _nextPrime fuel (x + 2) (by omega) (by omega)
 
 
+/--
+The following proves that, within a set of strict bounds, `_nextPrime` will always return something
+-/
 private lemma _nextPrime_never_none_within_bound (fuel x q : Nat) (h_gt_2 : x > 2) (h_odd : x % 2 = 1)
     (h_x_le_q : x ≤ q) (h_q_within_fuel : q < x + 2 * fuel) (h_q_prime : Nat.Prime q) :
     _nextPrime fuel x h_gt_2 h_odd ≠ none :=
@@ -57,6 +71,10 @@ private lemma _nextPrime_never_none_within_bound (fuel x q : Nat) (h_gt_2 : x > 
         apply ih (x := x + 2) (q := q) <;> omega
 
 
+/--
+This elaborates on the above proof, specifying a set of starting conditions that are sufficient in
+all search cases.
+-/
 private lemma _nextPrime_never_none (fuel x : Nat) (h_fuel : x = fuel) (h_gt_2 : x > 2) (h_odd : x % 2 = 1) :
     _nextPrime fuel x h_gt_2 h_odd ≠ none :=
   by
@@ -68,6 +86,9 @@ private lemma _nextPrime_never_none (fuel x : Nat) (h_fuel : x = fuel) (h_gt_2 :
     exact h_q_prime
 
 
+/--
+This is a dumb helper lemma to avoid needing to rephrasing it in other contexts.
+-/
 private lemma _nextPrime_always_some (fuel x : Nat) (h_fuel : x = fuel) (h_gt_2 : x > 2) (h_odd : x % 2 = 1) :
     (_nextPrime fuel x h_gt_2 h_odd).isSome = true :=
   by
@@ -75,6 +96,11 @@ private lemma _nextPrime_always_some (fuel x : Nat) (h_fuel : x = fuel) (h_gt_2 
     exact _nextPrime_never_none fuel x h_fuel h_gt_2 h_odd
 
 
+/--
+This is the public interface of the `nextPrime` family of functions. It takes care of all of the
+minor optimizations found in the start cases, as well as providing the starting conditions for a
+well-founded proof of recursive termination and of finding a result.
+-/
 public def nextPrime (x : Nat): Nat.Primes :=
   if h_le_2 : x ≤ 2 then
     ⟨2, by exact Nat.prime_two⟩
@@ -98,8 +124,7 @@ private def _upToNthPrime (x : Nat) (ret : List Nat.Primes) (h_ne : ret ≠ []) 
 
 /--
 The simplest reasonable function that returns up to the nth prime number.
-It has been modified to use a fuel-based recursion definition in order to improve reasoning in proofs
-TODO: Replace with Sieve of Eratosthenes, as in other implementations.
+It leverages `nextPrime` for efficiency and proof of soundness.
 -/
 public def upToNthPrime (x : Nat) : List Nat.Primes :=
   if x = 0 then
@@ -118,8 +143,7 @@ private def _nthPrime (x : Nat) (ret : Nat.Primes) : Nat.Primes :=
 
 /--
 The simplest reasonable function that returns the nth prime number.
-It has been modified to use an internal state object to improve reasoning ability
-TODO: Replace with Sieve of Eratosthenes, as in other implementations.
+It leverages `nextPrime` for efficiency and proof of soundness.
 -/
 public def nthPrime (x : Nat) : Nat.Primes :=
   _nthPrime x ⟨2, by exact Nat.prime_two⟩
@@ -139,3 +163,44 @@ public lemma upToNthPrime_is_prime {n : Nat} : ∀ p ∈ upToNthPrime n, Nat.Pri
   by
     intro p _
     exact p.property
+
+
+public lemma nthPrime_zero_eq_two : nthPrime 0 = ⟨2, by trivial⟩ :=
+  by
+    simp [nthPrime, _nthPrime]
+    rfl
+
+
+public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, by trivial⟩] :=
+  by simp [upToNthPrime]
+
+section TODO
+
+  public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
+    by induction n with
+    | zero => simp [upToNthPrime_zero_eq_two]
+    | succ n ih =>
+      sorry
+
+
+  public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty :=
+    by induction n with
+    | zero =>
+      simp [upToNthPrime_zero_eq_two, nthPrime_zero_eq_two]
+      rfl
+    | succ n ih =>
+      sorry
+
+
+  public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)] :=
+    by sorry
+
+
+  public theorem nthPrime_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = nthPrime n :=
+    by sorry
+
+
+  public theorem upToNthPrime_getLast_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = (upToNthPrime n).getLast upToNthPrime_never_empty :=
+    by simp [upToNthPrime_equiv_nthPrime, nthPrime_is_nth_Prime]
+
+end TODO
