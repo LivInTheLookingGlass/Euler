@@ -34,10 +34,10 @@ jobs:
             lake build "$module"
           done
 
-      - name: "Building questions with (disabled) individual timeouts"
+      - name: "Building questions with individual timeouts"
         run: |
           cd lean
-          for f in Euler/*.lean; do
+          for f in Euler/Lib/*.lean Euler/*.lean; do
             module=${f%.lean}
             module=${module//\//.}
             echo
