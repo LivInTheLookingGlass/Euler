@@ -88,8 +88,8 @@ private def stripWordString (s : String) : String :=
 /--
 The simplest framing of the problem definition
 -/
-public def problemDef (l : Nat) : Nat :=
-  ((1...=l).toList.map (String.length ∘ stripWordString ∘ toWordString)).sum
+public def problemDef (n : Nat) : Nat :=
+  ((1...=n).toList.map (String.length ∘ stripWordString ∘ toWordString)).sum
 
 
 /--
@@ -101,7 +101,7 @@ public def fast := problemDef
 #eval check 17 (fast 1000)
 
 
-public theorem agrees_for_all (l : Nat) : problemDef l = fast l :=
+public theorem agrees_for_all (n : Nat) : problemDef n = fast n :=
   by rw [fast]
 
 

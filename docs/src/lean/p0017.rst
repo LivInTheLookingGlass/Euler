@@ -6,7 +6,7 @@ View source code :source:`lean/Euler/p0017.lean`
 Solution
 --------
 
-.. lean:fun:: public def problemDef : Nat
+.. lean:fun:: public def problemDef (n : Nat) : Nat
 
    As in all of these files, this is the naive implementation of the problem, using the literal language involved.
 
@@ -17,9 +17,9 @@ Solution
    As in all of these files, this is the faster implementation. The easiest optimization would be to translate it to length
    within the function itself, but the performance gained would be minimal.
 
-.. lean:theorem:: public theorem agrees_for_all (l : Nat) : problemDef l = fast l
+.. lean:theorem:: public theorem agrees_for_all (n : Nat) : problemDef n = fast n
 
-.. lean:theorem:: public theorem agrees_for_input (l : Nat) : problemDef 1000 = fast 1000
+.. lean:theorem:: public theorem agrees_for_input : problemDef 1000 = fast 1000
 
 .. literalinclude:: ../../../lean/Euler/p0017.lean
    :language: Lean
