@@ -1,0 +1,30 @@
+Lean Implementation of Problem 10
+=================================
+
+View source code :source:`lean/Euler/p0010.lean`
+
+Solution
+--------
+
+.. lean:fun:: public def problemDef (x : Nat) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+   This case gives a wonderful opportunity to leverage `Mathlib`_, which actually has a function for gathering all
+   primes less than (or equal to) a given natural number. All I need to do is gather that and sum it.
+
+.. lean:fun:: public def fast (x : Nat) : Nat
+
+   As in all of these files, this is the faster implementation. In this case it is the same as :lean:fun:`problemDef`
+   because the most useful optimization would require a proof-in-progress in `Primes.lean <./primes.html>`__. This is
+   somewhat of a self-imposed problem, because I set the rule that any optimizations will require a proof of
+   correctness. This was avoidable in prior prime number problems, as I either didn't have code that could do it or the
+   relevant parts of Mathlib were marked ``uncomputable``.
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef = fast
+
+.. literalinclude:: ../../../lean/Euler/p0010.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: prime-number

@@ -18,7 +18,10 @@ import Euler.Lib.Answers
 Project Euler Problem 10
 
 Fortunately, in this case Mathlib has a reasonable runtime. It's not great, and I know I could do
-better with enough time, but it's more than good enough.
+better with enough time, but it's more than good enough. The most obvious optimization would be to
+use my `nextPrime` function, however that would require a rigorous proof of equivalence between the
+two that I don't yet have the infrastructure to write. I plan to do so when
+`Euler.Primes.nthPrime_is_nth_Prime` is finished.
 
 Problem:
 

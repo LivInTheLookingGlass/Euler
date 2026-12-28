@@ -38,7 +38,7 @@ private def _nextPrime (fuel x : Nat) (_h_gt_2 : x > 2) (_h_odd : x % 2 = 1) : O
   | 0 => none
   | fuel + 1 =>
     if hp : Nat.Prime x then
-      some ⟨x, by exact hp⟩
+      some ⟨x, hp⟩
     else
       _nextPrime fuel (x + 2) (by omega) (by omega)
 
@@ -80,10 +80,8 @@ private lemma _nextPrime_never_none (fuel x : Nat) (h_fuel : x = fuel) (h_gt_2 :
   by
     obtain ⟨q, h_q_prime, h_x_lt_q, h_q_le_2x⟩ := Nat.exists_prime_lt_and_le_two_mul x (by omega)
     have h_q_within_fuel : q < x + 2 * fuel := by
-      rw [← h_fuel]
-      omega
-    apply _nextPrime_never_none_within_bound fuel x q h_gt_2 h_odd (by omega) h_q_within_fuel
-    exact h_q_prime
+      simpa [← h_fuel] using by omega
+    exact _nextPrime_never_none_within_bound fuel x q h_gt_2 h_odd (by omega) h_q_within_fuel h_q_prime
 
 
 /--
@@ -103,9 +101,9 @@ well-founded proof of recursive termination and of finding a result.
 -/
 public def nextPrime (x : Nat): Nat.Primes :=
   if h_le_2 : x ≤ 2 then
-    ⟨2, by exact Nat.prime_two⟩
+    ⟨2, Nat.prime_two⟩
   else if h_2 : x ≤ 3 then
-    ⟨3, by exact Nat.prime_three⟩
+    ⟨3, Nat.prime_three⟩
   else
     let start := x + 1 - (x % 2)
     (
@@ -128,9 +126,9 @@ It leverages `nextPrime` for efficiency and proof of soundness.
 -/
 public def upToNthPrime (x : Nat) : List Nat.Primes :=
   if x = 0 then
-    [⟨2, by exact Nat.prime_two⟩]
+    [⟨2, Nat.prime_two⟩]
   else
-    _upToNthPrime x [⟨2, by exact Nat.prime_two⟩] (by trivial)
+    _upToNthPrime x [⟨2, Nat.prime_two⟩] (by trivial)
 
 
 private def _nthPrime (x : Nat) (ret : Nat.Primes) : Nat.Primes :=
@@ -146,7 +144,7 @@ The simplest reasonable function that returns the nth prime number.
 It leverages `nextPrime` for efficiency and proof of soundness.
 -/
 public def nthPrime (x : Nat) : Nat.Primes :=
-  _nthPrime x ⟨2, by exact Nat.prime_two⟩
+  _nthPrime x ⟨2, Nat.prime_two⟩
 
 
 /--
@@ -165,14 +163,13 @@ public lemma upToNthPrime_is_prime {n : Nat} : ∀ p ∈ upToNthPrime n, Nat.Pri
     exact p.property
 
 
-public lemma nthPrime_zero_eq_two : nthPrime 0 = ⟨2, by trivial⟩ :=
-  by
-    simp [nthPrime, _nthPrime]
-    rfl
+public lemma nthPrime_zero_eq_two : nthPrime 0 = ⟨2, Nat.prime_two⟩ :=
+  by simpa [nthPrime, _nthPrime] using by rfl
 
 
-public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, by trivial⟩] :=
+public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, Nat.prime_two⟩] :=
   by simp [upToNthPrime]
+
 
 section TODO
 
@@ -183,17 +180,25 @@ section TODO
       sorry
 
 
+  public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1 :=
+    by induction n with
+    | zero => simpa [upToNthPrime_zero_eq_two, Nat.add_zero] using by exact List.length_singleton
+    | succ n ih => sorry
+
+
   public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty :=
     by induction n with
-    | zero =>
-      simp [upToNthPrime_zero_eq_two, nthPrime_zero_eq_two]
-      rfl
+    | zero => simpa [upToNthPrime_zero_eq_two, nthPrime_zero_eq_two] using by rfl
     | succ n ih =>
       sorry
 
 
-  public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)] :=
+  public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast :=
     by sorry
+
+
+  public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)] :=
+    by conv_rhs => rw [upToNthPrime_subset_next, upToNthPrime_equiv_nthPrime, List.dropLast_append_getLast]
 
 
   public theorem nthPrime_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = nthPrime n :=

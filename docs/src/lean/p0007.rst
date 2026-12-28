@@ -10,14 +10,9 @@ Solution
 
    As in all of these files, this is the naive implementation of the problem, using the literal language involved.
 
-   This case involves a restatement of the prime counting function,
-
-   .. math::
-
-      \pi (x) \approx \dfrac{x}{\log{x}}
-
-   Using 3 as a substitute for :math:`e` allows things to stay in terms of natural numbers at every step, while also
-   compensating for the above being an estimation.
+   This problem got me a start on my prime number infrastructure, which tends to be the pride of
+   all these implementations. This time I am taking a much simpler approach, trading efficiency
+   for rigorous proof of correctness. See `Primes.lean <./primes.html>`__ for more info.
 
 .. lean:fun:: public def fast (x : Nat) : Nat
 
