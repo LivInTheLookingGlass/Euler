@@ -68,6 +68,8 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 .. lean:theorem:: public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ []
 
+.. lean:theorem:: public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1
+
 .. note::
 
    The following theorems are *works in progress*. Each of them depend in some way upon ``sorry``.
@@ -77,10 +79,6 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 
 
-
-.. lean:theorem:: public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1
-
-   Obviously true, but not yet proven
 
 .. lean:theorem:: public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty
 
