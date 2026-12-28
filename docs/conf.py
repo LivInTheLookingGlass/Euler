@@ -149,6 +149,7 @@ langcodes = [
     ('js', 'javascript'),       # sphinx_js
     # ('ju', 'julia'),
     # ('kt', 'kotlin'),
+    ('ln', 'lean'),             # hacked together with sphinxcontrib-domaintools, but sphinxcontrib-lean might work
     # ('ls', 'lisp'),           # sphinxcontrib-cldomain
     ('lu', 'lua'),              # sphinx-lua or sphinxcontrib-luadomain
     # ('ma', 'matlab'),         # sphinxcontrib-matlabdomain
@@ -181,6 +182,8 @@ extlinks = {
     f'{code}-s': (f'./src/{lang}/p%s.html', '⏱%.0s') for (code, lang) in langcodes
 } | {
     f'{code}-i': (f'./src/{lang}/p%s.html', '🛠%.0s') for (code, lang) in langcodes
+} | {
+    f'{code}-np': (f'./src/{lang}/p%s.html', '※%.0s') for (code, lang) in langcodes
 }
 extlinks_detect_hardcoded_links = True
 
@@ -245,6 +248,7 @@ def countfiles(lang):
         'Fortran': lambda _, filename: fnmatch(filename, '*.f90'),
         'Java': lambda _, filename: fnmatch(filename, '*.java'),
         'JavaScript': lambda _, filename: fnmatch(filename, '*.js'),
+        'Lean': lambda _, filename: fnmatch(filename, '*.lean'),
         'Lua': lambda _, filename: fnmatch(filename, '*.lua'),
         'Makefile': lambda _, filename: filename == 'Makefile',
         'Python': lambda root, filename: fnmatch(filename, '*.py'),
@@ -327,5 +331,19 @@ def setup(app):
             'struct': {},
             'trait': {},
             'macro': {},
+        }
+    ))
+
+    app.add_domain(custom_domain(
+        'LeanDomain',
+        'lean',
+        'Lean',
+        {
+            'fun': {},
+            'theorem': {},
+            'lemma': {},
+            'inductive': {},
+            'class': {},
+            'instance': {},
         }
     ))

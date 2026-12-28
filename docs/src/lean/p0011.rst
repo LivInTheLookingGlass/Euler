@@ -1,0 +1,35 @@
+Lean Implementation of Problem 11
+=================================
+
+View source code :source:`lean/Euler/p0011.lean`
+
+Solution
+--------
+
+.. lean:fun:: private def colsByL (n l : Nat) (grid : Vector (Vector Nat n) n) : Array (Array (Vector Nat l))
+
+.. lean:fun:: private def rowsByL (n l : Nat) (grid : Vector (Vector Nat n) n) : Array (Array (Vector Nat l))
+
+.. lean:fun:: private def downDiagsByL (n l : Nat) (grid : Vector (Vector Nat n) n) : Array (Array (Vector Nat l))
+
+.. lean:fun:: private def upDiagsByL (n l : Nat) (grid : Vector (Vector Nat n) n) : Array (Array (Vector Nat l))
+
+.. lean:fun:: public def problemDef (n l : Nat) (grid : Vector (Vector Nat n) n) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+   This involves iterating along a grid in several different manners. Doing this gave me a good excuse to learn how
+   to use Vectors, which are Arrays given a definite length. I plan to use those in future works.
+
+.. lean:fun:: public def fast (n l : Nat) (grid : Vector (Vector Nat n) n) : Nat
+
+   As in all of these files, this is the faster implementation. In this case it is the same as :lean:fun:`problemDef`
+   because there are no reasonably-useful optimizations beyond pre-processing, which I regard as cheating.
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef = fast
+
+.. literalinclude:: ../../../lean/Euler/p0011.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: optimization
