@@ -171,14 +171,25 @@ public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, Nat.prime_two⟩
   by simp [upToNthPrime]
 
 
-section TODO
-
-  public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
-    by induction n with
-    | zero => simp [upToNthPrime_zero_eq_two]
+private lemma _upToNthPrime_never_empty (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : _upToNthPrime n l h ≠ [] :=
+  by
+    induction n generalizing l h with
+    | zero => simpa
     | succ n ih =>
-      sorry
+      unfold _upToNthPrime
+      apply ih
 
+
+public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
+  by
+    unfold upToNthPrime
+    by_cases h : n = 0
+    · simp [h]
+    · simp only [h, ↓reduceIte]
+      exact _upToNthPrime_never_empty n _ _
+
+
+section TODO
 
   public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1 :=
     by induction n with

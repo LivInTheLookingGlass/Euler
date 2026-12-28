@@ -66,15 +66,17 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 .. lean:lemma:: public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, Nat.prime_two⟩]
 
+.. lean:theorem:: public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ []
+
 .. note::
 
    The following theorems are *works in progress*. Each of them depend in some way upon ``sorry``.
    They are very likely to be true, but I cannot guarantee that until they are fleshed out.
    Use them at your own discretion.
 
-.. lean:theorem:: public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ []
 
-   Obviously true, but not yet proven
+
+
 
 .. lean:theorem:: public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1
 
