@@ -102,7 +102,7 @@ well-founded proof of recursive termination and of finding a result.
 public def nextPrime (x : Nat): Nat.Primes :=
   if h_le_2 : x ≤ 2 then
     ⟨2, Nat.prime_two⟩
-  else if h_2 : x ≤ 3 then
+  else if h_3 : x = 3 then
     ⟨3, Nat.prime_three⟩
   else
     let start := x + 1 - (x % 2)
@@ -183,10 +183,9 @@ private lemma _upToNthPrime_never_empty (n : Nat) (l : List Nat.Primes) (h : l �
 public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
   by
     unfold upToNthPrime
-    by_cases h : n = 0
-    · simp [h]
-    · simp only [h, ↓reduceIte]
-      exact _upToNthPrime_never_empty n _ _
+    split
+    · simp
+    · exact _upToNthPrime_never_empty n _ _
 
 
 section TODO
