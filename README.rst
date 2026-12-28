@@ -108,7 +108,7 @@ Olivia's Project Euler Solutions
    |            |                            |        | |ESLint|          |
    +------------+----------------------------+--------+-------------------+
    | Lean       | Lean 4                     | 9 (+ 1)| |Leani| |br|      |
-   |            |                            |        | |LeanLint|        |        |
+   |            |                            | [#]_   | |LeanLint|        |        |
    +------------+----------------------------+--------+-------------------+
    | Lua        | PUC-Rio Lua 5+ [#]_        | 23     | |Luai| |br|       |
    |            |                            |        | |Lu-Cov| |br|     |
@@ -165,6 +165,8 @@ Olivia's Project Euler Solutions
    Note that this is an in-progress feature, and some solutions do not work under WebAssembly
 .. [#] While these solutions do run in most browsers, they need to be bundled with WebPack 5.93+ & Babel 7.25+ first,
    and these tests not yet automated as in Nodejs and Bun. To run these tests yourself, |test-js-link|
+.. [#] Parenthetical values indicate solutions that have optimizations without proof of correctness against
+   the problem definition.
 .. [#] Mostly due to difficulty testing against older versions
 .. [#] While these solutions do run in most browsers, they need to be bundled with Pyodide 0.26.2+ first, and these
    tests are not yet automated as in CPython and pypy. To run these tests yourself, |test-py-link|
