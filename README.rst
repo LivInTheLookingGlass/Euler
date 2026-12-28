@@ -107,8 +107,8 @@ Olivia's Project Euler Solutions
    |            | Browser [#]_               |          | |CodeQL| |br|     |
    |            |                            |          | |ESLint|          |
    +------------+----------------------------+----------+-------------------+
-   | Lean       | Lean 4                     | 11 (+ 1) | |Leani| |br|      |
-   |            |                            | [#]_     | |LeanLint|        |        |
+   | Lean       | Lean 4                     | 12 (+ 1) | |Leani| |br|      |
+   |            |                            | [#]_     | |LeanLint|        |
    +------------+----------------------------+----------+-------------------+
    | Lua        | PUC-Rio Lua 5+ [#]_        | 23       | |Luai| |br|       |
    |            |                            |          | |Lu-Cov| |br|     |
