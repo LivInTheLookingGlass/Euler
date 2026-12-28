@@ -73,4 +73,5 @@ Problems Solved
 -  ☒ `7 <./Euler/p0007.lean>`__
 -  ☒ `10 <./Euler/p0010.lean>`__
 -  ☒ `11 <./Euler/p0011.lean>`__
+-  ☒ `13 <./Euler/p0013.lean>`__
 -  ☒ `836 <./Euler/p0836.lean>`__
