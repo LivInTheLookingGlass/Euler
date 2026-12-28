@@ -6,7 +6,9 @@ Authors: Olivia Appleton
 
 module
 
-import Mathlib.Tactic
+meta import Mathlib.Data.Nat.Digits.Defs
+
+import Mathlib.Data.Nat.Digits.Defs
 
 meta import Euler.Lib.Answers
 
