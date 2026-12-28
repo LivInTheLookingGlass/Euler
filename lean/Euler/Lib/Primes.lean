@@ -208,4 +208,12 @@ section TODO
   public theorem upToNthPrime_getLast_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = (upToNthPrime n).getLast upToNthPrime_never_empty :=
     by simp [upToNthPrime_equiv_nthPrime, nthPrime_is_nth_Prime]
 
+
+  public theorem nextPrime_of_nthPrime_is_nthPrime_succ {n : Nat} : nextPrime (nthPrime n + 1) = nthPrime (n + 1) :=
+    by sorry
+
+
+  public theorem nextPrime_of_nthPrime_is_n_succth_prime {n : Nat} : nextPrime (nthPrime n + 1) = Nat.nth Nat.Prime (n + 1) :=
+    by simp [nextPrime_of_nthPrime_is_nthPrime_succ, nthPrime_is_nth_Prime]
+
 end TODO

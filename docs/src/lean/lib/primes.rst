@@ -100,6 +100,14 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
    Proven, assuming :lean:theorem:`upToNthPrime_equiv_nthPrime` and :lean:theorem:`nthPrime_is_nth_Prime`
 
+.. lean:theorem:: public theorem nextPrime_of_nthPrime_is_nthPrime_succ {n : Nat} : nextPrime (nthPrime n + 1) = nthPrime (n + 1)
+
+   Very likely true, but requires a proof. This is only false if I made an error that appears after the 10001st prime.
+
+.. lean:theorem:: public theorem nextPrime_of_nthPrime_is_n_succth_prime {n : Nat} : nextPrime (nthPrime n + 1) = Nat.nth Nat.Prime (n + 1)
+
+   Proven, assuming :lean:theorem:`nextPrime_of_nthPrime_is_nthPrime_succ` and :lean:theorem:`nthPrime_is_nth_Prime`
+
 .. literalinclude:: ../../../../lean/Euler/Lib/Primes.lean
    :language: Lean
    :linenos:
