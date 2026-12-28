@@ -92,9 +92,7 @@ This is a dumb helper lemma to avoid needing to rephrasing it in other contexts.
 -/
 private lemma _nextPrime_always_some (fuel x : Nat) (h_fuel : x = fuel) (h_gt_2 : x > 2) (h_odd : x % 2 = 1) :
     (_nextPrime fuel x h_gt_2 h_odd).isSome = true :=
-  by
-    rw [Option.isSome_iff_ne_none]
-    exact _nextPrime_never_none fuel x h_fuel h_gt_2 h_odd
+  by simpa [Option.isSome_iff_ne_none] using _nextPrime_never_none fuel x h_fuel h_gt_2 h_odd
 
 
 /--
@@ -175,20 +173,15 @@ public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [prime_two] :=
 
 
 private lemma _upToNthPrime_never_empty (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : _upToNthPrime n l h ≠ [] :=
-  by
-    induction n generalizing l h with
-    | zero => simpa
-    | succ n ih =>
-      unfold _upToNthPrime
-      apply ih
+  by induction n generalizing l h with
+  | zero => simpa
+  | succ n ih => simp [_upToNthPrime, ih]
 
 
 public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
   by
     unfold upToNthPrime
-    split
-    · simp
-    · exact _upToNthPrime_never_empty n _ _
+    split <;> simp [_upToNthPrime_never_empty]
 
 
 private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : (_upToNthPrime n l h).length = n + l.length :=
@@ -199,10 +192,8 @@ private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l
     extract_lets
     expose_names
     let l' := l ++ [nextPrime start]
-    have h_ne : l' ≠ [] := by simp [l']
     have h_l_len : 1 + l.length = l'.length := by simp [l', List.length_append, Nat.add_comm]
-    rw [Nat.add_assoc, h_l_len]
-    apply ih (l := l') (h := h_ne)
+    rw [Nat.add_assoc, h_l_len, ih]
 
 
 public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1 :=
