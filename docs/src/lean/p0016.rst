@@ -23,4 +23,4 @@ Solution
    :language: Lean
    :linenos:
 
-.. tags:: large-numbers
+.. tags:: large-numbers digit-sum power
