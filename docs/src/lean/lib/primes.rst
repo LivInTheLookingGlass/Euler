@@ -49,15 +49,10 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
    Note that this definition is less efficient than the other implementations
    in this project. This is intentional. While the Sieve of Eratosthenes runs
-   in :math:`O(n \dot \log\log n)`, this implementation runs in
-   :math:`O(n \dot (\log n)^k)`[1]_. The tradeoff at play here is provability.
+   in :math:`O(n \cdot \log\log n)`, this implementation runs in
+   :math:`O(n \cdot (\log n)^k)`.\ [1]_ The tradeoff at play here is provability.
    Demonstrating the logical behavior of a more efficient implementation is
    wildly more difficult, so this loss of performance is minor in comparison.
-
-.. [1] The value of :math:`k` is controlled by Mathlib, and is likely between
-   :math:`2 + \epsilon` and :math:`6 + \epsilon`. It is possible but unlikely that
-   they use trial division, in which case this algorithm would actually be
-   :math:`O(n \dot \sqrt n \dot \log n)`
 
 .. lean:fun:: private def _nthPrime (x : Nat) (ret : Nat.Primes) : Nat.Primes
 
@@ -68,8 +63,8 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
    Note that this definition is less efficient than the other implementations
    in this project. This is intentional. While the Sieve of Eratosthenes runs
-   in :math:`O(n \dot \log\log n)`, this implementation runs in
-   :math:`O(n \dot (\log n)^k)`[1]_. The tradeoff at play here is provability.
+   in :math:`O(n \cdot \log\log n)`, this implementation runs in
+   :math:`O(n \cdot (\log n)^k)`.\ [1]_ The tradeoff at play here is provability.
    Demonstrating the logical behavior of a more efficient implementation is
    wildly more difficult, so this loss of performance is minor in comparison.
 
@@ -122,6 +117,11 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 .. lean:theorem:: public theorem nextPrime_of_nthPrime_is_n_succth_prime {n : Nat} : nextPrime (nthPrime n + 1) = Nat.nth Nat.Prime (n + 1)
 
    Proven, assuming :lean:theorem:`nextPrime_of_nthPrime_is_nthPrime_succ` and :lean:theorem:`nthPrime_is_nth_Prime`
+
+.. [1] The value of :math:`k` is controlled by Mathlib, and is likely between
+   :math:`2 + \epsilon` and :math:`6 + \epsilon`. It is possible but unlikely that
+   they use trial division, in which case this algorithm would actually be
+   :math:`O(n \cdot \sqrt{n} \cdot \log n)`
 
 .. literalinclude:: ../../../../lean/Euler/Lib/Primes.lean
    :language: Lean
