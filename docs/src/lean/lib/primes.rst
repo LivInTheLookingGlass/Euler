@@ -66,9 +66,17 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 .. lean:lemma:: public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, Nat.prime_two⟩]
 
+.. lean:lemma:: private lemma _upToNthPrime_never_empty {n : Nat} {l : List Nat.Primes} {h : l ≠ []} : _upToNthPrime n l h ≠ []
+
 .. lean:theorem:: public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ []
 
+.. lean:lemma:: private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : (_upToNthPrime n l h).length = n + l.length
+
 .. lean:theorem:: public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1
+
+.. lean:lemma:: private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []} {h_lp : l.getLast h_ne = p} : _nthPrime n p = (_upToNthPrime n l (by trivial)).getLast _upToNthPrime_never_empty
+
+.. lean:theorem:: public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty
 
 .. note::
 
@@ -80,9 +88,6 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 
 
-.. lean:theorem:: public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty
-
-   Obviously true, but not yet proven
 
 .. lean:theorem:: public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast
 

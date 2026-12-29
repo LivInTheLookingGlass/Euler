@@ -172,7 +172,7 @@ public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [prime_two] :=
   by simp [upToNthPrime]
 
 
-private lemma _upToNthPrime_never_empty (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : _upToNthPrime n l h ≠ [] :=
+private lemma _upToNthPrime_never_empty {n : Nat} {l : List Nat.Primes} {h : l ≠ []} : _upToNthPrime n l h ≠ [] :=
   by induction n generalizing l h with
   | zero => simpa
   | succ n ih => simp [_upToNthPrime, ih]
@@ -202,15 +202,27 @@ public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = 
     split <;> simp_all [_upToNthPrime_len_eq_n_succ]
 
 
+private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []} {h_lp : l.getLast h_ne = p} : _nthPrime n p = (_upToNthPrime n l (by trivial)).getLast _upToNthPrime_never_empty :=
+  by induction n generalizing p l h_ne h_lp with
+  | zero => simp_all [_nthPrime, _upToNthPrime]
+  | succ n ih =>
+    unfold _nthPrime _upToNthPrime
+    extract_lets
+    expose_names
+    rw [show start = start_1 by simp [start, start_1, last, h_lp]]
+    apply ih
+    simp
+
+
+public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty :=
+  by
+    unfold upToNthPrime
+    split
+    · simp_all [nthPrime_zero_eq_two]
+    · simpa [nthPrime] using _upToNthPrime_equiv_nthPrime (h_lp := by trivial)
+
+
 section TODO
-
-
-  public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty :=
-    by induction n with
-    | zero => simp [upToNthPrime_zero_eq_two, nthPrime_zero_eq_two]
-    | succ n ih =>
-      sorry
-
 
   public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast :=
     by sorry
