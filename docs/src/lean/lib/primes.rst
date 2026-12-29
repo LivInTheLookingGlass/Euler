@@ -49,8 +49,8 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
    Note that this definition is less efficient than the other implementations
    in this project. This is intentional. While the Sieve of Eratosthenes runs
-   in :math:`O(n \cdot \log\log n)`, this implementation runs in
-   :math:`O(n \cdot (\log n)^k)`.\ [1]_ The tradeoff at play here is provability.
+   in :math:`O(p \cdot \log\log p)` for some prime :math:`p`, this implementation runs in
+   :math:`O(p \cdot (\log p)^k)`.\ [1]_ The tradeoff at play here is provability.
    Demonstrating the logical behavior of a more efficient implementation is
    wildly more difficult, so this loss of performance is minor in comparison.
 
@@ -63,8 +63,8 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
    Note that this definition is less efficient than the other implementations
    in this project. This is intentional. While the Sieve of Eratosthenes runs
-   in :math:`O(n \cdot \log\log n)`, this implementation runs in
-   :math:`O(n \cdot (\log n)^k)`.\ [1]_ The tradeoff at play here is provability.
+   in :math:`O(p \cdot \log\log p)` for some prime :math:`p`, this implementation runs in
+   :math:`O(p \cdot (\log p)^k)`.\ [1]_ The tradeoff at play here is provability.
    Demonstrating the logical behavior of a more efficient implementation is
    wildly more difficult, so this loss of performance is minor in comparison.
 
@@ -121,7 +121,7 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 .. [1] The value of :math:`k` is controlled by Mathlib, and is likely between
    :math:`2 + \epsilon` and :math:`6 + \epsilon`. It is possible but unlikely that
    they use trial division, in which case this algorithm would actually be
-   :math:`O(n \cdot \sqrt{n} \cdot \log n)`
+   :math:`O(p \cdot \sqrt{p} \cdot \log p)`
 
 .. literalinclude:: ../../../../lean/Euler/Lib/Primes.lean
    :language: Lean
