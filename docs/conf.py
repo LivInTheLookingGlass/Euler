@@ -26,8 +26,8 @@ sys_path.insert(0, basedir + sep + 'python')
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 project = 'Euler'
-copyright = f'2018-{date.today().year}, Olivia Appleton-Crocker'
-author = 'Olivia Appleton-Crocker'
+copyright = f'2018-{date.today().year}, Olivia Appleton'
+author = 'Olivia Appleton'
 rst_prolog = """
 .. meta::
     :fediverse:creator: @LivInTheLookingGlass@transfem.social
