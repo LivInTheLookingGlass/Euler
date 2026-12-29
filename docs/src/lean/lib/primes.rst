@@ -47,12 +47,31 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
    The simplest reasonable function that returns up to the nth prime number.
    It leverages :lean:fun:`nextPrime` for efficiency and proof of soundness.
 
+   Note that this definition is less efficient than the other implementations
+   in this project. This is intentional. While the Sieve of Eratosthenes runs
+   in :math:`O(n \dot \log\log n)`, this implementation runs in
+   :math:`O(n \dot (\log n)^k)`[1]_. The tradeoff at play here is provability.
+   Demonstrating the logical behavior of a more efficient implementation is
+   wildly more difficult, so this loss of performance is minor in comparison.
+
+.. [1] The value of :math:`k` is controlled by Mathlib, and is likely between
+   :math:`2 + \epsilon` and :math:`6 + \epsilon`. It is possible but unlikely that
+   they use trial division, in which case this algorithm would actually be
+   :math:`O(n \dot \sqrt n \dot \log n)`
+
 .. lean:fun:: private def _nthPrime (x : Nat) (ret : Nat.Primes) : Nat.Primes
 
 .. lean:fun:: public def nthPrime (x : Nat) : Nat.Primes
    
    The simplest reasonable function that returns the nth prime number.
    It leverages :lean:fun:`nextPrime` for efficiency and proof of soundness.
+
+   Note that this definition is less efficient than the other implementations
+   in this project. This is intentional. While the Sieve of Eratosthenes runs
+   in :math:`O(n \dot \log\log n)`, this implementation runs in
+   :math:`O(n \dot (\log n)^k)`[1]_. The tradeoff at play here is provability.
+   Demonstrating the logical behavior of a more efficient implementation is
+   wildly more difficult, so this loss of performance is minor in comparison.
 
 .. lean:lemma:: public lemma nthPrime_zero_eq_two : nthPrime 0 = ⟨2, Nat.prime_two⟩
 
