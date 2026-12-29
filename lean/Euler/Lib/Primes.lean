@@ -58,9 +58,7 @@ private lemma _nextPrime_never_none_within_bound (fuel x q : Nat) (h_gt_2 : x > 
       · omega  -- impossibility
       · exact (Nat.Prime.mod_two_eq_one_iff_ne_two h_q_prime).mpr h2
     induction fuel generalizing x q with
-    | zero =>
-      simp at h_q_within_fuel
-      omega  -- impossibility
+    | zero => omega  -- impossibility
     | succ fuel ih =>
       by_cases h_x_prime : Nat.Prime x
       · simp [_nextPrime, h_x_prime]
@@ -118,7 +116,7 @@ private def _upToNthPrime (x : Nat) (ret : List Nat.Primes) (h_ne : ret ≠ []) 
   | x + 1 =>
     let last : Nat := ret.getLast h_ne
     let start : Nat := if last = 2 then 3 else last + 2
-    _upToNthPrime x (ret ++ [nextPrime start]) (by simp)
+    _upToNthPrime x (ret ++ [nextPrime start]) (by exact List.concat_ne_nil (nextPrime start) ret)
 
 
 /--
@@ -165,7 +163,7 @@ public lemma upToNthPrime_is_prime {n : Nat} : ∀ p ∈ upToNthPrime n, Nat.Pri
 
 
 public lemma nthPrime_zero_eq_two : nthPrime 0 = prime_two :=
-  by simp [nthPrime, _nthPrime]
+  by rw [nthPrime, _nthPrime]
 
 
 public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [prime_two] :=
@@ -174,37 +172,32 @@ public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [prime_two] :=
 
 private lemma _upToNthPrime_never_empty {n : Nat} {l : List Nat.Primes} {h : l ≠ []} : _upToNthPrime n l h ≠ [] :=
   by induction n generalizing l h with
-  | zero => simpa
+  | zero => trivial
   | succ n ih => simp [_upToNthPrime, ih]
 
 
 public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
-  by
-    unfold upToNthPrime
-    split <;> simp [_upToNthPrime_never_empty]
+  by fun_cases upToNthPrime <;> simp [_upToNthPrime_never_empty]
 
 
 private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : (_upToNthPrime n l h).length = n + l.length :=
   by induction n generalizing l h with
-  | zero => simp [_upToNthPrime]
+  | zero => rw [_upToNthPrime, zero_add]
   | succ x ih =>
     unfold _upToNthPrime
     extract_lets
     expose_names
-    let l' := l ++ [nextPrime start]
-    have h_l_len : 1 + l.length = l'.length := by simp [l', List.length_append, Nat.add_comm]
+    have h_l_len : 1 + l.length = (l ++ [nextPrime start]).length := by simp [List.length_append, Nat.add_comm]
     rw [Nat.add_assoc, h_l_len, ih]
 
 
 public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1 :=
-  by
-    unfold upToNthPrime
-    split <;> simp_all [_upToNthPrime_len_eq_n_succ]
+  by fun_cases upToNthPrime <;> simp_all [_upToNthPrime_len_eq_n_succ]
 
 
 private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []} {h_lp : l.getLast h_ne = p} : _nthPrime n p = (_upToNthPrime n l (by trivial)).getLast _upToNthPrime_never_empty :=
   by induction n generalizing p l h_ne h_lp with
-  | zero => simp_all [_nthPrime, _upToNthPrime]
+  | zero => simp [_nthPrime, _upToNthPrime, h_lp]
   | succ n ih =>
     unfold _nthPrime _upToNthPrime
     extract_lets
