@@ -180,7 +180,8 @@ public theorem upToNthPrime_never_empty {n : Nat} : upToNthPrime n ≠ [] :=
   by fun_cases upToNthPrime <;> simp [_upToNthPrime_never_empty]
 
 
-private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l ≠ []) : (_upToNthPrime n l h).length = n + l.length :=
+private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l ≠ []) :
+    (_upToNthPrime n l h).length = n + l.length :=
   by induction n generalizing l h with
   | zero => rw [_upToNthPrime, zero_add]
   | succ x ih =>
@@ -195,7 +196,8 @@ public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = 
   by fun_cases upToNthPrime <;> simp_all [_upToNthPrime_len_eq_n_succ]
 
 
-private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []} {h_lp : l.getLast h_ne = p} : _nthPrime n p = (_upToNthPrime n l (by trivial)).getLast _upToNthPrime_never_empty :=
+private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []}
+    {h_lp : l.getLast h_ne = p} : _nthPrime n p = (_upToNthPrime n l (by trivial)).getLast _upToNthPrime_never_empty :=
   by induction n generalizing p l h_ne h_lp with
   | zero => simp [_nthPrime, _upToNthPrime, h_lp]
   | succ n ih =>
@@ -215,14 +217,32 @@ public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrim
     · simpa [nthPrime] using _upToNthPrime_equiv_nthPrime (h_lp := by trivial)
 
 
+private theorem _upToNthPrime_subset_next {n : Nat} {p : Nat.Primes} {l : List Nat.Primes}
+    {h_ne : l ≠ []} {h_lp : l.getLast h_ne = p} :
+    _upToNthPrime n l h_ne = (_upToNthPrime (n + 1) l h_ne).dropLast :=
+  by induction n generalizing l p h_ne h_lp with
+  | zero => simp [_upToNthPrime]
+  | succ n ih =>
+    conv_rhs => unfold _upToNthPrime
+    extract_lets
+    expose_names
+    apply ih (p := nextPrime start)
+    change (l ++ [nextPrime (if last = 2 then 3 else last + 2)]).getLast _ = nextPrime start
+    by_cases h2 : last = 2 <;> simp [h2, start]
+
+
+public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast :=
+  by induction n with
+  | zero => simp [upToNthPrime, _upToNthPrime]
+  | succ n ih =>
+    simp [upToNthPrime]
+    rw [_upToNthPrime_subset_next (p := prime_two) (h_lp := by simp)]
+
+
+public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)] :=
+  by conv_rhs => rw [upToNthPrime_subset_next, upToNthPrime_equiv_nthPrime, List.dropLast_append_getLast]
+
 section TODO
-
-  public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast :=
-    by sorry
-
-
-  public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)] :=
-    by conv_rhs => rw [upToNthPrime_subset_next, upToNthPrime_equiv_nthPrime, List.dropLast_append_getLast]
 
 
   public theorem nthPrime_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = nthPrime n :=

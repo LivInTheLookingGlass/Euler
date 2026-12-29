@@ -78,6 +78,12 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 .. lean:theorem:: public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrime n).getLast upToNthPrime_never_empty
 
+.. lean:theorem:: private theorem _upToNthPrime_subset_next {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []} {h_lp : l.getLast h_ne = p} : _upToNthPrime n l h_ne = (_upToNthPrime (n + 1) l h_ne).dropLast
+
+.. lean:theorem:: public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast
+
+.. lean:theorem:: public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)]
+
 .. note::
 
    The following theorems are *works in progress*. Each of them depend in some way upon ``sorry``.
@@ -89,13 +95,6 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 
 
-.. lean:theorem:: public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast
-
-   Obviously true, but not yet proven
-
-.. lean:theorem:: public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)]
-
-   Proven, assuming :lean:theorem:`upToNthPrime_subset_next` and :lean:theorem:`upToNthPrime_equiv_nthPrime`
 
 .. lean:theorem:: public theorem nthPrime_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = nthPrime n
 
@@ -103,7 +102,7 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
 
 .. lean:theorem:: public theorem upToNthPrime_getLast_is_nth_Prime {n : Nat} : Nat.nth Nat.Prime n = (upToNthPrime n).getLast upToNthPrime_never_empty
 
-   Proven, assuming :lean:theorem:`upToNthPrime_equiv_nthPrime` and :lean:theorem:`nthPrime_is_nth_Prime`
+   Proven, assuming :lean:theorem:`nthPrime_is_nth_Prime`
 
 .. lean:theorem:: public theorem nextPrime_of_nthPrime_is_nthPrime_succ {n : Nat} : nextPrime (nthPrime n + 1) = nthPrime (n + 1)
 
