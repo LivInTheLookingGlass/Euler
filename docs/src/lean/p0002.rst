@@ -1,7 +1,7 @@
-Lean Implementation of Problem 4
+Lean Implementation of Problem 2
 ================================
 
-View source code :source:`lean/Euler/p0004.lean`
+View source code :source:`lean/Euler/p0002.lean`
 
 Solution
 --------
@@ -38,7 +38,7 @@ Solution
 
 .. lean:theorem:: public theorem agrees_for_input : problemDef 4000000 = fast 4000000
 
-.. literalinclude:: ../../../lean/Euler/p0004.lean
+.. literalinclude:: ../../../lean/Euler/p0002.lean
    :language: Lean
    :linenos:
 

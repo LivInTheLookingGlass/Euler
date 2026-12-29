@@ -1,7 +1,7 @@
-Lean Implementation of Problem 1
+Lean Implementation of Problem 3
 ================================
 
-View source code :source:`lean/Euler/p0001.lean`
+View source code :source:`lean/Euler/p0003.lean`
 
 Solution
 --------
