@@ -65,7 +65,7 @@ private lemma _nextPrime_never_none_within_bound (fuel x q : Nat) (h_gt_2 : x > 
       · have hxq' : q ≥ x + 2 := by
           have h_q_ne_x : q ≠ x := by
             by_contra h
-            rw [show q = x by omega] at h_q_prime
+            rw [h] at h_q_prime
             exact h_x_prime h_q_prime
           omega  -- q ∉ [x (¬prime), x + 1 (even)] ⇒ q ∈ [x + 2, ...]
         simp [_nextPrime, h_x_prime]
@@ -186,14 +186,13 @@ private lemma _upToNthPrime_len_eq_n_succ (n : Nat) (l : List Nat.Primes) (h : l
   | zero => rw [_upToNthPrime, zero_add]
   | succ x ih =>
     unfold _upToNthPrime
-    extract_lets
-    expose_names
+    extract_lets last start
     have h_l_len : 1 + l.length = (l ++ [nextPrime start]).length := by simp [List.length_append, Nat.add_comm]
     rw [Nat.add_assoc, h_l_len, ih]
 
 
 public theorem upToNthPrime_len_eq_n_succ {n : Nat} : (upToNthPrime n).length = n + 1 :=
-  by fun_cases upToNthPrime <;> simp_all [_upToNthPrime_len_eq_n_succ]
+  by fun_cases upToNthPrime <;> next h => simp [h, _upToNthPrime_len_eq_n_succ]
 
 
 private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List Nat.Primes} {h_ne : l ≠ []}
@@ -202,8 +201,7 @@ private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List 
   | zero => simp [_nthPrime, _upToNthPrime, h_lp]
   | succ n ih =>
     unfold _nthPrime _upToNthPrime
-    extract_lets
-    expose_names
+    extract_lets start last start_1
     rw [show start = start_1 by simp [start, start_1, last, h_lp]]
     apply ih
     simp
@@ -213,7 +211,7 @@ public theorem upToNthPrime_equiv_nthPrime {n : Nat} : nthPrime n = (upToNthPrim
   by
     unfold upToNthPrime
     split
-    · simp_all [nthPrime_zero_eq_two]
+    · next h0 => simp [h0, nthPrime_zero_eq_two]
     · simpa [nthPrime] using _upToNthPrime_equiv_nthPrime (h_lp := by trivial)
 
 
@@ -224,8 +222,7 @@ private theorem _upToNthPrime_subset_next {n : Nat} {p : Nat.Primes} {l : List N
   | zero => simp [_upToNthPrime]
   | succ n ih =>
     conv_rhs => unfold _upToNthPrime
-    extract_lets
-    expose_names
+    extract_lets last start
     apply ih (p := nextPrime start)
     change (l ++ [nextPrime (if last = 2 then 3 else last + 2)]).getLast _ = nextPrime start
     by_cases h2 : last = 2 <;> simp [h2, start]
@@ -234,9 +231,7 @@ private theorem _upToNthPrime_subset_next {n : Nat} {p : Nat.Primes} {l : List N
 public theorem upToNthPrime_subset_next {n : Nat} : upToNthPrime n = (upToNthPrime (n + 1)).dropLast :=
   by induction n with
   | zero => simp [upToNthPrime, _upToNthPrime]
-  | succ n ih =>
-    simp [upToNthPrime]
-    rw [_upToNthPrime_subset_next (p := prime_two) (h_lp := by simp)]
+  | succ n ih => simpa [upToNthPrime] using _upToNthPrime_subset_next (p := prime_two) (h_lp := by simp)
 
 
 public theorem upToNthPrime_recurr {n : Nat} : upToNthPrime (n + 1) = upToNthPrime n ++ [nthPrime (n + 1)] :=
