@@ -54,14 +54,6 @@ View source code :source:`lean/Euler/Lib/Primes.lua`
    The simplest reasonable function that returns the nth prime number.
    It leverages :lean:fun:`nextPrime` for efficiency and proof of soundness.
 
-.. lean:lemma:: public lemma nthPrime_is_prime {n : Nat} : Nat.Prime (nthPrime n)
-
-   A helper lemma that proves the value is prime, leveraging the return type
-
-.. lean:lemma:: public lemma upToNthPrime_is_prime {n : Nat} : ∀ p ∈ upToNthPrime n, Nat.Prime p
-
-   A helper lemma that proves the values are prime, leveraging the return type
-
 .. lean:lemma:: public lemma nthPrime_zero_eq_two : nthPrime 0 = ⟨2, Nat.prime_two⟩
 
 .. lean:lemma:: public lemma upToNthPrime_zero_eq_two : upToNthPrime 0 = [⟨2, Nat.prime_two⟩]

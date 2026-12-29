@@ -146,22 +146,6 @@ public def nthPrime (x : Nat) : Nat.Primes :=
   _nthPrime x prime_two
 
 
-/--
-A helper lemma that proves the obvious fact that `nthPrime` does in fact return a prime
--/
-public lemma nthPrime_is_prime {n : Nat} : Nat.Prime (nthPrime n) :=
-  by exact (nthPrime n).property
-
-
-/--
-A helper lemma that proves the obvious fact that `upToNthPrime` does in fact return primes
--/
-public lemma upToNthPrime_is_prime {n : Nat} : ∀ p ∈ upToNthPrime n, Nat.Prime p :=
-  by
-    intro p _
-    exact p.property
-
-
 public lemma nthPrime_zero_eq_two : nthPrime 0 = prime_two :=
   by rw [nthPrime, _nthPrime]
 
