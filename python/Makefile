@@ -15,11 +15,11 @@ endif
 ifeq ($(LINT),false)
 pytest_args?= -vl
 else ifeq ($(LINT),true)
-pytest_args?= -vl --mypy --mypy-ignore-missing-imports --isort --flake8 -k 'not test_problem and not test_is_prime and not test_groupwise'
+pytest_args?= -vl --mypy --mypy-ignore-missing-imports --isort -k 'not test_problem and not test_is_prime and not test_groupwise' && $(PY) -m flake8 .
 else ifeq ($(LINT),less)
 pytest_args?= -vl --isort
 else
-pytest_args?= -vl --mypy --mypy-ignore-missing-imports --isort --flake8
+pytest_args?= -vl --mypy --mypy-ignore-missing-imports --isort && $(PY) -m flake8 .
 endif
 
 ifeq ($(COV),true)
@@ -42,7 +42,7 @@ help:
 
 .PHONY: test
 test: ../LICENSE dependencies
-	@$(PY) -m pytest $(pytest_args) $(benchmark_flags)
+	@$(PY) -m pytest $(benchmark_flags) $(pytest_args)
 
 .PHONY: test_%
 test_%: ../LICENSE dependencies

@@ -21,6 +21,7 @@ Which starting number, under one million, produces the longest chain?
 NOTE: Once the chain starts the terms are allowed to go above one million.
 */
 using System;
+using System.Collections.Generic;
 
 namespace Euler
 {
@@ -30,7 +31,7 @@ namespace Euler
         {
             int biggestSeen = 0;
             ulong biggestIdx = 0;
-            Dictionary<ulong, int> cache = new();
+            Dictionary<ulong, int> cache = new Dictionary<ulong, int>();
             for (ulong x = 1; x < 1000000; x += 1)
             {
                 int result = CollatzLen(x, cache);

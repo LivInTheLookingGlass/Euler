@@ -1,10 +1,12 @@
 name: C
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'c/**'
       - '!c/README.rst'
+      - '.github/workflows/c.yml'
   schedule:
   - cron: "0 0 1 * *"
 
@@ -17,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, macos-13, 'ubuntu-20.04']
+        os: [macos-latest, 'ubuntu-22.04']
         compiler: ['all']
         include:
           - os: ubuntu-latest
@@ -28,6 +30,8 @@ jobs:
             compiler: tcc
           - os: ubuntu-latest
             compiler: pcc
+          - os: windows-latest
+            compiler: clang
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -76,7 +80,7 @@ jobs:
 
     - name: Run tests (windows)
       if: ${{ contains(matrix.os, 'windows') }}
-      run: make c_test_auto
+      run: make c_test COMPILER_OVERRIDE=${{ matrix.compiler }}
 
     - name: Run tests (macos)
       if: ${{ contains(matrix.os, 'macos') }}

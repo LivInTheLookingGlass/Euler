@@ -1,0 +1,23 @@
+Lean Implementation of Problem 836
+==================================
+
+View source code :source:`lean/Euler/p0836.lean`
+
+Solution
+--------
+
+.. lean:fun:: public def problemDef (x : Nat) : String
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:fun:: public def fast (x : Nat) : String
+
+   As in all of these files, this is the faster implementation. In this case, it is a closed form version of the prompt.
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef = fast
+
+.. literalinclude:: ../../../lean/Euler/p0836.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: word-problem

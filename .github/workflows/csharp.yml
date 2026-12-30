@@ -1,10 +1,12 @@
 name: C#
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'csharp/**'
       - '!csharp/README.rst'
+      - '.github/workflows/csharp.yml'
   schedule:
   - cron: "0 0 1 * *"
 
@@ -17,19 +19,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        net_version: [2, 3, 5, 6, 7, 8, 9]
-        os: [ubuntu-latest]
+        net_version: [2, 3, 5, 6, 7, 8, 9, 10, 11]
+        os: [ubuntu-22.04]
         include:
         - net_version: 6
           os: macos-latest
         - net_version: 6
-          os: macos-13
+          os: macos-15-intel
         - net_version: 6
           os: windows-latest
     runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v4
+
+    - name: Edit target version
+      if: ${{ matrix.net_version != 6 }}
+      run: python csharp/change_version.py ${{ matrix.net_version }}
 
     - name: Setup .NET ${{ matrix.net_version }}
       uses: actions/setup-dotnet@v3

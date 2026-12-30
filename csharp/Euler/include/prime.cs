@@ -5,7 +5,8 @@ namespace Euler
 {
     public static class Prime
     {
-        private static readonly Dictionary<Type, (dynamic LastCached, List<dynamic> Cache)> Caches = new();
+        private static readonly Dictionary<Type, (dynamic LastCached, List<dynamic> Cache)> Caches =
+            new Dictionary<Type, (dynamic LastCached, List<dynamic> Cache)>();
 
         public static IEnumerable<T> Primes<T>(T? stop = null) where T : struct
         {
@@ -13,7 +14,7 @@ namespace Euler
                 yield return (T)p;
         }
 
-        private static IEnumerable<dynamic> _Primes(dynamic? stop = null)
+        private static IEnumerable<dynamic> _Primes(dynamic stop = null)
         {
             Type type = stop != null ? stop.GetType() : typeof(long);
             if (!Caches.TryGetValue(type, out var cacheData))

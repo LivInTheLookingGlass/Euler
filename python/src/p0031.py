@@ -28,11 +28,6 @@ def coin_combinations(amount: int, units: Sequence[int], counts: MutableSequence
     while total <= amount:
         total = calculate(counts, units)
         if total == amount:
-            # print(
-            #     ",  ".join(
-            #         "{:03}p * {{:03}}".format(unit) for unit in units
-            #     ).format(*counts)
-            # )
             answer += 1
         counts[-1] += 1
         key = len(counts)

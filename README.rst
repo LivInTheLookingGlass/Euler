@@ -23,6 +23,10 @@ Olivia's Project Euler Solutions
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/javascript.yml
 .. |ESLint| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/eslint.yml?logo=github&label=ESLint
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/eslint.yml
+.. |Leani| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lean.yml?logo=github&label=Lean%20Tests
+   :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lean.yml
+.. |LeanLint| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lean-lint.yml?logo=github&label=Lean%20Lint
+   :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lean-lint.yml
 .. |Luai| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lua.yml?logo=github&label=Lua%20Tests
    :target: https://github.com/LivInTheLookingGlass/Euler/actions/workflows/lua.yml
 .. |LuaCheck| image:: https://img.shields.io/github/actions/workflow/status/LivInTheLookingGlass/Euler/lua-lint.yml?logo=github&label=LuaCheck
@@ -72,50 +76,53 @@ Olivia's Project Euler Solutions
 .. table::
    :class: datatable
 
-   +------------+----------------------------+--------+-------------------+
-   | Language   | Version                    | Solved | Status            |
-   +============+============================+========+===================+
-   | C          | C99+ in: |clang|, |br|     | 25     | |Ci| |br|         |
-   |            | |gcc|, |pcc|, & |tcc| |br| |        | |C-Cov| |br|      |
-   |            | C11+ in: |msvc| [1]_       |        | |CodeQL| |br|     |
-   |            | |br| Browser [2]_          |        | |C-lint|          |
-   +------------+----------------------------+--------+-------------------+
-   | C++        | C++98+ in: |br| |clang|, & | 22     | |Cpi| |br|        |
-   |            | |gcc| |br|                 |        | |Cp-Cov| |br|     |
-   |            | C++14+ in: |msvc| [1]_     |        | |CodeQL| |br|     |
-   |            | |br| Browser [3]_          |        | |Cp-lint|         |
-   +------------+----------------------------+--------+-------------------+
-   | C |nbsp| # | .NET 2+                    | 22     | |C#i| |br|        |
-   |            |                            |        | |Cs-Cov| |br|     |
-   |            |                            |        | |CodeQL| |br|     |
-   |            |                            |        | |C#-lint|         |
-   +------------+----------------------------+--------+-------------------+
-   | Fortran    | Fortran 95+ in |gcc|, |br| | 22     | |Fri|             |
-   |            | |flang|, |nvf|, |br| |ifx| |        |                   |
-   +------------+----------------------------+--------+-------------------+
-   | Java       | Java 8+ in Corretto, |br|  | 22     | |Javai| |br|      |
-   |            | Dragonwell, Liberica, |br| |        | |Ja-Cov| |br|     |
-   |            | Microsoft, Oracle, |br|    |        | |CodeQL| |br|     |
-   |            | Semeru, Temurin, & Zulu    |        | |Java-lint|       |
-   +------------+----------------------------+--------+-------------------+
-   | JavaScript | Node 12+ |br|              | 34     | |JavaScript| |br| |
-   |            | Bun 1.0+ |br|              |        | |Js-Cov| |br|     |
-   |            | Browser [#]_               |        | |CodeQL| |br|     |
-   |            |                            |        | |ESLint|          |
-   +------------+----------------------------+--------+-------------------+
-   | Lua        | PUC-Rio Lua 5+ [#]_        | 23     | |Luai| |br|       |
-   |            |                            |        | |Lu-Cov| |br|     |
-   |            |                            |        | |LuaCheck|        |
-   +------------+----------------------------+--------+-------------------+
-   | Python     | CPython 3.6+ |br|          | 86     | |Python| |br|     |
-   |            | Pypy 3.6+ |br|             |        | |Py-Cov| |br|     |
-   |            | GraalPy 23.1+ |br|         |        | |CodeQL| |br|     |
-   |            | Browser [#]_               |        | |PythonLint|      |
-   +------------+----------------------------+--------+-------------------+
-   | Rust       | Rust 1.69+ |br|            | 44     | |Rust| |br|       |
-   |            | Browser [#]_               |        | |Rs-Cov| |br|     |
-   |            |                            |        | |RustClippy|      |
-   +------------+----------------------------+--------+-------------------+
+   +------------+----------------------------+----------+-------------------+
+   | Language   | Version                    | Solved   | Status            |
+   +============+============================+==========+===================+
+   | C          | C99+ in: |clang|, |br|     | 25       | |Ci| |br|         |
+   |            | |gcc|, |pcc|, & |tcc| |br| |          | |C-Cov| |br|      |
+   |            | C11+ in: |msvc| [1]_       |          | |CodeQL| |br|     |
+   |            | |br| Browser [2]_          |          | |C-lint|          |
+   +------------+----------------------------+----------+-------------------+
+   | C++        | C++98+ in: |br| |clang|, & | 22       | |Cpi| |br|        |
+   |            | |gcc| |br|                 |          | |Cp-Cov| |br|     |
+   |            | C++14+ in: |msvc| [1]_     |          | |CodeQL| |br|     |
+   |            | |br| Browser [3]_          |          | |Cp-lint|         |
+   +------------+----------------------------+----------+-------------------+
+   | C |nbsp| # | .NET 2+                    | 22       | |C#i| |br|        |
+   |            |                            |          | |Cs-Cov| |br|     |
+   |            |                            |          | |CodeQL| |br|     |
+   |            |                            |          | |C#-lint|         |
+   +------------+----------------------------+----------+-------------------+
+   | Fortran    | Fortran 95+ in |gcc|, |br| | 22       | |Fri|             |
+   |            | |flang|, |nvf|, |br| |ifx| |          |                   |
+   +------------+----------------------------+----------+-------------------+
+   | Java       | Java 8+ in Corretto, |br|  | 22       | |Javai| |br|      |
+   |            | Dragonwell, Liberica, |br| |          | |Ja-Cov| |br|     |
+   |            | Microsoft, Oracle, |br|    |          | |CodeQL| |br|     |
+   |            | Semeru, Temurin, & Zulu    |          | |Java-lint|       |
+   +------------+----------------------------+----------+-------------------+
+   | JavaScript | Node 12+ |br|              | 34       | |JavaScript| |br| |
+   |            | Bun 1.0+ |br|              |          | |Js-Cov| |br|     |
+   |            | Browser [#]_               |          | |CodeQL| |br|     |
+   |            |                            |          | |ESLint|          |
+   +------------+----------------------------+----------+-------------------+
+   | Lean       | Lean 4                     | 14 (+ 1) | |Leani| |br|      |
+   |            |                            | [#]_     | |LeanLint|        |
+   +------------+----------------------------+----------+-------------------+
+   | Lua        | PUC-Rio Lua 5+ [#]_        | 23       | |Luai| |br|       |
+   |            |                            |          | |Lu-Cov| |br|     |
+   |            |                            |          | |LuaCheck|        |
+   +------------+----------------------------+----------+-------------------+
+   | Python     | CPython 3.6+ |br|          | 86       | |Python| |br|     |
+   |            | Pypy 3.6+ |br|             |          | |Py-Cov| |br|     |
+   |            | Browser [#]_               |          | |CodeQL| |br|     |
+   |            |                            |          | |PythonLint|      |
+   +------------+----------------------------+----------+-------------------+
+   | Rust       | Rust 1.69+ |br|            | 44       | |Rust| |br|       |
+   |            | Browser [#]_               |          | |Rs-Cov| |br|     |
+   |            |                            |          | |RustClippy|      |
+   +------------+----------------------------+----------+-------------------+
 
 .. |test-c-link| raw:: html
 
@@ -158,6 +165,8 @@ Olivia's Project Euler Solutions
    Note that this is an in-progress feature, and some solutions do not work under WebAssembly
 .. [#] While these solutions do run in most browsers, they need to be bundled with WebPack 5.93+ & Babel 7.25+ first,
    and these tests not yet automated as in Nodejs and Bun. To run these tests yourself, |test-js-link|
+.. [#] Parenthetical values indicate solutions that have optimizations without proof of correctness against
+   the problem definition.
 .. [#] Mostly due to difficulty testing against older versions
 .. [#] While these solutions do run in most browsers, they need to be bundled with Pyodide 0.26.2+ first, and these
    tests are not yet automated as in CPython and pypy. To run these tests yourself, |test-py-link|
@@ -201,6 +210,7 @@ Makefile will direct recipes using prefixes
 -  ``make fr_*`` will go to the fortran Makefile
 -  ``make ja_*`` will go to the java Makefile
 -  ``make js_*`` will go to the javascript Makefile
+-  ``make ln_*`` will go to the lua Makefile
 -  ``make lu_*`` will go to the lua Makefile
 -  ``make py_*`` will go to the python Makefile
 -  ``make rs_*`` will go to the rust Makefile

@@ -1,0 +1,26 @@
+Lean Implementation of Problem 20
+=================================
+
+View source code :source:`lean/Euler/p0020.lean`
+
+Solution
+--------
+
+.. lean:fun:: public def problemDef (n : Nat) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:fun:: public def fast := problemDef
+
+   As in all of these files, this is the faster implementation. The easiest optimization would be to translate it to length
+   within the function itself, but the performance gained would be minimal.
+
+.. lean:theorem:: public theorem agrees_for_all (n : Nat) : problemDef n = fast n
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef 100 = fast 100
+
+.. literalinclude:: ../../../lean/Euler/p0020.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: large-numbers digit-sum factorial

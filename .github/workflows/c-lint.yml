@@ -1,10 +1,12 @@
 name: C Lint
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'c/**'
       - '!c/README.rst'
+      - '.github/workflows/c-lint.yml'
   schedule:
   - cron: "0 0 1 * *"
 

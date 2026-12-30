@@ -9,6 +9,7 @@ the 6th prime is 13.
 What is the 10 001st prime number?
 */
 using System;
+using System.Linq;
 
 namespace Euler
 {

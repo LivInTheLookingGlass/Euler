@@ -3,13 +3,11 @@ C# Implementation of Problem 4
 
 View source code :source:`csharp/Euler/p0004.cs`
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: p0004
+.. cs:class:: p0004 : Euler.IEuler
 
-   .. csharp:inherits:: Euler.IEuler
-
-   .. csharp:method:: object Answer()
+   .. cs:function:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0004.cs
    :language: csharp

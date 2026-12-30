@@ -1,10 +1,12 @@
 name: Lua Coverage
 
 on:
+  workflow_dispatch:
   push:
     paths:
     - 'lua/**'
     - '!lua/README.rst'
+    - '.github/workflows/lua-cov.yml'
   schedule:
   - cron: "0 0 1 * *"
 

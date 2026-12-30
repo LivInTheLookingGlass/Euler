@@ -10,6 +10,7 @@ DIR_PREFIX_MAP = \
 	fr_:fortran \
 	ja_:java \
 	js_:javascript \
+	ln_:lean \
 	lu_:lua \
 	py_:python \
 	rs_:rust

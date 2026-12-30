@@ -1,11 +1,15 @@
+from datetime import date
 from fnmatch import fnmatch
 from os import environ, path, sep, walk
 from pathlib import Path
 from zlib import compress
 from subprocess import check_call
+from shutil import copy
 from sys import path as sys_path
+from typing import Optional
 
 from sphinxcontrib.domaintools import custom_domain
+from sphinx.application import Sphinx
 try:
     from ghlinguist import linguist
     import matplotlib.pyplot as plt
@@ -22,8 +26,30 @@ sys_path.insert(0, basedir + sep + 'python')
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 project = 'Euler'
-copyright = '2024, Olivia Appleton'
+copyright = f'2018-{date.today().year}, Olivia Appleton'
 author = 'Olivia Appleton'
+rst_prolog = """
+.. meta::
+    :fediverse:creator: @LivInTheLookingGlass@transfem.social
+
+.. raw:: html
+
+    <a rel="me" href="https://transfem.social/@LivInTheLookingGlass" role="none"
+     style="display: none; visibility: hidden; pointer-events: none; animation: none; transition: none"></a>
+    <script>
+        window.goatcounter = {
+            path: function() {
+                let p = location.pathname;
+                if (p == '/') {
+                    p = '/index.html';
+                }
+                return '/euler' + p;
+            }
+        }
+    </script>
+    <script data-goatcounter="https://livinthelookingglass.goatcounter.com/count"
+     async src="//gc.zgo.at/count.js"></script>
+"""
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -43,7 +69,7 @@ extensions = [
     'notfound.extension',
     # 'breathe',
     'javasphinx',
-    'sphinx_csharp.csharp',
+    'sphinx_csharp',
     'sphinxcontrib.makedomain',
     'sphinx_tags',
     # 'sphinx-disqus',
@@ -123,6 +149,7 @@ langcodes = [
     ('js', 'javascript'),       # sphinx_js
     # ('ju', 'julia'),
     # ('kt', 'kotlin'),
+    ('ln', 'lean'),             # hacked together with sphinxcontrib-domaintools, but sphinxcontrib-lean might work
     # ('ls', 'lisp'),           # sphinxcontrib-cldomain
     ('lu', 'lua'),              # sphinx-lua or sphinxcontrib-luadomain
     # ('ma', 'matlab'),         # sphinxcontrib-matlabdomain
@@ -155,6 +182,8 @@ extlinks = {
     f'{code}-s': (f'./src/{lang}/p%s.html', '⏱%.0s') for (code, lang) in langcodes
 } | {
     f'{code}-i': (f'./src/{lang}/p%s.html', '🛠%.0s') for (code, lang) in langcodes
+} | {
+    f'{code}-np': (f'./src/{lang}/p%s.html', '※%.0s') for (code, lang) in langcodes
 }
 extlinks_detect_hardcoded_links = True
 
@@ -219,6 +248,7 @@ def countfiles(lang):
         'Fortran': lambda _, filename: fnmatch(filename, '*.f90'),
         'Java': lambda _, filename: fnmatch(filename, '*.java'),
         'JavaScript': lambda _, filename: fnmatch(filename, '*.js'),
+        'Lean': lambda _, filename: fnmatch(filename, '*.lean'),
         'Lua': lambda _, filename: fnmatch(filename, '*.lua'),
         'Makefile': lambda _, filename: filename == 'Makefile',
         'Python': lambda root, filename: fnmatch(filename, '*.py'),
@@ -244,7 +274,15 @@ def countfiles(lang):
     return count
 
 
+def build_finished(app: Sphinx, exception: Optional[Exception]):
+    if app.builder.name == 'html':
+        source = Path(__file__).parent.joinpath('robots.txt')
+        dest_path = Path(app.outdir, 'robots.txt')
+        copy(source, dest_path)
+
+
 def setup(app):
+    app.connect('build-finished', build_finished)
     try:
         labels, sizes, counts = zip(*((lang, float(size), countfiles(lang)) for lang, size in linguist(basedir)))
         print("\n".join(repr(z) for z in zip(labels, sizes, counts)))
@@ -293,5 +331,19 @@ def setup(app):
             'struct': {},
             'trait': {},
             'macro': {},
+        }
+    ))
+
+    app.add_domain(custom_domain(
+        'LeanDomain',
+        'lean',
+        'Lean',
+        {
+            'fun': {},
+            'theorem': {},
+            'lemma': {},
+            'inductive': {},
+            'class': {},
+            'instance': {},
         }
     ))

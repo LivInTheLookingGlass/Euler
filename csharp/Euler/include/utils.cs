@@ -8,10 +8,23 @@ namespace Euler
     {
         private static string GetDataPath(string name)
         {
-            string? thisFile = new StackTrace(true).GetFrame(0)?.GetFileName();
+            string thisFile = new StackTrace(true).GetFrame(0)?.GetFileName();
             if (thisFile is null)
                 throw new IOException();
-            return Path.Join(thisFile, "..", "..", "..", "..", "_data", name);
+            // I'd rather do
+            // return Path.Join(thisFile, "..", "..", "..", "..", "_data", name);
+            // But I'm trying to support all .NET versions, so...
+            return Path.Combine(
+                Path.Combine(
+                    Path.Combine(
+                        Path.Combine(
+                            Path.Combine(thisFile, ".."),
+                            ".."),
+                        ".."),
+                    ".."),
+                Path.Combine("_data", name)
+            );
+
         }
 
         public static string GetDataFileText(string name)

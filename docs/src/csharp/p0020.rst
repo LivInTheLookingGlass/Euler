@@ -6,13 +6,11 @@ View source code :source:`csharp/Euler/p0020.cs`
 Problem Solution
 ----------------
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: p0020
+.. cs:class:: p0020 : Euler.IEuler
 
-   .. csharp:inherits:: Euler.IEuler
-
-   .. csharp:method:: object Answer()
+   .. cs:function:: object Answer()
 
 .. literalinclude:: ../../../csharp/Euler/p0020.cs
    :language: csharp

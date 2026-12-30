@@ -81,7 +81,7 @@ def key(request) -> int:  # type: ignore
     return int(request.param)  # reduce processing burden on test
 
 
-@mark.parametrize("group_size_str", ("{:0>2}".format(x) for x in range(2, 65)))
+@mark.parametrize("group_size_str", ["{:0>2}".format(x) for x in range(2, 65)])
 def test_groupwise(benchmark: Any, group_size_str: str) -> None:
     def test_func() -> Iterable[Tuple[int, ...]]:
         return tuple(groupwise(range(10_000 + group_size), group_size))

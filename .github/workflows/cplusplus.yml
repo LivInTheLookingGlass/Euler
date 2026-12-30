@@ -1,10 +1,12 @@
 name: "C++"
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'cplusplus/**'
       - '!cplusplus/README.rst'
+      - '.github/workflows/cplusplus.yml'
   schedule:
   - cron: "0 0 1 * *"
 
@@ -19,7 +21,7 @@ jobs:
       matrix:
 #         compiler: ["llvm", "gcc"]
 #         # compiler targets (ideally): clang, gcc, MSVCC, icc, 
-         os: [windows-latest, macos-latest, macos-13]
+         os: [windows-2022, macos-latest, macos-15-intel]
          compiler: ['all']
          include:
            - os: ubuntu-latest

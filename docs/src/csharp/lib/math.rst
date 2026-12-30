@@ -3,13 +3,13 @@ math.cs
 
 View source code :source:`csharp/include/math.cs`
 
-.. csharp:namespace:: Euler
+.. cs:namespace:: Euler
 
-.. csharp:class:: Mathematics
+.. cs:class:: Mathematics
 
-    .. csharp:method:: static ulong Factorial(ulong n)
+    .. cs:function:: static ulong Factorial(ulong n)
 
-    .. csharp:method:: static ulong NChooseR(ulong n, ulong r)
+    .. cs:function:: static ulong NChooseR(ulong n, ulong r)
 
 .. literalinclude:: ../../../../csharp/Euler/include/math.cs
    :language: csharp
