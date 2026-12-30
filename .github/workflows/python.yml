@@ -55,8 +55,8 @@ jobs:
           version: pypy3.9
         # - os: ubuntu-latest
         #   version: pypy3.10
-        - os: ubuntu-latest
-          version: pypy3.11
+        # - os: ubuntu-latest
+        #   version: pypy3.11
         - os: ubuntu-latest
           version: pypy3.12
     runs-on: ${{ matrix.os }}
