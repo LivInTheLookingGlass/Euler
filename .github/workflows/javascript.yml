@@ -17,6 +17,7 @@ concurrency:
 jobs:
   nodejs:
     strategy:
+      fail-fast: false
       matrix:
         version: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
         os: [ubuntu-latest, windows-latest, macos-latest]
@@ -69,6 +70,7 @@ jobs:
 
   bun:
     strategy:
+      fail-fast: false
       matrix:
         version:
         - 1.4.5  # latest
