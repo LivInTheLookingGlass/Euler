@@ -53,6 +53,9 @@ jobs:
           distribution: semeru
         - version: 13
           distribution: temurin
+        - version: 11
+          distribution: liberica
+          os: macos-latest
         - version: 13
           distribution: liberica
           os: macos-latest
