@@ -53,12 +53,12 @@ jobs:
           version: pypy3.8
         - os: ubuntu-latest
           version: pypy3.9
-        # - os: ubuntu-latest
-        #   version: pypy3.10
-        # - os: ubuntu-latest
-        #   version: pypy3.11
-        # - os: ubuntu-latest
-        #   version: pypy3.12
+        - os: ubuntu-latest
+          version: pypy3.10
+        - os: ubuntu-latest
+          version: pypy3.11
+        - os: ubuntu-latest
+          version: pypy3.12
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -82,7 +82,7 @@ jobs:
       run: make py_test LINT=false benchmark_flags=
 
     - name: Run tests (serially, w/ minimum dependencies)
-      if: ${{(matrix.version == 'pypy3.6') || (matrix.version == 'pypy3.7')}}
+      if: ${{contains(matrix.version, 'pypy')}}
       run: |
         sed -i '/pytest-[^b\n][^\n]*/d' python/requirements.txt
         sed -i '/coverage/d' python/requirements.txt
