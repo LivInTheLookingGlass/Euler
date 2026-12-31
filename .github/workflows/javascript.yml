@@ -26,6 +26,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Modify dependencies for very legacy Node.js versions
+      if: ${{matrix.version < 16}}
+      run: | 
+        sed -E 's/("nyc"[[:space:]]*:[[:space:]]*")[^"]*"/\1^15.1.0"/' javascript/package.json > package.json.tmp
+        rm javascript/package.json
+        mv package.json.tmp javascript/package.json
+
     - name: Modify dependencies for legacy Node.js versions
       if: ${{matrix.version < 22}}
       run: | 
