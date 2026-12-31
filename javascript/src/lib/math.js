@@ -26,7 +26,7 @@ exports.nChooseR = function nChooseR(n, r) {
         return factorial(n) / factorial(r) / factorial(n - r);
     }
 
-    let answer; let tmp; let i; let j;
+    let answer, tmp, i, j;
     const factors = new Int8Array(n + 1);
     // collect factors of final number
     for (i = 2; i <= n; i += 1) {
