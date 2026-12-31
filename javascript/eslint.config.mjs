@@ -1,9 +1,10 @@
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
 import { FlatCompat } from "@eslint/eslintrc";
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,30 +14,33 @@ const compat = new FlatCompat({
     allConfig: js.configs.all
 });
 
-export default defineConfig([{
-    extends: compat.extends("google"),
+export default defineConfig([
+    {
+        extends: compat.extends("eslint:recommended", "plugin:jsdoc/recommended"),
 
-    languageOptions: {
-        globals: {
-            ...globals.browser,
-            ...globals.commonjs,
-            Atomics: "readonly",
-            SharedArrayBuffer: "readonly",
+        languageOptions: {
+            globals: {
+                ...globals.browser,
+                ...globals.commonjs,
+                Atomics: "readonly",
+                SharedArrayBuffer: "readonly",
+            },
+
+            ecmaVersion: 2018,
+            sourceType: "script",
         },
 
-        ecmaVersion: 2018,
-        sourceType: "script",
+        rules: {
+            "max-len": ["error", {
+                code: 120,
+            }],
+
+            indent: ["error", 4],
+
+            "no-unused-vars": ["error", {
+                varsIgnorePattern: "^_",
+            }],
+        },
     },
-
-    rules: {
-        "max-len": ["error", {
-            code: 120,
-        }],
-
-        indent: ["error", 4],
-
-        "no-unused-vars": ["error", {
-            varsIgnorePattern: "^_",
-        }],
-    },
-}]);
+    globalIgnores(["*.config.*js"])
+]);
