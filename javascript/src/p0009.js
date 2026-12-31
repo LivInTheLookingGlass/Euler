@@ -27,5 +27,4 @@ exports.p0009 = function() {
             }
         }
     }
-    return 0;
 };

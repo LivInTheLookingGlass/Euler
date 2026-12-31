@@ -1,4 +1,4 @@
-import { defineConfig, globalIgnores } from "eslint/config";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,33 +14,32 @@ const compat = new FlatCompat({
     allConfig: js.configs.all
 });
 
-export default defineConfig([
-    {
-        extends: compat.extends("eslint:recommended", "plugin:jsdoc/recommended"),
+export default defineConfig([{
+    extends: compat.extends("eslint:recommended", "plugin:jsdoc/recommended"),
 
-        languageOptions: {
-            globals: {
-                ...globals.browser,
-                ...globals.commonjs,
-                Atomics: "readonly",
-                SharedArrayBuffer: "readonly",
-            },
-
-            ecmaVersion: 2018,
-            sourceType: "script",
+    languageOptions: {
+        globals: {
+            ...globals.browser,
+            ...globals.commonjs,
+            ...globals.mocha,
+            ...globals.node,
+            Atomics: "readonly",
+            SharedArrayBuffer: "readonly",
         },
 
-        rules: {
-            "max-len": ["error", {
-                code: 120,
-            }],
-
-            indent: ["error", 4],
-
-            "no-unused-vars": ["error", {
-                varsIgnorePattern: "^_",
-            }],
-        },
+        ecmaVersion: 2018,
+        sourceType: "script",
     },
-    globalIgnores(["*.config.*js"])
-]);
+
+    rules: {
+        "max-len": ["error", {
+            code: 120,
+        }],
+
+        indent: ["error", 4],
+
+        "no-unused-vars": ["error", {
+            varsIgnorePattern: "^_",
+        }],
+    },
+}]);

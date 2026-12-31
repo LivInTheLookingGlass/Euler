@@ -35,7 +35,6 @@ exports.p0012 = function() {
             return num;
         }
     }
-    return -1;
 };
 
 const factors = require('./lib/factors.js');

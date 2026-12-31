@@ -49,7 +49,6 @@ exports.p0046 = function() {
             return goal;
         }
     }
-    return -1;
 };
 
 const primes = require('./lib/primes.js');

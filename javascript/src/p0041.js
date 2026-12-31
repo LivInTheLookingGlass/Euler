@@ -15,8 +15,8 @@
 exports.p0041 = function() {
     let answer = -1;
     for (const p of primes.primes()) {
-        curDigits = p.toString();
-        numDigits = curDigits.length;
+        let curDigits = p.toString();
+        let numDigits = curDigits.length;
         if (numDigits > 7) {
             break;
         }

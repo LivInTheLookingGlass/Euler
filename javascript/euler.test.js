@@ -59,8 +59,8 @@ const answers = {
     76: [require('./src/p0076.js'), true],
 };
 
-for (question in answers) {
-    if (answers.hasOwnProperty(question)) {
+for (let question in answers) {
+    if (Object.prototype.hasOwnProperty.call(answers, question)) {
         const formattedQuestion = `${question}`.padStart(4, '0');
         const [module, isSlow] = answers[question];
         const answer = Utilities.get_answer(question);

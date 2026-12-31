@@ -21,7 +21,7 @@
 exports.p0017 = function() {
     let answer = 0;
     for (let x = 1; x < 1001; x += 1) {
-        const string = toString(x);
+        const string = toWordString(x);
         answer += string.split(' ').join('').split('-').join('').length;
     }
     return answer;
@@ -33,17 +33,17 @@ exports.p0017 = function() {
  * @param {number} n - The number to be converted.
  * @returns {string}
  */
-function toString(n) {
+function toWordString(n) {
     if (n >= 1000) {
-        const thousands = `${toString(0 | (n / 1000 % 100))} thousand`;
+        const thousands = `${toWordString(0 | (n / 1000 % 100))} thousand`;
         if (n % 1000) {
-            return `${thousands} {toString(n % 1000)}`;
+            return `${thousands} {toWordString(n % 1000)}`;
         }
         return thousands;
     } else if (n >= 100) {
-        const hundreds = `${toString(0 | (n / 100 % 10))} hundred`;
+        const hundreds = `${toWordString(0 | (n / 100 % 10))} hundred`;
         if (n % 100) {
-            return `${hundreds} and ${toString(n % 100)}`;
+            return `${hundreds} and ${toWordString(n % 100)}`;
         }
         return hundreds;
     } else if (n >= 20) {
@@ -58,7 +58,7 @@ function toString(n) {
             9: 'ninety',
         }[0 | (n / 10)];
         if (n % 10) {
-            return `${tens}-${toString(n % 10)}`;
+            return `${tens}-${toWordString(n % 10)}`;
         }
         return tens;
     } else if (n > 12) {

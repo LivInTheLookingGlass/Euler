@@ -4,13 +4,16 @@
  * @param {number} n
  * @returns {number}
  */
-exports.factorial = function factorial(n) {
+function factorial(n) {
     let answer = 1;
     for (let x = 2; x <= n; x += 1) {
         answer *= x;
     }
     return answer;
 };
+
+exports.factorial = factorial;
+
 /**
  * Returns the number of ways to return r elements from a group of size n. This method guards against imprecision by
  * having a "slow path" for larger values of n.
@@ -64,9 +67,6 @@ exports.nChooseR = function nChooseR(n, r) {
                 j += 1;
                 answer = tmp * i;
             }
-            if (answer < tmp) {
-                return ulong.MaxValue;
-            } // this indicates an overflow
             factors[i] -= 1;
         }
         i += 1;
