@@ -26,6 +26,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Modify dependencies for legacy Node.js versions
+      if: ${{matrix.version < 22}}
+      run: | 
+        sed -E -i 's/("mocha"[[:space:]]*:[[:space:]]*")[^"]*"/\1^10.6.0"/' javascript/package.json
+
     - name: Use Node.js ${{ matrix.version }}
       uses: actions/setup-node@v4
       with:
