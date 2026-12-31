@@ -30,6 +30,7 @@ jobs:
       if: ${{matrix.version < 22}}
       run: | 
         sed -E 's/("mocha"[[:space:]]*:[[:space:]]*")[^"]*"/\1^10.6.0"/' javascript/package.json > package.json.tmp
+        rm javascript/package.json
         mv package.json.tmp javascript/package.json
 
     - name: Use Node.js ${{ matrix.version }}
