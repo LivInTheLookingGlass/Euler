@@ -9,8 +9,7 @@
  * the 6th prime is 13.
  *
  * What is the 10 001st prime number?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0007 = function() {
     const pgen = primes.modifiedEratosthenes();

@@ -4,7 +4,7 @@
  * bytestring.
  * @param {string} name
  * @param {string} encoding
- * @return {string | Buffer}
+ * @returns {string | Buffer}
  */
 exports.get_data_file = function(name, encoding = 'utf8') {
     if (process.env.APP_ENV === 'browser') {
@@ -40,7 +40,7 @@ exports.get_data_file = function(name, encoding = 'utf8') {
 
 /**
  * @param {number} n
- * @return {number | string}
+ * @returns {number | string}
  */
 exports.get_answer = function(n) {
     const strN = String(n);

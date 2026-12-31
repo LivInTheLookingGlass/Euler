@@ -12,9 +12,8 @@
  *
  * What is the smallest positive number that is evenly divisible by all of the
  * numbers from 1 to 20?
- *
- * @return {number}
- **/
+ * @returns {number}
+ */
 exports.p0005 = function() {
     const group = [...Array(21).keys()].slice(1);
     let answer = 1000000000000;

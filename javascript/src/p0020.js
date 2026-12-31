@@ -2,7 +2,7 @@
  * Project Euler Problem 20
  *
  * Problem:
- * @return {number}
+ * @returns {number}
  */
 exports.p0020 = function() {
     const ten13 = 10000000000000;

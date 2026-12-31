@@ -45,8 +45,7 @@
  * It can be verified that the sum of the numbers on the diagonals is 101.
  *
  * What is the sum of the numbers on the diagonals in a 1001 by 1001 spiral formed in the same way?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0028 = function() {
     let answer = 1;

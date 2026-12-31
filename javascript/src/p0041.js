@@ -10,8 +10,7 @@
  * also prime.
  *
  * What is the largest n-digit pandigital prime that exists?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0041 = function() {
     let answer = -1;

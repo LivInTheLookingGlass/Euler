@@ -2,7 +2,7 @@
  * Compute the factorial of a given number. Note that, unlike the version of this in other languages, this does not
  * guard against imprecision or overflow.
  * @param {number} n
- * @return {number}
+ * @returns {number}
  */
 exports.factorial = function factorial(n) {
     let answer = 1;
@@ -16,7 +16,7 @@ exports.factorial = function factorial(n) {
  * having a "slow path" for larger values of n.
  * @param {number} n
  * @param {number} r
- * @return {number}
+ * @returns {number}
  */
 exports.nChooseR = function nChooseR(n, r) {
     if (n <= 20) {

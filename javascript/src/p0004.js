@@ -11,9 +11,8 @@
  * the product of two 2-digit numbers is 9009 = 91 × 99.
  *
  * Find the largest palindrome made from the product of two 3-digit numbers.
- *
- * @return {number}
- **/
+ * @returns {number}
+ */
 exports.p0004 = function() {
     let answer = 0;
     for (let v = 101; v < 1000; v++) {

@@ -16,8 +16,7 @@
  * forty-two) contains 23 letters and 115 (one hundred and fifteen) contains 20
  * letters. The use of "and" when writing out numbers is in compliance with
  * British usage.
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0017 = function() {
     let answer = 0;
@@ -31,10 +30,8 @@ exports.p0017 = function() {
 /**
  * This function takes in a number and returns the British English string
  * that represents it.
- *
  * @param {number} n - The number to be converted.
- *
- * @return {string}
+ * @returns {string}
  */
 function toString(n) {
     if (n >= 1000) {

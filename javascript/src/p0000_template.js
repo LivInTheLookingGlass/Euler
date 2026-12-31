@@ -6,9 +6,8 @@
  * critque.
  *
  * This paragraph should be replaced by the problem description, excluding images.
- *
- * @return {number}
- **/
+ * @returns {number}
+ */
 
 exports.p0000 = function() {
     return 0;

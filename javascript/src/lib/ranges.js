@@ -3,7 +3,7 @@
  * @param {number} start
  * @param {number} idx
  * @param {number} step
- * @return {number}
+ * @returns {number}
  */
 function rangeEntry3(start, idx, step) {
     return start + idx * step;
@@ -16,7 +16,7 @@ exports.rangeEntry3 = rangeEntry3;
  * @param {number} stop
  * @param {number} idx
  * @param {number} step
- * @return {number | undefined}
+ * @returns {number | undefined}
  */
 function rangeEntry4(start, stop, idx, step) {
     let length = 0;

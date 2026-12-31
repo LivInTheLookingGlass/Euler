@@ -15,8 +15,7 @@
  * obtain a score of 938 × 53 = 49714.
  *
  * What is the total of all the name scores in the file?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0022 = function() {
     const contents = require('./lib/utils.js').get_data_file('p0022_names.txt');
