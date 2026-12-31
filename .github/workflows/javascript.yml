@@ -21,15 +21,15 @@ jobs:
       matrix:
         version: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
         os: [ubuntu-latest, windows-latest, macos-latest]
-      exclude:
-      - version: 12
-        os: macos-latest
-      - version: 13
-        os: macos-latest
-      - version: 14
-        os: macos-latest
-      - version: 15
-        os: macos-latest
+        exclude:
+        - version: 12
+          os: macos-latest
+        - version: 13
+          os: macos-latest
+        - version: 14
+          os: macos-latest
+        - version: 15
+          os: macos-latest
     runs-on: ${{ matrix.os }}
 
     steps:
