@@ -102,7 +102,7 @@ Olivia's Project Euler Solutions
    |            | Microsoft, Oracle, |br|    |          | |CodeQL| |br|     |
    |            | Semeru, Temurin, & Zulu    |          | |Java-lint|       |
    +------------+----------------------------+----------+-------------------+
-   | JavaScript | Node 12+ |br|              | 34       | |JavaScript| |br| |
+   | JavaScript | Node 18+ |br|              | 34       | |JavaScript| |br| |
    |            | Bun 1.0+ |br|              |          | |Js-Cov| |br|     |
    |            | Browser [#]_               |          | |CodeQL| |br|     |
    |            |                            |          | |ESLint|          |

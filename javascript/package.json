@@ -10,8 +10,8 @@
   "license": "GPLv3",
   "dependencies": {
     "chai": "^4.3.6",
-    "istanbul": "^0.4.5",
-    "mocha": "^12.0.3"
+    "mocha": "^12.0.3",
+    "nyc": "^18.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
