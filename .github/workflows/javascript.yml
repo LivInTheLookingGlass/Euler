@@ -19,30 +19,35 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+        version: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
         os: [ubuntu-latest, windows-latest, macos-latest]
         exclude:
-        - os: macos-latest
-          version: 12
-        - os: macos-latest
-          version: 13
-        - os: macos-latest
-          version: 14
-        - os: macos-latest
-          version: 15
-        include:
-        - os: macos-15-intel
-          version: 12
-        - os: macos-15-intel
-          version: 13
-        - os: macos-15-intel
-          version: 14
-        - os: macos-15-intel
-          version: 15
+        - version: 12
+          os: macos-latest
+        - version: 13
+          os: macos-latest
+        - version: 14
+          os: macos-latest
+        - version: 15
+          os: macos-latest
     runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v4
+
+    - name: Modify dependencies for very legacy Node.js versions
+      if: ${{matrix.version < 16}}
+      run: | 
+        sed -E 's/("nyc"[[:space:]]*:[[:space:]]*")[^"]*"/\1^15.1.0"/' javascript/package.json > package.json.tmp
+        rm javascript/package.json
+        mv package.json.tmp javascript/package.json
+
+    - name: Modify dependencies for legacy Node.js versions
+      if: ${{matrix.version < 22}}
+      run: | 
+        sed -E 's/("mocha"[[:space:]]*:[[:space:]]*")[^"]*"/\1^10.6.0"/' javascript/package.json > package.json.tmp
+        rm javascript/package.json
+        mv package.json.tmp javascript/package.json
 
     - name: Use Node.js ${{ matrix.version }}
       uses: actions/setup-node@v4
@@ -60,7 +65,7 @@ jobs:
 
     - name: Run tests (in parallel)
       if: ${{ !(matrix.version == 22 && matrix.os == 'ubuntu-latest') }}
-      run: make js_test_auto COV=true HAS_NPM=0
+      run: make js_test_auto COV=${{matrix.version < 22}} HAS_NPM=0
 
     - name: Upload coverage reports to Codecov
       uses: codecov/codecov-action@v4.0.1

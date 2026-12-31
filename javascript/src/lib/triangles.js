@@ -2,10 +2,10 @@
  * Compute the factorial of a given number. Note that, unlike the version of this in other languages, this does not
  * guard against imprecision or overflow.
  * @param {Array<Array<number>>} triangle
- * @return {number}
+ * @returns {number}
  */
 exports.reduceTriangle = function reduceTriangle(triangle) {
-    centering = triangle[triangle.length - 1].length + 1;
+    const centering = triangle[triangle.length - 1].length + 1;
     const potentialTotals = new Array(centering).fill(0);
     const _triangle = Array.from(triangle);
     _triangle.reverse();

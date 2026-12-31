@@ -9,7 +9,7 @@ let lastCached = 7;
  * from yielding any numbers larger than that. The next is caching of any yielded
  * prime numbers.
  * @param {number | null} stop
- * @yield {number}
+ * @yields {number}
  */
 function* primes(stop = null) {
     if (stop === null) {
@@ -52,7 +52,7 @@ exports.primes = primes;
  *
  * .. image:: https://upload.wikimedia.org/wikipedia/commons/9/94/Animation_Sieve_of_Eratosth.gif
  *      :alt: Any animated example of the Sieve of Eratosthenes
- * @yield {number}
+ * @yields {number}
  */
 function* modifiedEratosthenes() {
     yield 2;
@@ -94,9 +94,8 @@ exports.modifiedEratosthenes = modifiedEratosthenes;
 
 /**
  * Iterates over the prime factors of a number.
- *
  * @param {number} num
- * @yield {number}
+ * @yields {number}
  */
 function* primeFactors(num) {
     if (num < 0) {
@@ -134,7 +133,7 @@ exports.primeFactors = primeFactors;
  *
  * This iterator leverages the :js:func:`primes.primes` iterator.
  * @param {number | null} stop
- * @yield {number}
+ * @yields {number}
  */
 function* primesAndNegatives(stop = null) {
     for (const p of primes(stop)) {
@@ -147,7 +146,7 @@ exports.primesAndNegatives = primesAndNegatives;
 /**
  * Tests if a number is composite
  * @param {number} n
- * @return {number} 0 if prime, or the first prime factor if not
+ * @returns {number} 0 if prime, or the first prime factor if not
  */
 function isComposite(n) {
     const factors = primeFactors(n);
@@ -162,7 +161,7 @@ exports.isComposite = isComposite;
 /**
  * Tests if a number is prime
  * @param {number} n
- * @return {boolean}
+ * @returns {boolean}
  */
 function isPrime(n) {
     if (n < 2) {

@@ -2,28 +2,31 @@
  * Compute the factorial of a given number. Note that, unlike the version of this in other languages, this does not
  * guard against imprecision or overflow.
  * @param {number} n
- * @return {number}
+ * @returns {number}
  */
-exports.factorial = function factorial(n) {
+function factorial(n) {
     let answer = 1;
     for (let x = 2; x <= n; x += 1) {
         answer *= x;
     }
     return answer;
 };
+
+exports.factorial = factorial;
+
 /**
  * Returns the number of ways to return r elements from a group of size n. This method guards against imprecision by
  * having a "slow path" for larger values of n.
  * @param {number} n
  * @param {number} r
- * @return {number}
+ * @returns {number}
  */
 exports.nChooseR = function nChooseR(n, r) {
     if (n <= 20) {
         return factorial(n) / factorial(r) / factorial(n - r);
     }
 
-    let answer; let tmp; let i; let j;
+    let answer, tmp, i, j;
     const factors = new Int8Array(n + 1);
     // collect factors of final number
     for (i = 2; i <= n; i += 1) {
@@ -64,9 +67,6 @@ exports.nChooseR = function nChooseR(n, r) {
                 j += 1;
                 answer = tmp * i;
             }
-            if (answer < tmp) {
-                return ulong.MaxValue;
-            } // this indicates an overflow
             factors[i] -= 1;
         }
         i += 1;

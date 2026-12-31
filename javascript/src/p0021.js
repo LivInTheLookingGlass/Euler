@@ -2,8 +2,8 @@
  * Project Euler Problem 21
  *
  * Problem:
- * @return {number}
-*/
+ * @returns {number}
+ */
 exports.p0021 = function() {
     let answer = 0;
     const toCheck = [...Array(10000).keys()];
@@ -21,8 +21,8 @@ exports.p0021 = function() {
 
 /**
  * @param {number} i
- * @return {number}
-*/
+ * @returns {number}
+ */
 function d(i) {
     return Array.from(factors.properDivisors(i)).reduce((x, y) => x + y, 0);
 }

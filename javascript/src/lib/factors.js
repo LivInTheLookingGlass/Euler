@@ -1,7 +1,7 @@
 /**
  * Iterates over the proper divisors of a given number
  * @param {number} num
- * @yield {number}
+ * @yields {number}
  */
 function* properDivisors(num) {
     const factors = [...primes.primeFactors(num)];

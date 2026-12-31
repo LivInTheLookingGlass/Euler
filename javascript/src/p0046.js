@@ -22,8 +22,7 @@
  * It turns out that the conjecture was false.
  *
  * What is the smallest odd composite that cannot be written as the sum of a prime and twice a square?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0046 = function() {
     const cachedPrimes = Array.from(primes.primes(6000));
@@ -50,7 +49,6 @@ exports.p0046 = function() {
             return goal;
         }
     }
-    return -1;
 };
 
 const primes = require('./lib/primes.js');

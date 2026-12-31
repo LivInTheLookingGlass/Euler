@@ -14,8 +14,7 @@
  * right and right to left.
  *
  * NOTE: 2, 3, 5, and 7 are not considered to be truncatable primes.
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0037 = function() {
     let answer = 0;

@@ -20,8 +20,7 @@
  *
  * How many Sundays fell on the first of the month during the twentieth century
  * (1 Jan 1901 to 31 Dec 2000)?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0019 = function() {
     let answer = 0;

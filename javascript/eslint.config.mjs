@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
 import { FlatCompat } from "@eslint/eslintrc";
 
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const compat = new FlatCompat({
@@ -14,12 +15,14 @@ const compat = new FlatCompat({
 });
 
 export default defineConfig([{
-    extends: compat.extends("google"),
+    extends: compat.extends("eslint:recommended", "plugin:jsdoc/recommended"),
 
     languageOptions: {
         globals: {
             ...globals.browser,
             ...globals.commonjs,
+            ...globals.mocha,
+            ...globals.node,
             Atomics: "readonly",
             SharedArrayBuffer: "readonly",
         },

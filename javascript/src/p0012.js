@@ -25,9 +25,8 @@
  *
  * What is the value of the first triangle number to have over five hundred
  * divisors?
- *
- * @return {number}
- **/
+ * @returns {number}
+ */
 exports.p0012 = function() {
     let num = 0;
     for (let x = 1; ; x++) {
@@ -36,7 +35,6 @@ exports.p0012 = function() {
             return num;
         }
     }
-    return -1;
 };
 
 const factors = require('./lib/factors.js');

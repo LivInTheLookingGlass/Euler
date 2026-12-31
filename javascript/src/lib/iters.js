@@ -4,7 +4,7 @@
  * Note that this is a direct port of the recipe given in python's itertools
  * @param {Iterable.<T>} iterable
  * @param {number} r
- * @yield {T}
+ * @yields {T}
  */
 exports.combinations = function* combinations(iterable, r) {
     const pool = Array.from(iterable);
@@ -41,7 +41,7 @@ exports.combinations = function* combinations(iterable, r) {
  * Note that this is a direct port of the recipe given in python's itertools
  * @param {Iterable.<T>} iterable
  * @param {number} r
- * @yield {T}
+ * @yields {T}
  */
 exports.combinationsWithReplacement = function* combinationsWithReplacement(iterable, r) {
     const pool = Array.from(iterable);
@@ -72,7 +72,7 @@ exports.combinationsWithReplacement = function* combinationsWithReplacement(iter
 /**
  * Iterate over the abundant numbers
  * @param {null | number} stop
- * @yield {number}
+ * @yields {number}
  */
 exports.abundants = function* abundants(stop = null) {
     for (let x = 12; !stop || x < stop; x++) {

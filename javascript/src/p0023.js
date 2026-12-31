@@ -20,9 +20,8 @@
  *
  * Find the sum of all the positive integers which cannot be written as the sum of
  * two abundant numbers.
- *
- * @return {number}
- **/
+ * @returns {number}
+ */
 exports.p0023 = function() {
     const abundantSums = new Set([24]);
     for (const [x, y] of iters.combinationsWithReplacement(iters.abundants(28112), 2)) {

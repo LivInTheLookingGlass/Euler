@@ -12,8 +12,7 @@
  *
  * There exists exactly one Pythagorean triplet for which a + b + c = 1000.
  * Find the product abc.
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0009 = function() {
     for (let c = 3; ; c++) {
@@ -28,5 +27,4 @@ exports.p0009 = function() {
             }
         }
     }
-    return 0;
 };

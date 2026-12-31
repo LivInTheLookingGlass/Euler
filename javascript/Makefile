@@ -7,7 +7,7 @@ NC=\033[0m # No Color
 MOCHA=npx mocha
 
 ifeq ($(COV),true)
-MOCHA=istanbul cover ./node_modules/mocha/bin/_mocha
+MOCHA=npx nyc mocha
 endif
 
 .PHONY: help

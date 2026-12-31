@@ -14,8 +14,7 @@
  * **orthogonal kernel embedding** of U into A.
  *
  * Find f(20230401, 57). Give as your answer the concatenation of the first letters of each bolded word.
- *
- * @return {string}
+ * @returns {string}
  */
 exports.p0836 = function() {
     return 'aprilfoolsjoke';

@@ -17,8 +17,7 @@
  *
  * How many different ways can one hundred be written as a sum of at least two
 positive integers?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0076 = function() {
     let answer = 0;

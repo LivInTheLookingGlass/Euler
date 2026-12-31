@@ -14,8 +14,7 @@
  * 73, 79, and 97.
  *
  * How many circular primes are there below one million?
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0035 = function() {
     let answer = 0;
@@ -37,7 +36,7 @@ exports.p0035 = function() {
 /**
  * Iterate over the rotations of a number's decimal representation
  * @param {number} x
- * @yield {number}
+ * @yields {number}
  */
 function* rotations(x) {
     yield x;

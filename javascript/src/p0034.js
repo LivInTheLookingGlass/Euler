@@ -13,8 +13,7 @@
  * their digits.
  *
  * Note: as 1! = 1 and 2! = 2 are not sums they are not included.
- *
- * @return {number}
+ * @returns {number}
  */
 exports.p0034 = function() {
     let answer = 0;
