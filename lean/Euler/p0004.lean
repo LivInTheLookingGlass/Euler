@@ -6,14 +6,13 @@ Authors: Olivia Appleton
 
 module
 
-meta import Mathlib.Data.Nat.Digits.Defs
-
-import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Tactic
 
 meta import Euler.Lib.Answers
+meta import Euler.Lib.Utils
 
 import Euler.Lib.Answers
+import Euler.Lib.Utils
 
 /-!
 Project Euler Problem 4
@@ -36,11 +35,6 @@ the product of two 2-digit numbers is 9009 = 91 × 99.
 Find the largest palindrome made from the product of two 3-digit numbers.
 -/
 
-private def isPalindrome (x : Nat) : Bool :=
-  let digits := Nat.digits 10 x
-  digits = digits.reverse
-
-
 /--
 The simplest framing of the problem definition
 -/
@@ -48,7 +42,7 @@ public def problemDef : Nat :=
   let three_digits := (100...1000).toList
   let combos := three_digits.product three_digits
   let products := combos.map (fun x => x.1 * x.2)
-  let palindromes := products.filter isPalindrome
+  let palindromes := products.filter (isPalindrome 10)
   palindromes.max (by
     -- This is going to be a proof by example
     let p := 111
@@ -59,7 +53,7 @@ public def problemDef : Nat :=
     have hpp : pp ∈ products := by refine List.mem_map.mpr (
       by refine ⟨(p, p), hpp_c, (by trivial)⟩
     )
-    have hpp_pal : isPalindrome pp := by
+    have hpp_pal : isPalindrome 10 pp := by
       simp_all only [List.pair_mem_product, List.mem_map, Prod.exists, p, combos, products, pp]
       trivial
     have hpp_in_pal : pp ∈ palindromes := by refine List.mem_filter.mpr (by refine ⟨hpp, hpp_pal⟩)

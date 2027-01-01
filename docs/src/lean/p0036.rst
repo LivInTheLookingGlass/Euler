@@ -1,0 +1,26 @@
+Lean Implementation of Problem 36
+=================================
+
+View source code :source:`lean/Euler/p0036.lean`
+
+Solution
+--------
+
+.. lean:fun:: public def problemDef (start : Nat) (stop : Nat) : Nat
+
+   As in all of these files, this is the naive implementation of the problem, using the literal language involved.
+
+.. lean:fun:: public def fast := problemDef
+
+   As in all of these files, this is the faster implementation. The trivial solution is sufficiently fast that
+   optimizations are negligible.
+
+.. lean:theorem:: public theorem agrees_for_all (start : Nat) (stop : Nat) : problemDef start stop = fast start stop
+
+.. lean:theorem:: public theorem agrees_for_input : problemDef 1 1000000 = fast 1 1000000
+
+.. literalinclude:: ../../../lean/Euler/p0036.lean
+   :language: Lean
+   :linenos:
+
+.. tags:: palindrome number-base

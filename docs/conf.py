@@ -26,8 +26,8 @@ sys_path.insert(0, basedir + sep + 'python')
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 project = 'Euler'
-copyright = f'2018-{date.today().year}, Olivia Appleton'
 author = 'Olivia Appleton'
+copyright = f'2018-{date.today().year}, {author}'
 rst_prolog = """
 .. meta::
     :fediverse:creator: @LivInTheLookingGlass@transfem.social
@@ -260,7 +260,7 @@ def countfiles(lang):
         'Python': ['Unity', 'docs'],
         'C': ['c/Unity', 'cplusplus'],
         'C++': ['c/', 'cplusplus/Unity'],
-        'JavaScript': ['node_modules', 'dist', 'target', 'docs', 'fallbacks'],
+        'JavaScript': ['node_modules', 'dist', 'target', 'docs', 'fallbacks', '.config.'],
         'Rust': ['Unity'],
     }
     count = 0
