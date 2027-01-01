@@ -97,7 +97,10 @@ private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
 private lemma fast_recurrence (x : Nat) :
   fast (x + 1) = fast x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
     by
-      simp [fast, summation_recurrence]
+      simp only [
+        fast, gt_iff_lt, Nat.one_lt_ofNat, summation_recurrence, Nat.cast_add,
+        Nat.cast_ite, Nat.cast_one, CharP.cast_eq_zero
+      ]
       by_cases (x + 1) % 3 = 0 <;>
         by_cases (x + 1) % 5 = 0 <;>
           omega

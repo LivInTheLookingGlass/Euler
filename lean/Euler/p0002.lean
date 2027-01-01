@@ -145,18 +145,27 @@ private lemma _fibsByThrees_x_eq_fibsByOnes_3x (x : Nat) :
   | succ x ih =>
     refine ⟨ih.2.1, ih.2.2, ?_⟩
     rw [Nat.mul_add_one, Nat.add_assoc, Nat.add_assoc, fibsByThrees, fibsByThreesPriv, fibsByThreesPriv]
-    simp
+    simp only [
+      Nat.reduceAdd, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte,
+      Nat.add_one_sub_one
+    ]
     rw [
       fibsByThreesPriv_one_two_rw, ← fibsByThrees, ← fibsByThrees, Nat.mul_add,
       ← Nat.mul_assoc, ← Nat.add_assoc, Nat.add_comm, ih.1, ih.2.1
     ]
     generalize ha : fibsByOnes (3 * x) = a
     rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv]
-    simp
+    simp only [
+      Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, and_false,
+      ↓reduceIte, Nat.add_one_sub_one, Nat.reduceMul
+    ]
     rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha]
     generalize hb : fibsByOnes (3 * x + 1) = b
     rw [fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-    simp
+    simp only [
+      Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, and_false,
+      ↓reduceIte, Nat.add_one_sub_one
+    ]
     rw [fibsByOnesPriv_one_two_rw, ← fibsByOnes, ← fibsByOnes, ha, hb]
     omega
 
@@ -170,7 +179,10 @@ private lemma fibsByOnes_3x_even (x : Nat) : fibsByOnes (3 * x) % 2 = 0 :=
   | zero => simp [fibsByOnes, fibsByOnesPriv]
   | succ x ih =>
     rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-    simp
+    simp only [
+      Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, and_false,
+      ↓reduceIte, Nat.add_one_sub_one, one_ne_zero, add_tsub_cancel_right
+    ]
     rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
     simp
 
@@ -180,7 +192,10 @@ private lemma fibsByOnes_3xp1_odd (x : Nat) : fibsByOnes (3 * x + 1) % 2 = 1 :=
   | zero => simp [fibsByOnes, fibsByOnesPriv]
   | succ x ih =>
     rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-    simp
+    simp only [
+      Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, and_false,
+      one_ne_zero, and_self, ↓reduceIte, add_tsub_cancel_right, Nat.add_one_sub_one
+    ]
     rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
     simp
 
@@ -190,7 +205,10 @@ private lemma fibsByOnes_3xp2_odd (x : Nat) : fibsByOnes (3 * x + 2) % 2 = 1 :=
   | zero => simp [fibsByOnes, fibsByOnesPriv]
   | succ x ih =>
     rw [Nat.mul_add, Nat.mul_one, fibsByOnes, fibsByOnesPriv, fibsByOnesPriv, fibsByOnesPriv]
-    simp
+    simp only [
+      Nat.add_eq_zero_iff, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, and_false, and_self,
+      ↓reduceIte, Nat.add_one_sub_one
+    ]
     rw [Nat.add_comm, Nat.add_assoc, ← Nat.mul_two, Nat.add_mod, ← fibsByOnes, ih]
     simp
 

@@ -68,7 +68,7 @@ private lemma _nextPrime_never_none_within_bound (fuel x q : Nat) (h_gt_2 : x > 
             rw [h] at h_q_prime
             exact h_x_prime h_q_prime
           omega  -- q ∉ [x (¬prime), x + 1 (even)] ⇒ q ∈ [x + 2, ...]
-        simp [_nextPrime, h_x_prime]
+        simp only [_nextPrime, h_x_prime, ↓reduceDIte, ne_eq]
         apply ih (x := x + 2) (q := q) <;> omega
 
 
