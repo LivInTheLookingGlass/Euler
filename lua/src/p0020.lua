@@ -13,20 +13,20 @@ return {
     solution = function()
         local power = 1
         local answer = 0
-        local ten16 = 10000000000000000
-        local numbers = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+        local ten15 = 1000000000000000
+        local numbers = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         for i = 2,100 do
             for j = 1,#numbers do
                 numbers[j] = numbers[j] * i
             end
             for j = 1,(#numbers - 1) do
-                if (numbers[j] > ten16) then
-                    numbers[j + 1] = numbers[j + 1] + math.floor(numbers[j] / ten16)
-                    numbers[j] = numbers[j] % ten16
+                if (numbers[j] > ten15) then
+                    numbers[j + 1] = numbers[j + 1] + math.floor(numbers[j] / ten15)
+                    numbers[j] = numbers[j] % ten15
                 end
             end
         end
-        for _ = 1,16 do
+        for _ = 1,15 do
             for j = 1,#numbers do
                 answer = answer + math.floor(numbers[j] / power) % 10
             end
