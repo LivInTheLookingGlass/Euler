@@ -83,19 +83,14 @@ for i = 13, 17 do
     problems[string.format("p%04d.lua", i)] = {get_answer(i), false}
 end
 
-local more_problems = {
-    ["p0019.lua"] = {get_answer(19), false},
-    ["p0020.lua"] = {get_answer(20), false},
-    ["p0022.lua"] = {get_answer(22), false},
-    ["p0028.lua"] = {get_answer(28), false},
-    ["p0034.lua"] = {get_answer(34), false},
-    ["p0076.lua"] = {get_answer(76), true},
-    ["p0836.lua"] = {get_answer(836), false},
-}
-
-for _, v in ipairs(more_problems) do
-    table.insert(problems, v)
-end
+problems["p0019.lua"] = {get_answer(19), false}
+problems["p0020.lua"] = {get_answer(20), false}
+problems["p0022.lua"] = {get_answer(22), false}
+problems["p0028.lua"] = {get_answer(28), false}
+problems["p0030.lua"] = {get_answer(30), false}
+problems["p0034.lua"] = {get_answer(34), false}
+problems["p0076.lua"] = {get_answer(76), true}
+problems["p0836.lua"] = {get_answer(836), false}
 
 -- Fast testing loop
 for file_name, config in pairs(problems) do
