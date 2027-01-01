@@ -79,6 +79,7 @@ Problems Solved
 -  ☒ `20 <./src/p0020.lua>`__
 -  ☒ `22 <./src/p0022.lua>`__
 -  ☒ `28 <./src/p0028.lua>`__
+-  ☒ `30 <./src/p0030.lua>`__
 -  ☒ `34 <./src/p0034.lua>`__
 -  ☒ `76 <./src/p0076.lua>`__
 -  ☒ `836 <./src/p0836.lua>`__
