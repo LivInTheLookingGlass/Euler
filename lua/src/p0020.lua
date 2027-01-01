@@ -13,7 +13,7 @@ return {
     solution = function()
         local power = 1
         local answer = 0
-        local ten12 = 1000000000000
+        local ten12 = 1000000000000  -- need low upper bound because Lua <5.3 uses floats
         local numbers = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         for i = 2,100 do
             for j = 1,#numbers do
