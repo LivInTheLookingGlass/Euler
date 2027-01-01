@@ -11,3 +11,5 @@ cplusplus/*.cpp linguist-language=c++
 cplusplus/*.hpp linguist-language=c++
 cplusplus/*/*.cpp linguist-language=c++
 cplusplus/*/*.hpp linguist-language=c++
+
+javascript/*.config.*js linguist-vendored
