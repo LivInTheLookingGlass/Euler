@@ -19,7 +19,10 @@ local get_data_file = loadlib("utils").get_data_file
 return {
     solution = function()
         local answer = 0
-        local array = {get_data_file("p0022_names.txt"):gsub('"', ''):gmatch("([^,]+)")}
+        local array = {}
+        for name in get_data_file("p0022_names.txt"):gsub('"', ''):gmatch("([^,]+)") do
+            array[#array + 1] = name
+        end
         table.sort(array)
         for idx, name in ipairs(array) do
             local score = 0
