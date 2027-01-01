@@ -73,7 +73,7 @@ private lemma not_in_list_impl_not_in_subLists {x : Nat} {l : List Nat} (h_nin :
   by induction l with
   | nil => simp_all [subLists]
   | cons h tail ih =>
-    rw [subLists, not_in_append_not_in_either]
+    rewrite [subLists, not_in_append_not_in_either]
     simp_all
 
 
@@ -97,7 +97,7 @@ public def problemDef (x : Nat) : Nat :=
                     ((l :: ls ∈ subLists ls) ∨
                      (l :: ls ∈ List.map (fun x ↦ l :: x) (subLists ls))) :=
           by simp
-        rw [h_rw]
+        rewrite [h_rw]
         right
         simp [ih]
 
@@ -110,6 +110,7 @@ public def problemDef (x : Nat) : Nat :=
       simp only [List.all_eq, decide_eq_true_eq]
       exact fun x a ↦ List.dvd_prod a
 
+    -- for some reason I can't change the below to simp_all only using simp_all?
     simp_all [combinations, possible_factors, candidates, guaranteed_member, filtered]
     obtain ⟨w, ⟨left, right⟩⟩ := h1
     apply Exists.intro
@@ -128,7 +129,7 @@ private lemma problemDef_dvd_prev (x : Nat) (h0 : x > 2) : x ∣ problemDef x :=
     | zero => simp_all
     | succ x ih =>
       obtain ⟨k, rfl⟩ : ∃ k, x = k + 2 := ⟨x - 2, by omega⟩
-      rw [Nat.dvd_iff_mod_eq_zero, problemDef]
+      rewrite [Nat.dvd_iff_mod_eq_zero, problemDef]
       extract_lets
       expose_names
       have h0 : (2...k + 2 + 1).toList = (2...k + 1 + 1).toList ++ [k + 1 + 1] := by
@@ -167,8 +168,8 @@ private theorem problemDef_recurr (x : Nat) : problemDef (x + 1) = max 1 (x.lcm 
       induction k with
       | zero => simp [problemDef, subLists]
       | succ k ih =>
-        rw [Nat.max_eq_right]
-        · rw [Nat.max_eq_right] at ih
+        rewrite [Nat.max_eq_right]
+        · rewrite [Nat.max_eq_right] at ih
           · simp only [
               Order.lt_two_iff, Nat.reduceLeDiff, not_false_eq_true, Nat.add_assoc, Nat.reduceAdd,
               forall_const
@@ -185,7 +186,7 @@ private theorem problemDef_recurr (x : Nat) : problemDef (x + 1) = max 1 (x.lcm 
               ]
               unfold possible_factors
               sorry
-            rw [List.min_eq_iff]
+            rewrite [List.min_eq_iff]
             constructor
             · apply h_contains'
             · sorry
@@ -222,7 +223,7 @@ public theorem agrees_for_all (x : Nat) : (problemDef x = fast x) :=
       | zero => simp [problemDef, fast, subLists]
       | succ x ih =>
         conv_rhs => unfold fast
-        rw [problemDef_recurr, ih] <;> try omega  -- eliminates two newly-made trivial goals
+        rewrite [problemDef_recurr, ih] <;> try omega  -- eliminates two newly-made trivial goals
         split <;> simp_all  -- eliminates two newly-made trivial goals
         expose_names
         simp [ne_zero_impl_ge_one, lcm_gt_zero_iff x_2 (fast x_2) (by omega) fast_never_zero]

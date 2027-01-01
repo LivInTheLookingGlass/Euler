@@ -43,7 +43,7 @@ public def problemDef (x : Nat) : Nat :=
 private lemma problemDef_recurrence (x : Nat) :
   problemDef (x + 1) = problemDef x + if (x + 1) % 3 = 0 ∨ (x + 1) % 5 = 0 then x + 1 else 0 :=
   by
-    rw [problemDef]
+    rewrite [problemDef]
     simp only [
       Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, add_tsub_cancel_right
     ]
@@ -76,14 +76,14 @@ private lemma summation_recurrence (x : Nat) (f : Nat) (hf : f > 1) :
       -- to start with, get the rhs onto the same denominator
       have h1 : x + 1 = (x / f + 1) * f := by
         refine (Nat.eq_div_iff_mul_eq_left (by omega) (by omega)).mp (id (Eq.symm ha))
-      rw [h1]
+      rewrite [h1]
       -- make it slightly easier to read
       generalize hq : x / f = q
       have h2 : (q + 1) * 2 * f / 2 = (q + 1) * f := by simp [Nat.mul_comm, ←Nat.mul_assoc]
       have hA : 2 ∣ (q + 1) * 2 * f := by refine ⟨(q + 1) * f, by ring⟩
       -- combine terms and simplify
       conv_rhs =>
-        rw [
+        rewrite [
           ←h2, add_div_two hA, Nat.mul_comm, Nat.add_comm, Nat.mul_comm, ←Nat.mul_add, Nat.mul_comm
         ]
       -- remove the denominator

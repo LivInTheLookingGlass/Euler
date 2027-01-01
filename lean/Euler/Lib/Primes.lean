@@ -65,7 +65,7 @@ private lemma _nextPrime_never_none_within_bound (fuel x q : Nat) (h_gt_2 : x > 
       · have hxq' : q ≥ x + 2 := by
           have h_q_ne_x : q ≠ x := by
             by_contra h
-            rw [h] at h_q_prime
+            rewrite [h] at h_q_prime
             exact h_x_prime h_q_prime
           omega  -- q ∉ [x (¬prime), x + 1 (even)] ⇒ q ∈ [x + 2, ...]
         simp only [_nextPrime, h_x_prime, ↓reduceDIte, ne_eq]
@@ -186,7 +186,7 @@ private lemma _upToNthPrime_equiv_nthPrime {n : Nat} {p : Nat.Primes} {l : List 
   | succ n ih =>
     unfold _nthPrime _upToNthPrime
     extract_lets start last start_1
-    rw [show start = start_1 by simp [start, start_1, last, h_lp]]
+    rewrite [show start = start_1 by simp [start, start_1, last, h_lp]]
     apply ih
     simp
 
